@@ -28,3 +28,6 @@ cd dividend-bot
 
 pip install -r requirements.txt
 
+
+출처 :https://github.com/brainer3220/dividend-bot/blob/main/README.md  ( 원본 출처)
+
