@@ -1,5 +1,10 @@
 Dividend Alert Bot 📈🤖
 
+
+# BNF 신호 리포트 ( US ) 
+
+
+
 주식 배당락일 이틀전인 고배당 종목을 매일 아침 텔레그램 채널로 알려주는 자동화 봇
 
 GitHub Actions
@@ -20,13 +25,7 @@ Python 3.10+
 GitHub 계정
 
 
-2. 설치
-
-git clone https://github.com/brainer3220/dividend-bot.git
-
-cd dividend-bot
-
-pip install -r requirements.txt
+ 
 
 
 출처 :https://github.com/brainer3220/dividend-bot/blob/main/README.md  ( 원본 출처)
