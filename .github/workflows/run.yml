@@ -1,15 +1,14 @@
 name: BNF 신호 리포트
+
 on:
-  schedule:
-    - cron: '0 0 * * *'     # 1. Dividend/News Alert: 매일 UTC 00:00 (한국 시간 오전 9시)
-    - cron: '40 7 * * 1-5'    # 2. Stock Signal (KR): 평일 UTC 07:40 (한국 시간 오후 4시 40분)
-    - cron: '40 21 * * 1-5'   # 3. Stock Signal (US): 평일 UTC 21:40 (한국 시간 오전 6시 40분)
   workflow_dispatch:
     inputs:
       market:
         description: "KR / US / ALL"
         default: "ALL"
         type: string
+  repository_dispatch:
+    types: [wake_up, trigger_briefing]
 
 permissions:
   contents: write
@@ -25,13 +24,29 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check KST operating hours (05:00 - 22:59)
+        id: time_check
+        run: |
+          KST_HOUR=$(TZ=Asia/Seoul date +%H)
+          echo "Current KST Hour: $KST_HOUR"
+          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            if [ "$KST_HOUR" -lt 5 ] || [ "$KST_HOUR" -gt 22 ]; then
+              echo "Outside cron-job operating hours (05:00-22:59 KST). Skipping."
+              echo "run_allowed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "run_allowed=true" >> "$GITHUB_OUTPUT"
+
       - name: Set up Python
+        if: steps.time_check.outputs.run_allowed == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: "pip"
 
       - name: Install dependencies
+        if: steps.time_check.outputs.run_allowed == 'true'
         run: |
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
@@ -41,6 +56,7 @@ jobs:
       # [1단계] 배당 및 뉴스 알림 스크립트 실행 (main.py)
       # -------------------------------------------------------------
       - name: Run Dividend/News Alert (main.py)
+        if: steps.time_check.outputs.run_allowed == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -58,14 +74,14 @@ jobs:
       # -------------------------------------------------------------
       - name: Pick market for Signal Bot
         id: m
+        if: steps.time_check.outputs.run_allowed == 'true'
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             M="${{ github.event.inputs.market }}"
-          elif [ "${{ github.event.schedule }}" = "40 7 * * 1-5" ]; then
-            M="KR"
           else
-            M="US"
+            M="ALL"
           fi
+          [ -z "$M" ] && M="ALL"
           [ "$M" = "ALL" ] && M="KR US"
           echo "markets=$M" >> "$GITHUB_OUTPUT"
 
@@ -73,6 +89,7 @@ jobs:
       # [3단계] 주식 신호 봇 스크립트 실행 (bnf_signal.py)
       # -------------------------------------------------------------
       - name: Run Stock Signal Bot (bnf_signal.py)
+        if: steps.time_check.outputs.run_allowed == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -90,7 +107,7 @@ jobs:
       # [4단계] 실행 결과 상태 및 데이터 자동 Git 동기화 (Commit & Push)
       # -------------------------------------------------------------
       - name: Commit and push results
-        if: always()
+        if: always() && steps.time_check.outputs.run_allowed == 'true'
         run: |
           git config --global user.name "bot-runner"
           git config --global user.email "bot-runner@users.noreply.github.com"
