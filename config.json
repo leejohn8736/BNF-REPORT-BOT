@@ -1,5 +1,5 @@
 {
-  "_설명": "BNF 신호 설정. 숫자를 바꾸면 다음 실행부터 반영됩니다.",
+  "_설명": "BNF 신호 설정(일반 주식 전용). 숫자를 바꾸면 다음 실행부터 반영됩니다.",
   "rules": {
     "ema_len": 25,
     "rsi_len": 14,
@@ -16,8 +16,8 @@
       "bear": -25
     },
     "volatile": {
-      "bull": -30,
-      "bear": -35
+      "bull": -25,
+      "bear": -30
     }
   },
   "KR": {
@@ -29,8 +29,8 @@
   "US": {
     "regime_index": "QQQ",
     "large": [
-      "QQQ",
       "SPY",
+      "QQQ",
       "DIA",
       "IWM",
       "SMH",
@@ -38,25 +38,44 @@
       "XLK",
       "XLF",
       "XLE",
-      "ARKK"
+      "XLV",
+      "JPM",
+      "V",
+      "MA",
+      "UNH",
+      "LLY",
+      "JNJ",
+      "WMT",
+      "PG",
+      "KO",
+      "HD",
+      "CAT",
+      "GE",
+      "BA",
+      "DIS"
     ],
     "volatile": [
-      "TQQQ",
-      "QLD",
-      "SOXL",
-      "UPRO",
-      "SSO",
-      "TECL",
-      "FNGU",
-      "LABU",
-      "TNA",
-      "NVDL",
-      "TSLL",
-      "CONL",
-      "BITX",
-      "MSTR",
+      "PLTR",
       "COIN",
-      "PLTR"
+      "MSTR",
+      "CRWD",
+      "SNOW",
+      "SHOP",
+      "NET",
+      "DDOG",
+      "ZS",
+      "PANW",
+      "APP",
+      "ARM",
+      "SMCI",
+      "HOOD",
+      "SOFI",
+      "RKLB",
+      "IONQ",
+      "UBER",
+      "ABNB",
+      "DASH",
+      "MELI"
     ],
     "nasdaq100": [
       "AAPL",
