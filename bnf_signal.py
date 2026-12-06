@@ -4,15 +4,15 @@ BNF 25일선 이격도 역추세 신호 알림 시스템
 - 단계2 대기: + 최근 RSI(14) 과매도(<=30)
 - 매수 신호: 최근 N일 내 이격도·RSI 조건 충족 + 오늘 MACD 히스토그램이 0선 아래→위 전환
 - 청산 추적: 손절(직전 저점) / 익절(25EMA 도달) / 2R 도달 / 보유기간 만료
-사용법: python bnf_signal.py KR 또는 python bnf_signal.py US
+사용법: python bnf_signal.py KR    또는    python bnf_signal.py US
 """
-
+import datetime as dt
 import json
 import os
 import sys
 import time
-import datetime as dt
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import requests
@@ -25,49 +25,38 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "config.json"
-
-DEFAULT_CFG = {
-    "rules": {
-        "ma_period": 25,
-        "rsi_period": 14,
-        "rsi_oversold": 30,
-        "lookback_days": 5,
-        "swing_low_lookback": 10,
-        "max_hold_days": 15,
-        "target_r_multiple": 2.0,
-    },
-    "thresholds": {
-        "dev": {
-            "large": -8.0,
-            "volatile": -12.0,
-        }
-    },
-    "KR": {
-        "kospi_top_n": 50,
-        "kosdaq_top_n": 30,
-        "index_ticker": "^KS11",
-        "extra": {},
-    },
-    "US": {
-        "index_ticker": "^IXIC",
-        "nasdaq100": ["AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA"],
-        "large": [],
-        "volatile": [],
-    },
-}
-
-if CONFIG_PATH.exists():
-    CFG = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-else:
-    CFG = DEFAULT_CFG
-
 STATE_DIR = ROOT / "state"
 DATA_DIR = ROOT / "docs" / "data"
 STATE_DIR.mkdir(exist_ok=True)
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-R = {**DEFAULT_CFG["rules"], **CFG.get("rules", {})}
-KST = dt.timezone(dt.timedelta(hours=9))
+DEFAULT_CFG = {
+    "rules": {
+        "ema_len": 25,
+        "rsi_len": 14,
+        "rsi_oversold": 30,
+        "lookback_days": 10,
+        "stop_lookback_days": 10,
+        "max_hold_days": 20,
+        "regime_ma_len": 200,
+    },
+    "thresholds": {
+        "large": {"bull": -20, "bear": -25},
+        "volatile": {"bull": -30, "bear": -35},
+    },
+    "KR": {
+        "regime_index": "^KS11",
+        "kospi_top_n": 200,
+        "kosdaq_top_n": 150,
+        "extra": {},
+    },
+    "US": {
+        "regime_index": "QQQ",
+        "large": ["QQQ", "SPY", "DIA", "IWM", "SMH", "SOXX", "XLK", "XLF", "XLE", "ARKK"],
+        "volatile": ["TQQQ", "QLD", "SOXL", "UPRO", "SSO", "TECL", "FNGU", "LABU", "TNA", "NVDL", "TSLL", "CONL", "BITX", "MSTR", "COIN", "PLTR"],
+        "nasdaq100": ["AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA"],
+    },
+}
 
 
 def load_json(path: Path, default):
@@ -80,54 +69,72 @@ def load_json(path: Path, default):
         return default
 
 
-def send_telegram(text: str):
-    token = (os.environ.get("TELEGRAM_BOT_TOKEN") or os.environ.get("TELEGRAM_TOKEN") or "").strip()
-    chat_id = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
-    if not token or not chat_id:
-        print("[텔레그램 미설정] 토큰 또는 채팅 ID가 없습니다.")
-        return
+def load_cfg() -> dict:
+    raw = load_json(CONFIG_PATH, DEFAULT_CFG)
+    if not isinstance(raw, dict):
+        raw = DEFAULT_CFG
+    cfg = {
+        **DEFAULT_CFG,
+        **raw,
+        "rules": {**DEFAULT_CFG["rules"], **(raw.get("rules") or {})},
+        "thresholds": {
+            **DEFAULT_CFG["thresholds"],
+            **(raw.get("thresholds") or {}),
+        },
+        "KR": {**DEFAULT_CFG["KR"], **(raw.get("KR") or {})},
+        "US": {**DEFAULT_CFG["US"], **(raw.get("US") or {})},
+    }
+    for grp in ("large", "volatile"):
+        if isinstance(cfg["thresholds"].get(grp), dict):
+            cfg["thresholds"][grp] = {
+                **DEFAULT_CFG["thresholds"][grp],
+                **cfg["thresholds"][grp],
+            }
+    return cfg
 
-    url = f"https://api.telegram.org/bot{token}/sendMessage"
-    chunks = [text[i : i + 3800] for i in range(0, len(text), 3800)] or [text]
 
-    for part in chunks:
-        try:
-            res = requests.post(
-                url,
-                json={"chat_id": chat_id, "text": part, "disable_web_page_preview": True},
-                timeout=15,
-            )
-            if not res.ok:
-                print(f"[텔레그램 발송 실패] {res.status_code}: {res.text}")
-        except Exception as e:
-            print(f"[텔레그램 발송 에러] {e}")
+CFG = load_cfg()
+R = CFG["rules"]
+KST = dt.timezone(dt.timedelta(hours=9))
 
 
+# ---------------------------------------------------------------- 유니버스
 def kr_universe():
+    """코스피 시총 상위 N(large) + 코스닥 시총 상위 N(volatile). 실패 시 캐시/기본값 사용."""
     cache = STATE_DIR / "kr_universe.json"
-    kr_cfg = CFG.get("KR", DEFAULT_CFG["KR"])
+    kr_cfg = CFG["KR"]
     if fdr is not None:
         try:
             out = {}
             for mkt, n, grp, sfx in (
-                ("KOSPI", kr_cfg.get("kospi_top_n", 50), "large", ".KS"),
-                ("KOSDAQ", kr_cfg.get("kosdaq_top_n", 30), "volatile", ".KQ"),
+                ("KOSPI", int(kr_cfg.get("kospi_top_n", 200)), "large", ".KS"),
+                ("KOSDAQ", int(kr_cfg.get("kosdaq_top_n", 150)), "volatile", ".KQ"),
             ):
                 df = fdr.StockListing(mkt)
+                if df is None or df.empty:
+                    continue
                 df = df[df["Code"].astype(str).str.fullmatch(r"\d{6}")]
-                df = df.sort_values("Marcap", ascending=False).head(int(n))
+                if "Marcap" in df.columns:
+                    df = df.sort_values("Marcap", ascending=False)
+                df = df.head(n)
                 for _, r in df.iterrows():
-                    out[str(r["Code"]) + sfx] = {"name": str(r["Name"]), "group": grp}
-            for t, v in kr_cfg.get("extra", {}).items():
-                out[t] = v
+                    code = str(r["Code"]).strip()
+                    name = str(r.get("Name", code)).strip()
+                    out[f"{code}{sfx}"] = {"name": name, "group": grp}
+            for t, v in (kr_cfg.get("extra") or {}).items():
+                if isinstance(v, dict):
+                    out[str(t)] = {
+                        "name": str(v.get("name", t)),
+                        "group": str(v.get("group", "large")),
+                    }
             if len(out) > 20:
                 cache.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
                 return out
         except Exception as e:
-            print(f"[KR 유니버스 조회 실패, 캐시 사용] {e}")
+            print(f"[KR] 종목목록 조회 실패, 캐시 사용: {e}")
 
     cached = load_json(cache, {})
-    if cached:
+    if isinstance(cached, dict) and cached:
         return cached
     return {
         "005930.KS": {"name": "삼성전자", "group": "large"},
@@ -136,160 +143,199 @@ def kr_universe():
 
 
 def us_universe():
-    u = CFG.get("US", DEFAULT_CFG["US"])
+    u = CFG["US"]
     out = {}
-    for t in u.get("nasdaq100", []) + u.get("large", []):
-        out[t] = {"name": t, "group": "large"}
-    for t in u.get("volatile", []):
-        out[t] = {"name": t, "group": "volatile"}
+    for t in (u.get("nasdaq100") or []) + (u.get("large") or []):
+        out[str(t)] = {"name": str(t), "group": "large"}
+    for t in (u.get("volatile") or []):
+        out[str(t)] = {"name": str(t), "group": "volatile"}
     if not out:
-        out = {
+        return {
             "AAPL": {"name": "AAPL", "group": "large"},
             "TSLA": {"name": "TSLA", "group": "volatile"},
         }
     return out
 
 
-def fetch_ohlcv(ticker: str, period: str = "1y") -> pd.DataFrame:
-    df = yf.download(ticker, period=period, progress=False, auto_adjust=False)
-    if df is None or df.empty:
+# ---------------------------------------------------------------- 지표
+def rsi(close: pd.Series, n: int) -> pd.Series:
+    d = close.diff()
+    up = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
+    dn = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
+    rs = up / dn.replace(0, np.nan)
+    return 100 - 100 / (1 + rs)
+
+
+def indicators(df: pd.DataFrame) -> pd.DataFrame:
+    c = df["Close"].astype(float)
+    h = df["High"].astype(float)
+    l = df["Low"].astype(float)
+    v = df["Volume"].astype(float) if "Volume" in df.columns else pd.Series(np.nan, index=df.index)
+
+    ema = c.ewm(span=int(R["ema_len"]), adjust=False).mean()
+    macd = c.ewm(span=12, adjust=False).mean() - c.ewm(span=26, adjust=False).mean()
+    hist = macd - macd.ewm(span=9, adjust=False).mean()
+
+    out = pd.DataFrame({
+        "close": c,
+        "high": h,
+        "low": l,
+        "volume": v,
+        "ema": ema,
+        "dev": (c / ema - 1) * 100,
+        "rsi": rsi(c, int(R["rsi_len"])),
+        "hist": hist,
+    })
+    vol_ma20 = out["volume"].rolling(20).mean()
+    out["vol_ratio"] = out["volume"] / vol_ma20.replace(0, np.nan)
+    return out.dropna(subset=["close", "high", "low", "ema"])
+
+
+def _extract_ticker_df(raw: pd.DataFrame, ticker: str, single_ticker: bool) -> pd.DataFrame:
+    if raw is None or raw.empty:
         return pd.DataFrame()
-    if isinstance(df.columns, pd.MultiIndex):
-        df.columns = df.columns.get_level_values(0)
-    required = {"Open", "High", "Low", "Close"}
-    if not required.issubset(set(df.columns)):
-        return pd.DataFrame()
-    df = df.dropna(subset=["Close", "Low", "High"]).copy()
-    return df
-
-
-def calc_indicators(df: pd.DataFrame) -> pd.DataFrame:
-    close = df["Close"].astype(float)
-    ma_period = int(R["ma_period"])
-    rsi_period = int(R["rsi_period"])
-    swing_lb = int(R["swing_low_lookback"])
-
-    ema25 = close.ewm(span=ma_period, adjust=False).mean()
-    dev = (close - ema25) / ema25 * 100.0
-
-    delta = close.diff()
-    gain = delta.clip(lower=0.0)
-    loss = (-delta).clip(lower=0.0)
-    avg_gain = gain.ewm(alpha=1.0 / rsi_period, adjust=False).mean()
-    avg_loss = loss.ewm(alpha=1.0 / rsi_period, adjust=False).mean()
-    rs = avg_gain / (avg_loss + 1e-9)
-    rsi = 100.0 - (100.0 / (1.0 + rs))
-
-    exp12 = close.ewm(span=12, adjust=False).mean()
-    exp26 = close.ewm(span=26, adjust=False).mean()
-    macd = exp12 - exp26
-    signal = macd.ewm(span=9, adjust=False).mean()
-    hist = macd - signal
-
-    swing_low = df["Low"].astype(float).rolling(window=swing_lb, min_periods=1).min().shift(1)
-
-    df["EMA25"] = ema25
-    df["Dev"] = dev
-    df["RSI"] = rsi
-    df["MACD_Hist"] = hist
-    df["SwingLow"] = swing_low
-    return df
-
-
-def get_market_regime(market: str) -> dict:
-    mkt_cfg = CFG.get(market, DEFAULT_CFG[market])
-    idx_ticker = mkt_cfg.get("index_ticker", "^KS11" if market == "KR" else "^IXIC")
-    try:
-        df = fetch_ohlcv(idx_ticker, period="1y")
-        if len(df) >= 200:
-            close = df["Close"].astype(float)
-            sma200 = close.rolling(200).mean().iloc[-1]
-            cur = float(close.iloc[-1])
-            regime = "bull" if cur >= float(sma200) else "bear"
-            return {
-                "ticker": idx_ticker,
-                "price": round(cur, 2),
-                "sma200": round(float(sma200), 2),
-                "regime": regime,
-            }
-    except Exception as e:
-        print(f"[{market}] 지수 국면 조회 실패: {e}")
-    return {"ticker": idx_ticker, "price": None, "sma200": None, "regime": "neutral"}
-
-
-def resolve_dev_threshold(group: str, regime: str) -> float:
-    raw = CFG.get("thresholds", {}).get("dev", DEFAULT_CFG["thresholds"]["dev"]).get(group, -10.0)
-    if isinstance(raw, dict):
-        return float(raw.get(regime, raw.get("default", -10.0)))
-    return float(raw)
-
-
-def evaluate_exits(positions: list, latest_map: dict, asof_s: str):
-    active = []
-    closed = []
-    max_hold = int(R["max_hold_days"])
-    target_r = float(R["target_r_multiple"])
-
-    for pos in positions:
-        ticker = pos["ticker"]
-        snap = latest_map.get(ticker)
-        if not snap:
-            active.append(pos)
-            continue
-
-        cur_price = float(snap["price"])
-        cur_low = float(snap["low"])
-        cur_high = float(snap["high"])
-        ema25_val = float(snap["ema25"])
-
-        entry_price = float(pos["entry_price"])
-        stop_price = float(pos["stop_price"])
-        risk_per_share = max(entry_price - stop_price, 1e-6)
-        target_2r = entry_price + risk_per_share * target_r
-
-        hold_days = int(pos.get("hold_days", 0)) + 1
-        pos["hold_days"] = hold_days
-        pos["last_price"] = round(cur_price, 2)
-
-        exit_reason = None
-        exit_price = None
-
-        if cur_low <= stop_price:
-            exit_reason = "손절(직전 저점)"
-            exit_price = stop_price
-        elif cur_high >= target_2r:
-            exit_reason = f"익절({target_r:g}R 도달)"
-            exit_price = target_2r
-        elif cur_high >= ema25_val:
-            exit_reason = "익절(25EMA 도달)"
-            exit_price = ema25_val
-        elif hold_days >= max_hold:
-            exit_reason = f"보유기간 만료({max_hold}일)"
-            exit_price = cur_price
-
-        if exit_reason:
-            ret_pct = (exit_price - entry_price) / entry_price * 100.0
-            closed.append({
-                **pos,
-                "exit_date": asof_s,
-                "exit_price": round(float(exit_price), 2),
-                "return_pct": round(float(ret_pct), 2),
-                "exit_reason": exit_reason,
-            })
+    if isinstance(raw.columns, pd.MultiIndex):
+        lvl0 = raw.columns.get_level_values(0)
+        lvl1 = raw.columns.get_level_values(-1)
+        if ticker in lvl0:
+            sub = raw[ticker].copy()
+        elif ticker in lvl1:
+            sub = raw.xs(ticker, axis=1, level=-1).copy()
+        elif single_ticker:
+            sub = raw.copy()
+            sub.columns = lvl0
         else:
-            active.append(pos)
+            return pd.DataFrame()
+    else:
+        sub = raw.copy()
 
-    return active, closed
+    if isinstance(sub.columns, pd.MultiIndex):
+        sub.columns = sub.columns.get_level_values(0)
+    if not {"Close", "High", "Low"}.issubset(set(sub.columns)):
+        return pd.DataFrame()
+    return sub.dropna(subset=["Close", "High", "Low"])
 
 
+def download(tickers, period: str = "2y") -> dict:
+    frames = {}
+    unique_tickers = list(dict.fromkeys(str(t) for t in tickers if t))
+    for i in range(0, len(unique_tickers), 100):
+        chunk = unique_tickers[i : i + 100]
+        d = pd.DataFrame()
+        for attempt in range(3):
+            try:
+                d = yf.download(
+                    chunk,
+                    period=period,
+                    auto_adjust=True,
+                    progress=False,
+                    group_by="ticker",
+                    threads=True,
+                )
+                if d is not None and not d.empty:
+                    break
+            except Exception as e:
+                print(f"[다운로드] 재시도 {attempt + 1}/3: {e}")
+            time.sleep(3)
+
+        single = len(chunk) == 1
+        for t in chunk:
+            try:
+                sub = _extract_ticker_df(d, t, single)
+                if len(sub) > 30:
+                    frames[t] = sub
+            except Exception as e:
+                print(f"[다운로드] {t} 파싱 실패: {e}")
+        time.sleep(0.2)
+    return frames
+
+
+# ---------------------------------------------------------------- 텔레그램
+def telegram(text: str) -> bool:
+    token = (os.getenv("TELEGRAM_BOT_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
+    chat = (os.getenv("TELEGRAM_CHAT_ID") or "").strip()
+
+    if not token or not chat:
+        print("[텔레그램 미설정] 토큰 또는 채팅 ID가 없습니다.\n" + text)
+        return False
+
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    chunks = [text[i : i + 3800] for i in range(0, len(text), 3800)] or [text]
+    for idx, part in enumerate(chunks, start=1):
+        try:
+            r = requests.post(
+                url,
+                data={
+                    "chat_id": chat,
+                    "text": part,
+                    "disable_web_page_preview": "true",
+                },
+                timeout=20,
+            )
+            if not r.ok:
+                print(f"[텔레그램 전송 실패 {idx}/{len(chunks)}] {r.status_code}: {r.text[:200]}")
+                return False
+        except Exception as e:
+            print(f"[텔레그램 전송 예외 {idx}/{len(chunks)}] {e}")
+            return False
+    print(f"[텔레그램 전송 완료] {len(chunks)}건")
+    return True
+
+
+# ---------------------------------------------------------------- 헬퍼
+def fmt_px(x: float, market: str) -> str:
+    return f"{x:,.0f}" if market == "KR" else f"{x:,.2f}"
+
+
+def resolve_threshold(group: str, regime: str) -> float:
+    grp_cfg = CFG["thresholds"].get(group)
+    if isinstance(grp_cfg, dict):
+        if regime in grp_cfg:
+            return float(grp_cfg[regime])
+        if "bull" in grp_cfg:
+            return float(grp_cfg["bull"])
+    if isinstance(grp_cfg, (int, float)):
+        return float(grp_cfg)
+    fallback = DEFAULT_CFG["thresholds"].get(group, {"bull": -20, "bear": -25})
+    return float(fallback.get(regime, fallback["bull"]))
+
+
+def calc_stop_and_targets(ind: pd.DataFrame, entry: float, ema_val: float):
+    stop_lb = max(1, int(R["stop_lookback_days"]))
+    raw_stop = float(ind["low"].iloc[-stop_lb:].min())
+    stop = min(raw_stop, entry * 0.98)
+    if stop >= entry:
+        stop = entry * 0.95
+    risk = max(entry - stop, entry * 0.01)
+    target_2r = entry + 2.0 * risk
+    return round(stop, 4), round(float(ema_val), 4), round(target_2r, 4)
+
+
+# ---------------------------------------------------------------- 메인
 def run(market: str):
     market = market.upper()
-    print(f"[{market}] BNF Signal 분석 시작...")
     universe = kr_universe() if market == "KR" else us_universe()
-    idx_info = get_market_regime(market)
-    regime = idx_info["regime"]
+    mkt_cfg = CFG.get(market, DEFAULT_CFG.get(market, {}))
+    idx_t = mkt_cfg.get("regime_index", "^KS11" if market == "KR" else "QQQ")
 
-    asof_s = dt.datetime.now(KST).strftime("%Y-%m-%d")
+    print(f"[{market}] 종목 {len(universe)}개 다운로드 시작...")
+    data = download(list(universe.keys()) + [idx_t], period="2y")
+
+    # 시장 국면 (200일 이동평균)
+    regime = "bull"
+    idx_info = {}
+    regime_ma_len = int(R["regime_ma_len"])
+    if idx_t in data and len(data[idx_t]) >= regime_ma_len:
+        ic = data[idx_t]["Close"].astype(float)
+        ma = ic.rolling(regime_ma_len).mean()
+        if pd.notna(ma.iloc[-1]):
+            regime = "bull" if float(ic.iloc[-1]) >= float(ma.iloc[-1]) else "bear"
+            idx_info = {
+                "ticker": idx_t,
+                "close": round(float(ic.iloc[-1]), 2),
+                "ma": round(float(ma.iloc[-1]), 2),
+            }
+
     pos_file = STATE_DIR / f"positions_{market}.json"
     hist_file = STATE_DIR / f"history_{market}.json"
     meta_file = STATE_DIR / f"meta_{market}.json"
@@ -297,184 +343,240 @@ def run(market: str):
     positions = load_json(pos_file, [])
     history = load_json(hist_file, [])
     meta = load_json(meta_file, {})
+    if not isinstance(positions, list):
+        positions = []
+    if not isinstance(history, list):
+        history = []
+    if not isinstance(meta, dict):
+        meta = {}
 
-    lookback = int(R["lookback_days"])
+    rows, buys = [], []
+    asof = None
+    lb = max(1, int(R["lookback_days"]))
     rsi_os = float(R["rsi_oversold"])
-    target_r = float(R["target_r_multiple"])
 
-    buys = []
-    watch = []
-    rows = []
-    latest_map = {}
-
-    for ticker, info in universe.items():
+    for t, info in universe.items():
+        if t not in data:
+            continue
         try:
-            df = fetch_ohlcv(ticker, period="1y")
-            if df.empty or len(df) < 40:
+            ind = indicators(data[t])
+            if len(ind) < 40:
                 continue
 
-            df = calc_indicators(df)
-            latest = df.iloc[-1]
-            prev = df.iloc[-2]
+            last = ind.iloc[-1]
+            prev = ind.iloc[-2]
+            d_last = ind.index[-1].date()
+            asof = max(asof, d_last) if asof else d_last
 
             group = info.get("group", "large")
-            th_dev = resolve_dev_threshold(group, regime)
+            th = resolve_threshold(group, regime)
+            win = ind.iloc[-lb:]
 
-            price_val = float(latest["Close"])
-            low_val = float(latest["Low"])
-            high_val = float(latest["High"])
-            ema25_val = float(latest["EMA25"])
-            dev_val = float(latest["Dev"])
-            rsi_val = float(latest["RSI"])
-            hist_cur = float(latest["MACD_Hist"])
-            hist_prev = float(prev["MACD_Hist"])
-            swing_low_val = float(latest["SwingLow"]) if pd.notna(latest["SwingLow"]) else low_val * 0.95
+            dev_ok_now = float(last["dev"]) <= th
+            dev_ok_recent = float(win["dev"].min()) <= th
+            rsi_ok_recent = float(win["rsi"].min()) <= rsi_os
+            cross = (float(prev["hist"]) <= 0.0) and (float(last["hist"]) > 0.0)
 
-            latest_map[ticker] = {
-                "price": price_val,
-                "low": low_val,
-                "high": high_val,
-                "ema25": ema25_val,
-            }
+            stage = 0
+            if dev_ok_now:
+                stage = 1
+            if dev_ok_recent and rsi_ok_recent:
+                stage = max(stage, 2)
+            if dev_ok_recent and rsi_ok_recent and cross:
+                stage = 3
 
-            recent_slice = df.tail(lookback)
-            cond_dev_recent = (recent_slice["Dev"] <= th_dev).any()
-            cond_rsi_recent = (recent_slice["RSI"] <= rsi_os).any()
-            min_dev_recent = float(recent_slice["Dev"].min())
-            min_rsi_recent = float(recent_slice["RSI"].min())
-
-            is_stage1 = dev_val <= th_dev
-            is_stage2 = cond_dev_recent and cond_rsi_recent
-            is_buy = is_stage2 and (hist_prev < 0 and hist_cur >= 0)
-
-            stop_price = min(swing_low_val, price_val * 0.98)
-            if stop_price >= price_val:
-                stop_price = price_val * 0.95
-            risk_per_share = max(price_val - stop_price, price_val * 0.01)
-            target_2r = price_val + risk_per_share * target_r
-
-            item = {
-                "ticker": ticker,
-                "name": info.get("name", ticker),
+            row = {
+                "ticker": t,
+                "name": info.get("name", t),
                 "group": group,
-                "price": round(price_val, 2),
-                "dev": round(dev_val, 2),
-                "min_dev": round(min_dev_recent, 2),
-                "th_dev": round(th_dev, 2),
-                "rsi": round(rsi_val, 1),
-                "min_rsi": round(min_rsi_recent, 1),
-                "macd_hist_prev": round(hist_prev, 4),
-                "macd_hist_cur": round(hist_cur, 4),
-                "stop_price": round(stop_price, 2),
-                "target_ema25": round(ema25_val, 2),
-                "target_2r": round(target_2r, 2),
-                "stage": 2 if is_stage2 else (1 if is_stage1 else 0),
+                "th": th,
+                "close": round(float(last["close"]), 4),
+                "ema": round(float(last["ema"]), 4),
+                "dev": round(float(last["dev"]), 2),
+                "dev_min": round(float(win["dev"].min()), 2),
+                "rsi": round(float(last["rsi"]), 1),
+                "rsi_min": round(float(win["rsi"].min()), 1),
+                "hist": round(float(last["hist"]), 4),
+                "hist_prev": round(float(prev["hist"]), 4),
+                "vol_ratio": round(float(last["vol_ratio"]), 2) if pd.notna(last["vol_ratio"]) else None,
+                "stage": stage,
+                "date": str(d_last),
             }
-            rows.append(item)
 
-            if is_buy:
-                buys.append(item)
-            elif is_stage1 or is_stage2:
-                watch.append(item)
+            if stage == 3:
+                entry = float(last["close"])
+                stop, target_ema, target_2r = calc_stop_and_targets(ind, entry, float(last["ema"]))
+                row.update({
+                    "stop": stop,
+                    "target_ema": target_ema,
+                    "target_2r": target_2r,
+                })
+                buys.append(row)
 
-            time.sleep(0.15)
+            rows.append(row)
         except Exception as e:
-            print(f"[에러] {ticker} 분석 실패: {e}")
+            print(f"[{market}] {t} 지표 계산 실패: {e}")
 
-    positions, closed_today = evaluate_exits(positions, latest_map, asof_s)
+    if asof is None:
+        print(f"[{market}] 유효한 시세 데이터가 없습니다.")
+        return
 
-    existing_tickers = {p["ticker"] for p in positions}
+    asof_s = str(asof)
+    msgs = []
+    max_hold = int(R["max_hold_days"])
+
+    # 보유(가상) 포지션 청산 체크
+    still_open = []
+    for p in positions:
+        t = p.get("ticker")
+        if t not in data or p.get("entry_date") == asof_s:
+            still_open.append(p)
+            continue
+
+        try:
+            ind = indicators(data[t])
+            last_chk_raw = p.get("last_checked") or p.get("entry_date")
+            last_chk_date = dt.date.fromisoformat(str(last_chk_raw)[:10])
+            after = ind[ind.index.date > last_chk_date]
+
+            closed = None
+            for d_i, r in after.iterrows():
+                p["days"] = int(p.get("days", 0)) + 1
+                low_px = float(r["low"])
+                high_px = float(r["high"])
+                ema_px = float(r["ema"])
+                close_px = float(r["close"])
+                stop_px = float(p["stop"])
+                t2r_px = float(p["target_2r"])
+
+                if low_px <= stop_px:
+                    closed = ("[손절]", stop_px, d_i)
+                elif high_px >= ema_px:
+                    closed = ("[익절(25EMA 도달)]", ema_px, d_i)
+                elif high_px >= t2r_px:
+                    closed = ("[익절(2R 도달)]", t2r_px, d_i)
+                elif p["days"] >= max_hold:
+                    closed = ("[기간만료]", close_px, d_i)
+                if closed:
+                    break
+
+            p["last_checked"] = asof_s
+            p["last_close"] = round(float(ind["close"].iloc[-1]), 4)
+            entry_px = float(p["entry"])
+
+            if closed:
+                label, exit_px, d_i = closed
+                ret = (exit_px / entry_px - 1.0) * 100.0
+                p.update({
+                    "exit": round(exit_px, 4),
+                    "exit_date": str(d_i.date()),
+                    "result": label,
+                    "ret": round(ret, 2),
+                })
+                history.insert(0, p)
+                msgs.append(
+                    f"{label} {p.get('name', t)} ({t})\n"
+                    f"  진입 {fmt_px(entry_px, market)} → {fmt_px(exit_px, market)} ({ret:+.1f}%)"
+                )
+            else:
+                p["ret_now"] = round((float(p["last_close"]) / entry_px - 1.0) * 100.0, 2)
+                still_open.append(p)
+        except Exception as e:
+            print(f"[{market}] 포지션 추적 실패 ({t}): {e}")
+            still_open.append(p)
+
+    positions = still_open
+
+    # 신규 매수 신호 반영
+    open_t = {p.get("ticker") for p in positions}
     for b in buys:
-        if b["ticker"] not in existing_tickers:
-            positions.append({
-                "ticker": b["ticker"],
-                "name": b["name"],
-                "entry_date": asof_s,
-                "entry_price": b["price"],
-                "last_price": b["price"],
-                "stop_price": b["stop_price"],
-                "target_ema25": b["target_ema25"],
-                "target_2r": b["target_2r"],
-                "hold_days": 0,
-            })
-            existing_tickers.add(b["ticker"])
+        if b["ticker"] in open_t:
+            continue
+        positions.append({
+            "ticker": b["ticker"],
+            "name": b["name"],
+            "entry": b["close"],
+            "entry_date": asof_s,
+            "last_checked": asof_s,
+            "stop": b["stop"],
+            "target_ema": b["target_ema"],
+            "target_2r": b["target_2r"],
+            "days": 0,
+        })
+        open_t.add(b["ticker"])
+        msgs.insert(
+            0,
+            f"[매수 신호] {b['name']} ({b['ticker']})\n"
+            f"  종가 {fmt_px(b['close'], market)} | 이격 최저 {b['dev_min']}% (기준 {b['th']}%)\n"
+            f"  RSI 최저 {b['rsi_min']} | MACD히스토 {b['hist_prev']:+.3g}→{b['hist']:+.3g}\n"
+            f"  손절 {fmt_px(b['stop'], market)} | 익절① 25EMA {fmt_px(b['target_ema'], market)}"
+            f" | 익절② 2R {fmt_px(b['target_2r'], market)}",
+        )
 
-    if closed_today:
-        history = closed_today + history
+    watch = sorted([r for r in rows if r["stage"] == 2], key=lambda r: r["dev_min"])
+    flag = "한국" if market == "KR" else "미국"
+    reg_txt = "상승장(지수>200일선)" if regime == "bull" else "하락장(지수<200일선)"
 
+    head = f"[BNF 신호 {flag} · {asof_s}]\n시장: {reg_txt}\n"
+    if msgs:
+        body = "\n\n".join(msgs)
+    else:
+        body = "오늘은 매수/청산 신호가 없습니다."
+
+    if watch:
+        body += "\n\n[대기 종목] (이격·RSI 충족, MACD 전환 대기)\n" + "\n".join(
+            f"  · {w['name']} ({w['ticker']}) 이격 {w['dev']}% RSI {w['rsi']}" for w in watch[:15]
+        )
+
+    if positions:
+        body += f"\n\n[추적 중 {len(positions)}건]"
+
+    telegram(head + "\n" + body)
+
+    # 저장
     rows.sort(key=lambda r: r["dev"])
-    out_payload = {
+    updated_str = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    active_thresholds = {
+        g: resolve_threshold(g, regime)
+        for g in CFG["thresholds"]
+        if not str(g).startswith("_")
+    }
+
+    out = {
         "market": market,
         "asof": asof_s,
         "regime": regime,
         "index": idx_info,
-        "updated": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
+        "updated": updated_str,
+        "thresholds": active_thresholds,
         "buys": buys,
         "watch": watch,
-        "closed_today": closed_today,
         "positions": positions,
         "history": history[:100],
         "candidates": [r for r in rows if r["stage"] >= 1 or r["dev"] <= -10][:80],
         "count": len(rows),
     }
 
+    meta[market] = {
+        "last_asof": asof_s,
+        "updated": updated_str,
+        "regime": regime,
+        "buys": len(buys),
+        "watch": len(watch),
+        "positions": len(positions),
+        "count": len(rows),
+    }
+
     (DATA_DIR / f"{market.lower()}.json").write_text(
-        json.dumps(out_payload, ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     pos_file.write_text(json.dumps(positions, ensure_ascii=False, indent=2), encoding="utf-8")
     hist_file.write_text(json.dumps(history[:300], ensure_ascii=False, indent=2), encoding="utf-8")
-
-    meta[market] = {
-        "last_asof": asof_s,
-        "updated": out_payload["updated"],
-        "buys": len(buys),
-        "watch": len(watch),
-        "closed": len(closed_today),
-        "positions": len(positions),
-    }
     meta_file.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    lines = [f"📊 BNF 신호 리포트 ({market}) · {asof_s} | 국면: {regime}"]
-
-    if buys:
-        lines.append("\n🟢 [매수 신호]")
-        for b in buys:
-            lines.append(
-                f"- {b['name']} ({b['ticker']}) 종가 {b['price']} | "
-                f"이격 {b['dev']}% (기준 {b['th_dev']}%) | RSI {b['rsi']} | "
-                f"MACD {b['macd_hist_prev']}→{b['macd_hist_cur']} | "
-                f"손절 {b['stop_price']} / 25EMA {b['target_ema25']} / 2R {b['target_2r']}"
-            )
-    else:
-        lines.append("\n💤 오늘 신규 매수 신호 없음")
-
-    if closed_today:
-        lines.append("\n🔔 [청산 발생]")
-        for c in closed_today:
-            lines.append(
-                f"- {c['name']} ({c['ticker']}) {c['exit_reason']} | "
-                f"청산가 {c['exit_price']} ({c['return_pct']:+.2f}%)"
-            )
-
-    if watch:
-        lines.append("\n👀 [관찰/대기 종목]")
-        for w in watch[:10]:
-            st_label = "대기(이격+RSI)" if w["stage"] == 2 else "관찰(이격)"
-            lines.append(
-                f"- [{st_label}] {w['name']} ({w['ticker']}) | "
-                f"이격 {w['dev']}% (기준 {w['th_dev']}%) | RSI {w['rsi']}"
-            )
-
-    lines.append(f"\n📌 현재 추적 포지션: {len(positions)}건")
-    send_telegram("\n".join(lines))
-
-    print(
-        f"[{market}] 완료 asof={asof_s} 매수={len(buys)} "
-        f"대기={len(watch)} 청산={len(closed_today)} 추적={len(positions)}"
-    )
+    print(f"[{market}] 완료 asof={asof_s} 매수={len(buys)} 대기={len(watch)} 추적={len(positions)}")
 
 
 if __name__ == "__main__":
-    targets = sys.argv[1:] if len(sys.argv) > 1 else ["KR", "US"]
-    for m in targets:
-        run(m)
+    for m in (sys.argv[1:] or ["KR", "US"]):
+        run(m.upper())
