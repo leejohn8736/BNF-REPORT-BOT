@@ -42,7 +42,7 @@ DEFAULT_CFG = {
     },
     "thresholds": {
         "large": {"bull": -20, "bear": -25},
-        "volatile": {"bull": -30, "bear": -35},
+        "volatile": {"bull": -25, "bear": -30},
     },
     "KR": {
         "regime_index": "^KS11",
@@ -52,8 +52,10 @@ DEFAULT_CFG = {
     },
     "US": {
         "regime_index": "QQQ",
-        "large": ["QQQ", "SPY", "DIA", "IWM", "SMH", "SOXX", "XLK", "XLF", "XLE", "ARKK"],
-        "volatile": ["TQQQ", "QLD", "SOXL", "UPRO", "SSO", "TECL", "FNGU", "LABU", "TNA", "NVDL", "TSLL", "CONL", "BITX", "MSTR", "COIN", "PLTR"],
+        "dow30": ["AAPL", "MSFT", "NVDA", "JPM", "V", "UNH", "GS", "HD", "CAT", "WMT"],
+        "sp500_core": ["AMZN", "GOOGL", "META", "TSLA", "AVGO", "LLY", "XOM", "COST"],
+        "large": ["SPY", "QQQ", "DIA", "IWM", "SMH", "SOXX", "XLK", "XLF", "XLE"],
+        "volatile": ["PLTR", "COIN", "MSTR", "CRWD", "SNOW", "SHOP", "NET", "ARM", "SMCI", "IONQ"],
         "nasdaq100": ["AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA"],
     },
 }
@@ -145,8 +147,10 @@ def kr_universe():
 def us_universe():
     u = CFG["US"]
     out = {}
-    for t in (u.get("nasdaq100") or []) + (u.get("large") or []):
-        out[str(t)] = {"name": str(t), "group": "large"}
+    large_keys = ("dow30", "sp500_core", "nasdaq100", "large")
+    for k in large_keys:
+        for t in (u.get(k) or []):
+            out[str(t)] = {"name": str(t), "group": "large"}
     for t in (u.get("volatile") or []):
         out[str(t)] = {"name": str(t), "group": "volatile"}
     if not out:
