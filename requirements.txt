@@ -2,4 +2,4 @@ yfinance>=0.2.30
 requests>=2.32.0
 pandas>=2.0.0
 numpy>=1.24.0
-FinanceDataReader>=0.9.50
+finance-datareader>=0.9.50
