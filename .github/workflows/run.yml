@@ -1,6 +1,9 @@
 name: BNF 신호 리포트
 
 on:
+  schedule:
+    - cron: "40 7 * * 1-5"    # 한국장 마감 후 16:40 KST (월~금)
+    - cron: "40 21 * * 1-5"   # 미국장 마감 후 06:40 KST (화~토)
   workflow_dispatch:
     inputs:
       market:
@@ -14,11 +17,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: integrated-stock-dividend-bot
+  group: bnf-signal-report
   cancel-in-progress: false
 
 jobs:
-  run-all-tasks:
+  run-bnf-signal:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -31,7 +34,7 @@ jobs:
           echo "Current KST Hour: $KST_HOUR"
           if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
             if [ "$KST_HOUR" -lt 5 ] || [ "$KST_HOUR" -gt 22 ]; then
-              echo "Outside cron-job operating hours (05:00-22:59 KST). Skipping."
+              echo "Outside operating hours (05:00-22:59 KST). Skipping."
               echo "run_allowed=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi
@@ -49,35 +52,18 @@ jobs:
         if: steps.time_check.outputs.run_allowed == 'true'
         run: |
           python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          pip install requests beautifulsoup4 curl_cffi yfinance pandas pytz scipy pyyaml pyarrow pandas_datareader tqdm google-genai
+          pip install -r requirements.txt
 
-      # -------------------------------------------------------------
-      # [1단계] 배당 및 뉴스 알림 스크립트 실행 (main.py)
-      # -------------------------------------------------------------
-      - name: Run Dividend/News Alert (main.py)
-        if: steps.time_check.outputs.run_allowed == 'true'
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          echo "=== Running Dividend Alert (main.py) ==="
-          if [ -f main.py ]; then
-            timeout 60s python main.py || echo "main.py finished or timed out gracefully."
-          else
-            echo "main.py not found, skipping."
-          fi
-
-      # -------------------------------------------------------------
-      # [2단계] 주식 신호 분석 봇을 위한 시장(Market) 선택 분기 로직
-      # -------------------------------------------------------------
-      - name: Pick market for Signal Bot
+      - name: Pick market
         id: m
         if: steps.time_check.outputs.run_allowed == 'true'
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             M="${{ github.event.inputs.market }}"
+          elif [ "${{ github.event.schedule }}" = "40 7 * * 1-5" ]; then
+            M="KR"
+          elif [ "${{ github.event.schedule }}" = "40 21 * * 1-5" ]; then
+            M="US"
           else
             M="ALL"
           fi
@@ -85,32 +71,19 @@ jobs:
           [ "$M" = "ALL" ] && M="KR US"
           echo "markets=$M" >> "$GITHUB_OUTPUT"
 
-      # -------------------------------------------------------------
-      # [3단계] 주식 신호 봇 스크립트 실행 (bnf_signal.py)
-      # -------------------------------------------------------------
-      - name: Run Stock Signal Bot (bnf_signal.py)
+      - name: Run signals
         if: steps.time_check.outputs.run_allowed == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          echo "=== Running Stock Signal Bot (bnf_signal.py) ==="
-          if [ -f bnf_signal.py ]; then
-            python bnf_signal.py ${{ steps.m.outputs.markets }}
-          else
-            echo "bnf_signal.py not found, skipping."
-          fi
+        run: python bnf_signal.py ${{ steps.m.outputs.markets }}
 
-      # -------------------------------------------------------------
-      # [4단계] 실행 결과 상태 및 데이터 자동 Git 동기화 (Commit & Push)
-      # -------------------------------------------------------------
       - name: Commit and push results
         if: always() && steps.time_check.outputs.run_allowed == 'true'
         run: |
-          git config --global user.name "bot-runner"
-          git config --global user.email "bot-runner@users.noreply.github.com"
-          git add docs/data state sent_links.txt ./checkpoints/ ./logs/ || true
-          git diff --cached --quiet || git commit -m "auto: update integrated bot states and data" || true
+          git config --global user.name "bnf-bot"
+          git config --global user.email "bnf-bot@users.noreply.github.com"
+          git add docs/data state || true
+          git diff --cached --quiet || git commit -m "signal update $(date -u +%F)"
           git pull --rebase && git push origin main || echo "Push skipped"
