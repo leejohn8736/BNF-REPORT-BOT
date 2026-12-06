@@ -517,7 +517,7 @@ def run(market: str):
     flag = "한국" if market == "KR" else "미국"
     reg_txt = "상승장(지수>200일선)" if regime == "bull" else "하락장(지수<200일선)"
 
-    head = f"[BNF 신호 {flag} · {asof_s}]\n시장: {reg_txt}\n"
+    head = f"[BNF 신호 리포트 {flag} · {asof_s}]\n시장: {reg_txt}\n"
     if msgs:
         body = "\n\n".join(msgs)
     else:
