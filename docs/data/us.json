@@ -7,7 +7,7 @@
     "close": 654.41,
     "ma": 684.33
   },
-  "updated": "2026-12-06 18:40 KST",
+  "updated": "2026-12-06 18:50 KST",
   "thresholds": {
     "large": -25.0,
     "volatile": -30.0
@@ -172,6 +172,23 @@
       "date": "2026-12-04"
     },
     {
+      "ticker": "ORCL",
+      "name": "ORCL",
+      "group": "large",
+      "th": -25.0,
+      "close": 97.52,
+      "ema": 114.511,
+      "dev": -14.84,
+      "dev_min": -17.49,
+      "rsi": 35.2,
+      "rsi_min": 31.9,
+      "hist": -0.4217,
+      "hist_prev": 0.0825,
+      "vol_ratio": 1.87,
+      "stage": 0,
+      "date": "2026-12-04"
+    },
+    {
       "ticker": "ARM",
       "name": "ARM",
       "group": "volatile",
@@ -202,6 +219,23 @@
       "hist": 1.5196,
       "hist_prev": 1.8184,
       "vol_ratio": 0.88,
+      "stage": 0,
+      "date": "2026-12-04"
+    },
+    {
+      "ticker": "CRM",
+      "name": "CRM",
+      "group": "large",
+      "th": -25.0,
+      "close": 180.23,
+      "ema": 202.472,
+      "dev": -10.99,
+      "dev_min": -16.16,
+      "rsi": 29.6,
+      "rsi_min": 20.7,
+      "hist": -0.3996,
+      "hist_prev": -0.0854,
+      "vol_ratio": 1.25,
       "stage": 0,
       "date": "2026-12-04"
     },
@@ -291,5 +325,5 @@
       "date": "2026-12-04"
     }
   ],
-  "count": 131
+  "count": 171
 }
