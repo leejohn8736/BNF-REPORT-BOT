@@ -3,7 +3,7 @@
   "mode": "rsi_overbought",
   "rsi_overbought": 70.0,
   "asof": "2026-12-07",
-  "updated": "2026-12-08 06:14 KST",
+  "updated": "2026-12-08 07:14 KST",
   "entered": [
     {
       "ticker": "PG",
@@ -21,10 +21,10 @@
       "ticker": "DIS",
       "name": "DIS",
       "group": "dow30",
-      "close": 132.93,
+      "close": 132.94,
       "rsi": 74.7,
       "rsi_prev": 71.1,
-      "dev": 8.2,
+      "dev": 8.21,
       "date": "2026-12-07"
     }
   ],
