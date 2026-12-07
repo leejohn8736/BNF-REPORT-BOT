@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       market:
-        description: "KR / US / ALL"
+        description: "KR / US / US1 / ALL"
         default: "ALL"
         type: string
   repository_dispatch:
@@ -59,16 +59,20 @@ jobs:
         if: steps.time_check.outputs.run_allowed == 'true'
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            M="${{ github.event.inputs.market }}"
+            RAW_M="${{ github.event.inputs.market }}"
           elif [ "${{ github.event.schedule }}" = "40 7 * * 1-5" ]; then
-            M="KR"
+            RAW_M="KR"
           elif [ "${{ github.event.schedule }}" = "40 21 * * 1-5" ]; then
-            M="US"
+            RAW_M="US"
           else
-            M="ALL"
+            RAW_M="ALL"
           fi
+
+          M=$(echo "$RAW_M" | tr '[:lower:]' '[:upper:]' | xargs)
           [ -z "$M" ] && M="ALL"
-          [ "$M" = "ALL" ] && M="KR US"
+          if [ "$M" = "ALL" ]; then
+            M="KR US US1"
+          fi
           echo "markets=$M" >> "$GITHUB_OUTPUT"
 
       - name: Run signals
