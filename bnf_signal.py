@@ -1,10 +1,9 @@
 """
-BNF 25일선 이격도 역추세 신호 알림 시스템
-- 단계1 관찰: 종가가 25EMA 대비 기준 이격도 이하
-- 단계2 대기: + 최근 RSI(14) 과매도(<=30)
-- 매수 신호: 최근 N일 내 이격도·RSI 조건 충족 + 오늘 MACD 히스토그램이 0선 아래→위 전환
-- 청산 추적: 손절(직전 저점) / 익절(25EMA 도달) / 2R 도달 / 보유기간 만료
-사용법: python bnf_signal.py KR    또는    python bnf_signal.py US
+BNF 25일선 이격도 역추세 신호 알림 시스템 + US1(다우+S&P500 RSI 70 과열) 리포트
+사용법:
+  python bnf_signal.py KR
+  python bnf_signal.py US
+  python bnf_signal.py US1
 """
 import datetime as dt
 import json
@@ -35,6 +34,7 @@ DEFAULT_CFG = {
         "ema_len": 25,
         "rsi_len": 14,
         "rsi_oversold": 30,
+        "rsi_overbought": 70,
         "lookback_days": 10,
         "stop_lookback_days": 10,
         "max_hold_days": 20,
@@ -52,11 +52,14 @@ DEFAULT_CFG = {
     },
     "US": {
         "regime_index": "QQQ",
-        "dow30": ["AAPL", "MSFT", "NVDA", "JPM", "V", "UNH", "GS", "HD", "CAT", "WMT"],
-        "sp500_core": ["AMZN", "GOOGL", "META", "TSLA", "AVGO", "LLY", "XOM", "COST"],
         "large": ["SPY", "QQQ", "DIA", "IWM", "SMH", "SOXX", "XLK", "XLF", "XLE"],
         "volatile": ["PLTR", "COIN", "MSTR", "CRWD", "SNOW", "SHOP", "NET", "ARM", "SMCI", "IONQ"],
         "nasdaq100": ["AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA"],
+    },
+    "US1": {
+        "regime_index": "DIA",
+        "dow30": ["AAPL", "MSFT", "NVDA", "JPM", "V", "UNH", "GS", "HD", "CAT", "WMT"],
+        "sp500": ["AMZN", "GOOGL", "META", "TSLA", "AVGO", "LLY", "XOM", "COST"],
     },
 }
 
@@ -85,6 +88,7 @@ def load_cfg() -> dict:
         },
         "KR": {**DEFAULT_CFG["KR"], **(raw.get("KR") or {})},
         "US": {**DEFAULT_CFG["US"], **(raw.get("US") or {})},
+        "US1": {**DEFAULT_CFG["US1"], **(raw.get("US1") or {})},
     }
     for grp in ("large", "volatile"):
         if isinstance(cfg["thresholds"].get(grp), dict):
@@ -147,10 +151,8 @@ def kr_universe():
 def us_universe():
     u = CFG["US"]
     out = {}
-    large_keys = ("dow30", "sp500_core", "nasdaq100", "large")
-    for k in large_keys:
-        for t in (u.get(k) or []):
-            out[str(t)] = {"name": str(t), "group": "large"}
+    for t in (u.get("nasdaq100") or []) + (u.get("large") or []):
+        out[str(t)] = {"name": str(t), "group": "large"}
     for t in (u.get("volatile") or []):
         out[str(t)] = {"name": str(t), "group": "volatile"}
     if not out:
@@ -158,6 +160,18 @@ def us_universe():
             "AAPL": {"name": "AAPL", "group": "large"},
             "TSLA": {"name": "TSLA", "group": "volatile"},
         }
+    return out
+
+
+def us1_universe():
+    """US1 전용: 다우 30 + S&P 500 종목 풀."""
+    u = CFG.get("US1") or {}
+    out = {}
+    for t in (u.get("dow30") or []):
+        out[str(t)] = {"name": str(t), "group": "dow30"}
+    for t in (u.get("sp500") or u.get("sp500_core") or []):
+        if str(t) not in out:
+            out[str(t)] = {"name": str(t), "group": "sp500"}
     return out
 
 
@@ -315,9 +329,121 @@ def calc_stop_and_targets(ind: pd.DataFrame, entry: float, ema_val: float):
     return round(stop, 4), round(float(ema_val), 4), round(target_2r, 4)
 
 
-# ---------------------------------------------------------------- 메인
+# ---------------------------------------------------------------- US1: RSI 70 과열 전용
+def run_us1():
+    universe = us1_universe()
+    mkt_cfg = CFG.get("US1", DEFAULT_CFG["US1"])
+    idx_t = mkt_cfg.get("regime_index", "DIA")
+    ob_th = float(R.get("rsi_overbought", 70))
+
+    print(f"[US1] 다우/S&P500 종목 {len(universe)}개 다운로드 시작...")
+    data = download(list(universe.keys()) + [idx_t], period="1y")
+
+    asof = None
+    entered = []   # 직전 < 70 이고 당일 >= 70 (과열 진입)
+    holding = []   # 전일도 >= 70 이고 당일도 >= 70 (과열 유지)
+
+    for t, info in universe.items():
+        if t not in data:
+            continue
+        try:
+            ind = indicators(data[t])
+            if len(ind) < 20 or pd.isna(ind["rsi"].iloc[-1]) or pd.isna(ind["rsi"].iloc[-2]):
+                continue
+
+            last = ind.iloc[-1]
+            prev = ind.iloc[-2]
+            d_last = ind.index[-1].date()
+            asof = max(asof, d_last) if asof else d_last
+
+            rsi_now = float(last["rsi"])
+            rsi_prev = float(prev["rsi"])
+            if rsi_now < ob_th:
+                continue
+
+            item = {
+                "ticker": t,
+                "name": info.get("name", t),
+                "group": info.get("group", "sp500"),
+                "close": round(float(last["close"]), 2),
+                "rsi": round(rsi_now, 1),
+                "rsi_prev": round(rsi_prev, 1),
+                "dev": round(float(last["dev"]), 2),
+                "date": str(d_last),
+            }
+            if rsi_prev < ob_th:
+                entered.append(item)
+            else:
+                holding.append(item)
+        except Exception as e:
+            print(f"[US1] {t} RSI 계산 실패: {e}")
+
+    if asof is None:
+        print("[US1] 유효한 시세 데이터가 없습니다.")
+        return
+
+    asof_s = str(asof)
+    entered.sort(key=lambda x: x["rsi"], reverse=True)
+    holding.sort(key=lambda x: x["rsi"], reverse=True)
+
+    head = f"[RSI {int(ob_th)} 과열 리포트 미국(다우·S&P500) · {asof_s}]\n조건: RSI({int(R['rsi_len'])}) ≥ {ob_th:g} 과열 진입\n"
+    parts = []
+    if entered:
+        lines = [
+            f"  · {x['name']} ({x['ticker']}) RSI {x['rsi_prev']}→{x['rsi']} | 종가 {fmt_px(x['close'], 'US')}"
+            for x in entered
+        ]
+        parts.append(f"[과열 신규 진입 {len(entered)}건]\n" + "\n".join(lines))
+    else:
+        parts.append(f"오늘은 RSI {ob_th:g} 과열 신규 진입 종목이 없습니다.")
+
+    if holding:
+        lines = [
+            f"  · {x['name']} ({x['ticker']}) RSI {x['rsi']} | 종가 {fmt_px(x['close'], 'US')}"
+            for x in holding[:15]
+        ]
+        parts.append(f"[과열 유지 중 {len(holding)}건]\n" + "\n".join(lines))
+
+    telegram(head + "\n" + "\n\n".join(parts))
+
+    updated_str = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    out = {
+        "market": "US1",
+        "mode": "rsi_overbought",
+        "rsi_overbought": ob_th,
+        "asof": asof_s,
+        "updated": updated_str,
+        "entered": entered,
+        "holding": holding,
+        "count": len(universe),
+    }
+    (DATA_DIR / "us1.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    meta_file = STATE_DIR / "meta_US1.json"
+    meta_file.write_text(
+        json.dumps(
+            {
+                "last_asof": asof_s,
+                "updated": updated_str,
+                "entered": len(entered),
+                "holding": len(holding),
+                "count": len(universe),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    print(f"[US1] 완료 asof={asof_s} 과열진입={len(entered)} 과열유지={len(holding)}")
+
+
+# ---------------------------------------------------------------- 메인(KR / US)
 def run(market: str):
     market = market.upper()
+    if market == "US1":
+        run_us1()
+        return
+
     universe = kr_universe() if market == "KR" else us_universe()
     mkt_cfg = CFG.get(market, DEFAULT_CFG.get(market, {}))
     idx_t = mkt_cfg.get("regime_index", "^KS11" if market == "KR" else "QQQ")
