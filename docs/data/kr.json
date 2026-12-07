@@ -7,7 +7,7 @@
     "close": 5223.94,
     "ma": 6518.48
   },
-  "updated": "2026-12-07 16:13 KST",
+  "updated": "2026-12-07 17:13 KST",
   "thresholds": {
     "large": -25.0,
     "volatile": -30.0
@@ -44,7 +44,7 @@
       "rsi_min": 29.3,
       "hist": 6261.8865,
       "hist_prev": 6664.3642,
-      "vol_ratio": 0.87,
+      "vol_ratio": 0.89,
       "stage": 2,
       "date": "2026-12-07"
     }
@@ -77,7 +77,7 @@
       "rsi_min": 36.4,
       "hist": -1591.1659,
       "hist_prev": -1528.7698,
-      "vol_ratio": 0.94,
+      "vol_ratio": 0.95,
       "stage": 0,
       "date": "2026-12-07"
     },
@@ -94,7 +94,7 @@
       "rsi_min": 35.8,
       "hist": 1605.1194,
       "hist_prev": 2168.1549,
-      "vol_ratio": 0.64,
+      "vol_ratio": 0.65,
       "stage": 0,
       "date": "2026-12-07"
     },
@@ -111,7 +111,7 @@
       "rsi_min": 38.6,
       "hist": -199.7028,
       "hist_prev": 11.7142,
-      "vol_ratio": 0.45,
+      "vol_ratio": 0.46,
       "stage": 0,
       "date": "2026-12-07"
     },
@@ -145,7 +145,7 @@
       "rsi_min": 41.7,
       "hist": -280.3976,
       "hist_prev": -147.0195,
-      "vol_ratio": 0.53,
+      "vol_ratio": 0.54,
       "stage": 0,
       "date": "2026-12-07"
     },
@@ -230,7 +230,7 @@
       "rsi_min": 32.0,
       "hist": 677.5241,
       "hist_prev": 747.0461,
-      "vol_ratio": 0.47,
+      "vol_ratio": 0.48,
       "stage": 0,
       "date": "2026-12-07"
     },
@@ -281,7 +281,7 @@
       "rsi_min": 41.8,
       "hist": 95.5715,
       "hist_prev": 428.5047,
-      "vol_ratio": 1.03,
+      "vol_ratio": 1.04,
       "stage": 0,
       "date": "2026-12-07"
     },
@@ -298,7 +298,7 @@
       "rsi_min": 35.8,
       "hist": 2754.5305,
       "hist_prev": 3257.1277,
-      "vol_ratio": 0.52,
+      "vol_ratio": 0.54,
       "stage": 0,
       "date": "2026-12-07"
     },
@@ -315,7 +315,7 @@
       "rsi_min": 29.3,
       "hist": 6261.8865,
       "hist_prev": 6664.3642,
-      "vol_ratio": 0.87,
+      "vol_ratio": 0.89,
       "stage": 2,
       "date": "2026-12-07"
     }
