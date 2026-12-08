@@ -3,18 +3,8 @@
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
   "asof": "2026-12-08",
-  "updated": "2026-12-08 18:14 KST",
+  "updated": "2026-12-08 19:14 KST",
   "entered": [
-    {
-      "ticker": "042000.KQ",
-      "name": "카페24",
-      "group": "volatile",
-      "close": 22100.0,
-      "rsi": 74.4,
-      "rsi_prev": 60.1,
-      "dev": 40.79,
-      "date": "2026-12-08"
-    },
     {
       "ticker": "001800.KS",
       "name": "오리온홀딩스",
