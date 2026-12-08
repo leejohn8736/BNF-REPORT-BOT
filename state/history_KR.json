@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "ticker": "115450.KQ",
+    "name": "HLB테라퓨틱스",
+    "entry": 1054.0,
+    "entry_date": "2026-12-07",
+    "last_checked": "2026-12-08",
+    "stop": 1032.92,
+    "target_ema": 1534.3368,
+    "target_2r": 1096.16,
+    "days": 1,
+    "last_close": 1042.0,
+    "exit": 1032.92,
+    "exit_date": "2026-12-08",
+    "result": "[손절]",
+    "ret": -2.0
+  }
+]
