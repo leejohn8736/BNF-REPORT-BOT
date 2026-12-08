@@ -1,7 +1,8 @@
 """
-BNF 25일선 이격도 역추세 신호 알림 시스템 + US1(다우+S&P500+나스닥100 RSI 65 과열) 리포트
+BNF 25일선 이격도 역추세 신호 알림 시스템 + US1/KR1 RSI 65 과열 리포트
 사용법:
   python bnf_signal.py KR
+  python bnf_signal.py KR1
   python bnf_signal.py US
   python bnf_signal.py US1
 """
@@ -50,6 +51,12 @@ DEFAULT_CFG = {
         "kosdaq_top_n": 150,
         "extra": {},
     },
+    "KR1": {
+        "regime_index": "^KS11",
+        "kospi_top_n": 200,
+        "kosdaq_top_n": 150,
+        "extra": {},
+    },
     "US": {
         "regime_index": "QQQ",
         "large": ["SPY", "QQQ", "DIA", "IWM", "SMH", "SOXX", "XLK", "XLF", "XLE"],
@@ -88,6 +95,7 @@ def load_cfg() -> dict:
             **(raw.get("thresholds") or {}),
         },
         "KR": {**DEFAULT_CFG["KR"], **(raw.get("KR") or {})},
+        "KR1": {**DEFAULT_CFG["KR1"], **(raw.get("KR1") or {})},
         "US": {**DEFAULT_CFG["US"], **(raw.get("US") or {})},
         "US1": {**DEFAULT_CFG["US1"], **(raw.get("US1") or {})},
     }
@@ -106,10 +114,10 @@ KST = dt.timezone(dt.timedelta(hours=9))
 
 
 # ---------------------------------------------------------------- 유니버스
-def kr_universe():
+def kr_universe(cfg_section: str = "KR"):
     """코스피 시총 상위 N(large) + 코스닥 시총 상위 N(volatile). 실패 시 캐시/기본값 사용."""
     cache = STATE_DIR / "kr_universe.json"
-    kr_cfg = CFG["KR"]
+    kr_cfg = CFG.get(cfg_section) or CFG["KR"]
     if fdr is not None:
         try:
             out = {}
@@ -138,7 +146,7 @@ def kr_universe():
                 cache.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
                 return out
         except Exception as e:
-            print(f"[KR] 종목목록 조회 실패, 캐시 사용: {e}")
+            print(f"[{cfg_section}] 종목목록 조회 실패, 캐시 사용: {e}")
 
     cached = load_json(cache, {})
     if isinstance(cached, dict) and cached:
@@ -335,6 +343,117 @@ def calc_stop_and_targets(ind: pd.DataFrame, entry: float, ema_val: float):
     return round(stop, 4), round(float(ema_val), 4), round(target_2r, 4)
 
 
+# ---------------------------------------------------------------- KR1: RSI 65 과열 전용
+def run_kr1():
+    universe = kr_universe("KR1")
+    mkt_cfg = CFG.get("KR1", DEFAULT_CFG["KR1"])
+    idx_t = mkt_cfg.get("regime_index", "^KS11")
+    ob_th = float(R.get("rsi_overbought", 65))
+
+    print(f"[KR1] 한국 종목 {len(universe)}개 다운로드 시작...")
+    data = download(list(universe.keys()) + [idx_t], period="1y")
+
+    asof = None
+    entered = []
+    holding = []
+
+    for t, info in universe.items():
+        if t not in data:
+            continue
+        try:
+            ind = indicators(data[t])
+            if len(ind) < 20 or pd.isna(ind["rsi"].iloc[-1]) or pd.isna(ind["rsi"].iloc[-2]):
+                continue
+
+            last = ind.iloc[-1]
+            prev = ind.iloc[-2]
+            d_last = ind.index[-1].date()
+            asof = max(asof, d_last) if asof else d_last
+
+            rsi_now = float(last["rsi"])
+            rsi_prev = float(prev["rsi"])
+            if rsi_now < ob_th:
+                continue
+
+            item = {
+                "ticker": t,
+                "name": info.get("name", t),
+                "group": info.get("group", "large"),
+                "close": round(float(last["close"]), 0),
+                "rsi": round(rsi_now, 1),
+                "rsi_prev": round(rsi_prev, 1),
+                "dev": round(float(last["dev"]), 2),
+                "date": str(d_last),
+            }
+            if rsi_prev < ob_th:
+                entered.append(item)
+            else:
+                holding.append(item)
+        except Exception as e:
+            print(f"[KR1] {t} RSI 계산 실패: {e}")
+
+    if asof is None:
+        print("[KR1] 유효한 시세 데이터가 없습니다.")
+        return
+
+    asof_s = str(asof)
+    entered.sort(key=lambda x: x["rsi"], reverse=True)
+    holding.sort(key=lambda x: x["rsi"], reverse=True)
+
+    head = (
+        f"[RSI {ob_th:g} 과열 리포트 한국(코스피·코스닥) · {asof_s}]\n"
+        f"조건: RSI({int(R['rsi_len'])}) ≥ {ob_th:g} 과열 진입\n"
+    )
+    parts = []
+    if entered:
+        lines = [
+            f"  · {x['name']} ({x['ticker']}) RSI {x['rsi_prev']}→{x['rsi']} | 종가 {fmt_px(x['close'], 'KR')}"
+            for x in entered
+        ]
+        parts.append(f"[과열 신규 진입 {len(entered)}건]\n" + "\n".join(lines))
+    else:
+        parts.append(f"오늘은 RSI {ob_th:g} 과열 신규 진입 종목이 없습니다.")
+
+    if holding:
+        lines = [
+            f"  · {x['name']} ({x['ticker']}) RSI {x['rsi']} | 종가 {fmt_px(x['close'], 'KR')}"
+            for x in holding[:15]
+        ]
+        parts.append(f"[과열 유지 중 {len(holding)}건]\n" + "\n".join(lines))
+
+    telegram(head + "\n" + "\n\n".join(parts))
+
+    updated_str = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    out = {
+        "market": "KR1",
+        "mode": "rsi_overbought",
+        "rsi_overbought": ob_th,
+        "asof": asof_s,
+        "updated": updated_str,
+        "entered": entered,
+        "holding": holding,
+        "count": len(universe),
+    }
+    (DATA_DIR / "kr1.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    meta_file = STATE_DIR / "meta_KR1.json"
+    meta_file.write_text(
+        json.dumps(
+            {
+                "last_asof": asof_s,
+                "updated": updated_str,
+                "entered": len(entered),
+                "holding": len(holding),
+                "count": len(universe),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    print(f"[KR1] 완료 asof={asof_s} 과열진입={len(entered)} 과열유지={len(holding)}")
+
+
 # ---------------------------------------------------------------- US1: RSI 65 과열 전용
 def run_us1():
     universe = us1_universe()
@@ -346,8 +465,8 @@ def run_us1():
     data = download(list(universe.keys()) + [idx_t], period="1y")
 
     asof = None
-    entered = []   # 직전 < 65 이고 당일 >= 65 (과열 진입)
-    holding = []   # 전일도 >= 65 이고 당일도 >= 65 (과열 유지)
+    entered = []
+    holding = []
 
     for t, info in universe.items():
         if t not in data:
@@ -446,21 +565,23 @@ def run_us1():
     print(f"[US1] 완료 asof={asof_s} 과열진입={len(entered)} 과열유지={len(holding)}")
 
 
-# ---------------------------------------------------------------- 메인(KR / US)
+# ---------------------------------------------------------------- 메인(KR / KR1 / US / US1)
 def run(market: str):
     market = market.upper()
+    if market == "KR1":
+        run_kr1()
+        return
     if market == "US1":
         run_us1()
         return
 
-    universe = kr_universe() if market == "KR" else us_universe()
+    universe = kr_universe("KR") if market == "KR" else us_universe()
     mkt_cfg = CFG.get(market, DEFAULT_CFG.get(market, {}))
     idx_t = mkt_cfg.get("regime_index", "^KS11" if market == "KR" else "QQQ")
 
     print(f"[{market}] 종목 {len(universe)}개 다운로드 시작...")
     data = download(list(universe.keys()) + [idx_t], period="2y")
 
-    # 시장 국면 (200일 이동평균)
     regime = "bull"
     idx_info = {}
     regime_ma_len = int(R["regime_ma_len"])
@@ -564,7 +685,6 @@ def run(market: str):
     msgs = []
     max_hold = int(R["max_hold_days"])
 
-    # 보유(가상) 포지션 청산 체크
     still_open = []
     for p in positions:
         t = p.get("ticker")
@@ -626,7 +746,6 @@ def run(market: str):
 
     positions = still_open
 
-    # 신규 매수 신호 반영
     open_t = {p.get("ticker") for p in positions}
     for b in buys:
         if b["ticker"] in open_t:
@@ -672,7 +791,6 @@ def run(market: str):
 
     telegram(head + "\n" + body)
 
-    # 저장
     rows.sort(key=lambda r: r["dev"])
     updated_str = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
     active_thresholds = {
