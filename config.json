@@ -1,5 +1,5 @@
 {
-  "_설명": "BNF 및 US1(다우+S&P500 RSI 65 과열) 신호 설정",
+  "_설명": "BNF 및 US1(다우+S&P500+나스닥100 RSI 65 과열) 신호 설정",
   "rules": {
     "ema_len": 25,
     "rsi_len": 14,
@@ -50,7 +50,7 @@
     ]
   },
   "US1": {
-    "regime_index": "DIA",
+    "regime_index": "QQQ",
     "dow30": [
       "AAPL", "AMGN", "AXP", "BA", "CAT", "CRM", "CSCO", "CVX", "DIS", "DOW",
       "GS", "HD", "HON", "IBM", "INTC", "JNJ", "JPM", "KO", "MCD", "MMM",
@@ -62,6 +62,18 @@
       "LLY", "LOW", "MA", "META", "MU", "NFLX", "ORCL", "PEP", "PFE", "PM",
       "QCOM", "RTX", "SO", "SPGI", "SYK", "T", "TGT", "TJX", "TMO", "TSLA",
       "TXN", "UNP", "UPS", "VZ", "WFC", "XOM"
+    ],
+    "nasdaq100": [
+      "AAPL", "ABNB", "ADBE", "ADI", "ADP", "ADSK", "AEP", "AMAT", "AMD", "AMGN",
+      "AMZN", "APP", "ARM", "ASML", "AVGO", "AXON", "AZN", "BIIB", "BKNG", "BKR",
+      "CCEP", "CDNS", "CDW", "CEG", "CHTR", "CMCSA", "COST", "CPRT", "CRWD", "CSCO",
+      "CSGP", "CSX", "CTAS", "CTSH", "DASH", "DDOG", "DXCM", "EA", "EXC", "FANG",
+      "FAST", "FTNT", "GEHC", "GFS", "GILD", "GOOG", "GOOGL", "HON", "IDXX", "INTC",
+      "INTU", "ISRG", "KDP", "KHC", "KLAC", "LIN", "LRCX", "LULU", "MAR", "MCHP",
+      "MDLZ", "MELI", "META", "MNST", "MRVL", "MSFT", "MU", "NFLX", "NVDA", "NXPI",
+      "ODFL", "ON", "ORLY", "PANW", "PAYX", "PCAR", "PDD", "PEP", "PYPL", "QCOM",
+      "REGN", "ROP", "ROST", "SBUX", "SHOP", "SNPS", "TEAM", "TMUS", "TSLA", "TTD",
+      "TTWO", "TXN", "VRSK", "VRTX", "WBD", "WDAY", "XEL", "ZS"
     ]
   }
 }
