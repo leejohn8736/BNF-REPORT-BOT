@@ -1,5 +1,5 @@
 """
-BNF 25일선 이격도 역추세 신호 알림 시스템 + US1(다우+S&P500 RSI 70 과열) 리포트
+BNF 25일선 이격도 역추세 신호 알림 시스템 + US1(다우+S&P500+나스닥100 RSI 65 과열) 리포트
 사용법:
   python bnf_signal.py KR
   python bnf_signal.py US
@@ -34,7 +34,7 @@ DEFAULT_CFG = {
         "ema_len": 25,
         "rsi_len": 14,
         "rsi_oversold": 30,
-        "rsi_overbought": 70,
+        "rsi_overbought": 65,
         "lookback_days": 10,
         "stop_lookback_days": 10,
         "max_hold_days": 20,
@@ -57,9 +57,10 @@ DEFAULT_CFG = {
         "nasdaq100": ["AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA"],
     },
     "US1": {
-        "regime_index": "DIA",
+        "regime_index": "QQQ",
         "dow30": ["AAPL", "MSFT", "NVDA", "JPM", "V", "UNH", "GS", "HD", "CAT", "WMT"],
         "sp500": ["AMZN", "GOOGL", "META", "TSLA", "AVGO", "LLY", "XOM", "COST"],
+        "nasdaq100": ["AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA"],
     },
 }
 
@@ -164,14 +165,19 @@ def us_universe():
 
 
 def us1_universe():
-    """US1 전용: 다우 30 + S&P 500 종목 풀."""
+    """US1 전용: 다우 30 + S&P 500 + 나스닥 100 종목 풀(중복 제거)."""
     u = CFG.get("US1") or {}
     out = {}
-    for t in (u.get("dow30") or []):
-        out[str(t)] = {"name": str(t), "group": "dow30"}
-    for t in (u.get("sp500") or u.get("sp500_core") or []):
-        if str(t) not in out:
-            out[str(t)] = {"name": str(t), "group": "sp500"}
+    groups = (
+        ("dow30", u.get("dow30") or []),
+        ("sp500", u.get("sp500") or u.get("sp500_core") or []),
+        ("nasdaq100", u.get("nasdaq100") or []),
+    )
+    for grp, tickers in groups:
+        for t in tickers:
+            tk = str(t).strip()
+            if tk and tk not in out:
+                out[tk] = {"name": tk, "group": grp}
     return out
 
 
@@ -329,19 +335,19 @@ def calc_stop_and_targets(ind: pd.DataFrame, entry: float, ema_val: float):
     return round(stop, 4), round(float(ema_val), 4), round(target_2r, 4)
 
 
-# ---------------------------------------------------------------- US1: RSI 70 과열 전용
+# ---------------------------------------------------------------- US1: RSI 65 과열 전용
 def run_us1():
     universe = us1_universe()
     mkt_cfg = CFG.get("US1", DEFAULT_CFG["US1"])
-    idx_t = mkt_cfg.get("regime_index", "DIA")
-    ob_th = float(R.get("rsi_overbought", 70))
+    idx_t = mkt_cfg.get("regime_index", "QQQ")
+    ob_th = float(R.get("rsi_overbought", 65))
 
-    print(f"[US1] 다우/S&P500 종목 {len(universe)}개 다운로드 시작...")
+    print(f"[US1] 다우/S&P500/나스닥100 종목 {len(universe)}개 다운로드 시작...")
     data = download(list(universe.keys()) + [idx_t], period="1y")
 
     asof = None
-    entered = []   # 직전 < 70 이고 당일 >= 70 (과열 진입)
-    holding = []   # 전일도 >= 70 이고 당일도 >= 70 (과열 유지)
+    entered = []   # 직전 < 65 이고 당일 >= 65 (과열 진입)
+    holding = []   # 전일도 >= 65 이고 당일도 >= 65 (과열 유지)
 
     for t, info in universe.items():
         if t not in data:
@@ -364,7 +370,7 @@ def run_us1():
             item = {
                 "ticker": t,
                 "name": info.get("name", t),
-                "group": info.get("group", "sp500"),
+                "group": info.get("group", "nasdaq100"),
                 "close": round(float(last["close"]), 2),
                 "rsi": round(rsi_now, 1),
                 "rsi_prev": round(rsi_prev, 1),
@@ -386,7 +392,10 @@ def run_us1():
     entered.sort(key=lambda x: x["rsi"], reverse=True)
     holding.sort(key=lambda x: x["rsi"], reverse=True)
 
-    head = f"[RSI {int(ob_th)} 과열 리포트 미국(다우·S&P500) · {asof_s}]\n조건: RSI({int(R['rsi_len'])}) ≥ {ob_th:g} 과열 진입\n"
+    head = (
+        f"[RSI {ob_th:g} 과열 리포트 미국(다우·S&P500·나스닥100) · {asof_s}]\n"
+        f"조건: RSI({int(R['rsi_len'])}) ≥ {ob_th:g} 과열 진입\n"
+    )
     parts = []
     if entered:
         lines = [
