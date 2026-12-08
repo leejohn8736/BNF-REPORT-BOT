@@ -3,7 +3,7 @@
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
   "asof": "2026-12-08",
-  "updated": "2026-12-09 06:14 KST",
+  "updated": "2026-12-09 07:14 KST",
   "entered": [
     {
       "ticker": "FTNT",
@@ -101,10 +101,10 @@
       "ticker": "IBM",
       "name": "IBM",
       "group": "dow30",
-      "close": 286.29,
+      "close": 286.19,
       "rsi": 73.5,
       "rsi_prev": 66.1,
-      "dev": 14.24,
+      "dev": 14.2,
       "date": "2026-12-08"
     },
     {
