@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       market:
-        description: "KR / US / US1 / ALL"
+        description: "KR / KR1 / US / US1 / ALL"
         default: "ALL"
         type: string
   repository_dispatch:
@@ -71,7 +71,7 @@ jobs:
           M=$(echo "$RAW_M" | tr '[:lower:]' '[:upper:]' | xargs)
           [ -z "$M" ] && M="ALL"
           if [ "$M" = "ALL" ]; then
-            M="KR US US1"
+            M="KR KR1 US US1"
           fi
           echo "markets=$M" >> "$GITHUB_OUTPUT"
 
