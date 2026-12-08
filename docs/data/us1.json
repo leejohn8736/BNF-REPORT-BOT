@@ -1,18 +1,18 @@
 {
   "market": "US1",
   "mode": "rsi_overbought",
-  "rsi_overbought": 70.0,
+  "rsi_overbought": 65.0,
   "asof": "2026-12-07",
-  "updated": "2026-12-08 13:13 KST",
+  "updated": "2026-12-08 14:05 KST",
   "entered": [
     {
-      "ticker": "PG",
-      "name": "PG",
-      "group": "dow30",
-      "close": 176.77,
-      "rsi": 71.2,
-      "rsi_prev": 69.8,
-      "dev": 4.16,
+      "ticker": "VZ",
+      "name": "VZ",
+      "group": "sp500",
+      "close": 48.72,
+      "rsi": 66.3,
+      "rsi_prev": 64.9,
+      "dev": 4.22,
       "date": "2026-12-07"
     }
   ],
@@ -25,6 +25,56 @@
       "rsi": 74.7,
       "rsi_prev": 71.1,
       "dev": 8.21,
+      "date": "2026-12-07"
+    },
+    {
+      "ticker": "PG",
+      "name": "PG",
+      "group": "dow30",
+      "close": 176.77,
+      "rsi": 71.2,
+      "rsi_prev": 69.8,
+      "dev": 4.16,
+      "date": "2026-12-07"
+    },
+    {
+      "ticker": "TGT",
+      "name": "TGT",
+      "group": "sp500",
+      "close": 178.7,
+      "rsi": 68.9,
+      "rsi_prev": 67.1,
+      "dev": 6.65,
+      "date": "2026-12-07"
+    },
+    {
+      "ticker": "IBM",
+      "name": "IBM",
+      "group": "dow30",
+      "close": 268.08,
+      "rsi": 66.1,
+      "rsi_prev": 68.6,
+      "dev": 8.26,
+      "date": "2026-12-07"
+    },
+    {
+      "ticker": "COST",
+      "name": "COST",
+      "group": "sp500",
+      "close": 1096.73,
+      "rsi": 65.5,
+      "rsi_prev": 69.5,
+      "dev": 3.48,
+      "date": "2026-12-07"
+    },
+    {
+      "ticker": "MCD",
+      "name": "MCD",
+      "group": "dow30",
+      "close": 284.07,
+      "rsi": 65.2,
+      "rsi_prev": 66.1,
+      "dev": 4.14,
       "date": "2026-12-07"
     }
   ],
