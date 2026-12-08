@@ -1,5 +1,5 @@
 {
-  "_설명": "BNF 및 US1(다우+S&P500+나스닥100 RSI 65 과열) 신호 설정",
+  "_설명": "BNF 및 US1/KR1 RSI 65 과열 신호 설정",
   "rules": {
     "ema_len": 25,
     "rsi_len": 14,
@@ -22,6 +22,12 @@
     }
   },
   "KR": {
+    "regime_index": "^KS11",
+    "kospi_top_n": 200,
+    "kosdaq_top_n": 150,
+    "extra": {}
+  },
+  "KR1": {
     "regime_index": "^KS11",
     "kospi_top_n": 200,
     "kosdaq_top_n": 150,
