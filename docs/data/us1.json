@@ -3,16 +3,16 @@
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
   "asof": "2026-12-09",
-  "updated": "2026-12-10 06:14 KST",
+  "updated": "2026-12-10 07:14 KST",
   "entered": [
     {
       "ticker": "V",
       "name": "V",
       "group": "dow30",
-      "close": 439.78,
-      "rsi": 65.9,
+      "close": 439.72,
+      "rsi": 65.8,
       "rsi_prev": 64.5,
-      "dev": 4.04,
+      "dev": 4.02,
       "date": "2026-12-09"
     },
     {
@@ -41,7 +41,7 @@
       "ticker": "DIS",
       "name": "DIS",
       "group": "dow30",
-      "close": 133.16,
+      "close": 133.17,
       "rsi": 75.0,
       "rsi_prev": 74.9,
       "dev": 7.07,
@@ -71,10 +71,10 @@
       "ticker": "IBM",
       "name": "IBM",
       "group": "dow30",
-      "close": 283.62,
+      "close": 283.59,
       "rsi": 71.1,
       "rsi_prev": 73.5,
-      "dev": 12.04,
+      "dev": 12.03,
       "date": "2026-12-09"
     },
     {
