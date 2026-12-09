@@ -3,7 +3,7 @@
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
   "asof": "2026-12-08",
-  "updated": "2026-12-09 11:14 KST",
+  "updated": "2026-12-09 12:14 KST",
   "entered": [
     {
       "ticker": "FTNT",
@@ -33,6 +33,16 @@
       "rsi": 69.3,
       "rsi_prev": 55.4,
       "dev": 9.63,
+      "date": "2026-12-08"
+    },
+    {
+      "ticker": "ZS",
+      "name": "ZS",
+      "group": "nasdaq100",
+      "close": 287.36,
+      "rsi": 66.5,
+      "rsi_prev": 63.2,
+      "dev": 18.62,
       "date": "2026-12-08"
     },
     {
@@ -98,6 +108,16 @@
       "date": "2026-12-08"
     },
     {
+      "ticker": "PANW",
+      "name": "PANW",
+      "group": "nasdaq100",
+      "close": 471.11,
+      "rsi": 72.7,
+      "rsi_prev": 70.3,
+      "dev": 21.15,
+      "date": "2026-12-08"
+    },
+    {
       "ticker": "PG",
       "name": "PG",
       "group": "dow30",
@@ -106,16 +126,6 @@
       "rsi_prev": 71.2,
       "dev": 4.0,
       "date": "2026-12-08"
-    },
-    {
-      "ticker": "PANW",
-      "name": "PANW",
-      "group": "nasdaq100",
-      "close": 455.14,
-      "rsi": 70.3,
-      "rsi_prev": 74.6,
-      "dev": 19.14,
-      "date": "2026-12-07"
     },
     {
       "ticker": "CCEP",
