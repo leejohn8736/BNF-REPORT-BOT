@@ -319,6 +319,14 @@ def fmt_px(x: float, market: str) -> str:
     return f"{x:,.0f}" if market == "KR" else f"{x:,.2f}"
 
 
+def exit_icon(label: str) -> str:
+    if "손절" in label:
+        return "🔴"
+    if "익절" in label:
+        return "🟡"
+    return "⚪"
+
+
 def resolve_threshold(group: str, regime: str) -> float:
     grp_cfg = CFG["thresholds"].get(group)
     if isinstance(grp_cfg, dict):
@@ -407,19 +415,19 @@ def run_kr1():
     parts = []
     if entered:
         lines = [
-            f"  · {x['name']} ({x['ticker']}) RSI {x['rsi_prev']}→{x['rsi']} | 종가 {fmt_px(x['close'], 'KR')}"
+            f"🔥 {x['name']} ({x['ticker']})\n   RSI {x['rsi_prev']}→{x['rsi']} | 종가 {fmt_px(x['close'], 'KR')}"
             for x in entered
         ]
-        parts.append(f"[과열 신규 진입 {len(entered)}건]\n" + "\n".join(lines))
+        parts.append(f"[과열 신규 진입 {len(entered)}건]\n\n" + "\n\n".join(lines))
     else:
         parts.append(f"오늘은 RSI {ob_th:g} 과열 신규 진입 종목이 없습니다.")
 
     if holding:
         lines = [
-            f"  · {x['name']} ({x['ticker']}) RSI {x['rsi']} | 종가 {fmt_px(x['close'], 'KR')}"
+            f"📈 {x['name']} ({x['ticker']})\n   RSI {x['rsi']} | 종가 {fmt_px(x['close'], 'KR')}"
             for x in holding[:15]
         ]
-        parts.append(f"[과열 유지 중 {len(holding)}건]\n" + "\n".join(lines))
+        parts.append(f"[과열 유지 중 {len(holding)}건]\n\n" + "\n\n".join(lines))
 
     telegram(head + "\n" + "\n\n".join(parts))
 
@@ -518,19 +526,19 @@ def run_us1():
     parts = []
     if entered:
         lines = [
-            f"  · {x['name']} ({x['ticker']}) RSI {x['rsi_prev']}→{x['rsi']} | 종가 {fmt_px(x['close'], 'US')}"
+            f"🔥 {x['name']} ({x['ticker']})\n   RSI {x['rsi_prev']}→{x['rsi']} | 종가 {fmt_px(x['close'], 'US')}"
             for x in entered
         ]
-        parts.append(f"[과열 신규 진입 {len(entered)}건]\n" + "\n".join(lines))
+        parts.append(f"[과열 신규 진입 {len(entered)}건]\n\n" + "\n\n".join(lines))
     else:
         parts.append(f"오늘은 RSI {ob_th:g} 과열 신규 진입 종목이 없습니다.")
 
     if holding:
         lines = [
-            f"  · {x['name']} ({x['ticker']}) RSI {x['rsi']} | 종가 {fmt_px(x['close'], 'US')}"
+            f"📈 {x['name']} ({x['ticker']})\n   RSI {x['rsi']} | 종가 {fmt_px(x['close'], 'US')}"
             for x in holding[:15]
         ]
-        parts.append(f"[과열 유지 중 {len(holding)}건]\n" + "\n".join(lines))
+        parts.append(f"[과열 유지 중 {len(holding)}건]\n\n" + "\n\n".join(lines))
 
     telegram(head + "\n" + "\n\n".join(parts))
 
@@ -733,9 +741,10 @@ def run(market: str):
                     "ret": round(ret, 2),
                 })
                 history.insert(0, p)
+                ico = exit_icon(label)
                 msgs.append(
-                    f"{label} {p.get('name', t)} ({t})\n"
-                    f"  진입 {fmt_px(entry_px, market)} → {fmt_px(exit_px, market)} ({ret:+.1f}%)"
+                    f"{ico} {label} {p.get('name', t)} ({t})\n"
+                    f"   진입 {fmt_px(entry_px, market)} → {fmt_px(exit_px, market)} ({ret:+.1f}%)"
                 )
             else:
                 p["ret_now"] = round((float(p["last_close"]) / entry_px - 1.0) * 100.0, 2)
@@ -764,10 +773,10 @@ def run(market: str):
         open_t.add(b["ticker"])
         msgs.insert(
             0,
-            f"[매수 신호] {b['name']} ({b['ticker']})\n"
-            f"  종가 {fmt_px(b['close'], market)} | 이격 최저 {b['dev_min']}% (기준 {b['th']}%)\n"
-            f"  RSI 최저 {b['rsi_min']} | MACD히스토 {b['hist_prev']:+.3g}→{b['hist']:+.3g}\n"
-            f"  손절 {fmt_px(b['stop'], market)} | 익절① 25EMA {fmt_px(b['target_ema'], market)}"
+            f"🟢 [매수 신호] {b['name']} ({b['ticker']})\n"
+            f"   종가 {fmt_px(b['close'], market)} | 이격 최저 {b['dev_min']}% (기준 {b['th']}%)\n"
+            f"   RSI 최저 {b['rsi_min']} | MACD히스토 {b['hist_prev']:+.3g}→{b['hist']:+.3g}\n"
+            f"   손절 {fmt_px(b['stop'], market)} | 익절① 25EMA {fmt_px(b['target_ema'], market)}"
             f" | 익절② 2R {fmt_px(b['target_2r'], market)}",
         )
 
@@ -782,9 +791,11 @@ def run(market: str):
         body = "오늘은 매수/청산 신호가 없습니다."
 
     if watch:
-        body += "\n\n[대기 종목] (이격·RSI 충족, MACD 전환 대기)\n" + "\n".join(
-            f"  · {w['name']} ({w['ticker']}) 이격 {w['dev']}% RSI {w['rsi']}" for w in watch[:15]
-        )
+        watch_lines = [
+            f"⏳ {w['name']} ({w['ticker']})\n   이격 {w['dev']}% | RSI {w['rsi']}"
+            for w in watch[:15]
+        ]
+        body += "\n\n[대기 종목] (이격·RSI 충족, MACD 전환 대기)\n\n" + "\n\n".join(watch_lines)
 
     if positions:
         body += f"\n\n[추적 중 {len(positions)}건]"
