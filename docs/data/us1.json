@@ -2,28 +2,68 @@
   "market": "US1",
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
-  "asof": "2026-12-09",
-  "updated": "2026-12-10 09:14 KST",
+  "asof": "2026-12-08",
+  "updated": "2026-12-10 10:14 KST",
   "entered": [
     {
-      "ticker": "V",
-      "name": "V",
-      "group": "dow30",
-      "close": 439.72,
-      "rsi": 65.8,
-      "rsi_prev": 64.5,
-      "dev": 4.02,
-      "date": "2026-12-09"
+      "ticker": "FTNT",
+      "name": "FTNT",
+      "group": "nasdaq100",
+      "close": 184.56,
+      "rsi": 70.6,
+      "rsi_prev": 64.3,
+      "dev": 23.34,
+      "date": "2026-12-08"
     },
     {
-      "ticker": "AXON",
-      "name": "AXON",
+      "ticker": "CSCO",
+      "name": "CSCO",
+      "group": "dow30",
+      "close": 117.01,
+      "rsi": 69.8,
+      "rsi_prev": 63.8,
+      "dev": 13.74,
+      "date": "2026-12-08"
+    },
+    {
+      "ticker": "CMCSA",
+      "name": "CMCSA",
       "group": "nasdaq100",
-      "close": 409.9,
-      "rsi": 65.3,
-      "rsi_prev": 62.4,
-      "dev": 13.28,
-      "date": "2026-12-09"
+      "close": 27.31,
+      "rsi": 69.3,
+      "rsi_prev": 55.4,
+      "dev": 9.63,
+      "date": "2026-12-08"
+    },
+    {
+      "ticker": "ZS",
+      "name": "ZS",
+      "group": "nasdaq100",
+      "close": 287.36,
+      "rsi": 66.5,
+      "rsi_prev": 63.2,
+      "dev": 18.62,
+      "date": "2026-12-08"
+    },
+    {
+      "ticker": "MAR",
+      "name": "MAR",
+      "group": "nasdaq100",
+      "close": 432.09,
+      "rsi": 65.6,
+      "rsi_prev": 61.3,
+      "dev": 3.6,
+      "date": "2026-12-08"
+    },
+    {
+      "ticker": "ADP",
+      "name": "ADP",
+      "group": "nasdaq100",
+      "close": 321.71,
+      "rsi": 65.5,
+      "rsi_prev": 64.7,
+      "dev": 4.05,
+      "date": "2026-12-08"
     }
   ],
   "holding": [
@@ -31,111 +71,91 @@
       "ticker": "CHTR",
       "name": "CHTR",
       "group": "nasdaq100",
-      "close": 182.07,
-      "rsi": 78.2,
-      "rsi_prev": 77.1,
-      "dev": 25.94,
-      "date": "2026-12-09"
-    },
-    {
-      "ticker": "DIS",
-      "name": "DIS",
-      "group": "dow30",
-      "close": 133.17,
-      "rsi": 75.0,
-      "rsi_prev": 74.9,
-      "dev": 7.07,
-      "date": "2026-12-09"
-    },
-    {
-      "ticker": "CSCO",
-      "name": "CSCO",
-      "group": "dow30",
-      "close": 120.57,
-      "rsi": 72.5,
-      "rsi_prev": 69.8,
-      "dev": 15.67,
-      "date": "2026-12-09"
+      "close": 178.39,
+      "rsi": 77.1,
+      "rsi_prev": 69.7,
+      "dev": 26.12,
+      "date": "2026-12-08"
     },
     {
       "ticker": "REGN",
       "name": "REGN",
       "group": "nasdaq100",
-      "close": 1052.01,
-      "rsi": 72.3,
-      "rsi_prev": 75.2,
-      "dev": 8.88,
-      "date": "2026-12-09"
+      "close": 1060.48,
+      "rsi": 75.2,
+      "rsi_prev": 72.1,
+      "dev": 10.57,
+      "date": "2026-12-08"
+    },
+    {
+      "ticker": "DIS",
+      "name": "DIS",
+      "group": "dow30",
+      "close": 133.07,
+      "rsi": 74.9,
+      "rsi_prev": 74.7,
+      "dev": 7.63,
+      "date": "2026-12-08"
     },
     {
       "ticker": "IBM",
       "name": "IBM",
       "group": "dow30",
-      "close": 283.59,
-      "rsi": 71.1,
-      "rsi_prev": 73.5,
-      "dev": 12.03,
-      "date": "2026-12-09"
-    },
-    {
-      "ticker": "BIIB",
-      "name": "BIIB",
-      "group": "nasdaq100",
-      "close": 302.15,
-      "rsi": 69.7,
-      "rsi_prev": 69.0,
-      "dev": 12.41,
-      "date": "2026-12-09"
-    },
-    {
-      "ticker": "PG",
-      "name": "PG",
-      "group": "dow30",
-      "close": 176.53,
-      "rsi": 69.4,
-      "rsi_prev": 71.7,
-      "dev": 3.38,
-      "date": "2026-12-09"
-    },
-    {
-      "ticker": "CMCSA",
-      "name": "CMCSA",
-      "group": "nasdaq100",
-      "close": 27.17,
-      "rsi": 67.8,
-      "rsi_prev": 69.3,
-      "dev": 8.32,
-      "date": "2026-12-09"
+      "close": 286.19,
+      "rsi": 73.5,
+      "rsi_prev": 66.1,
+      "dev": 14.2,
+      "date": "2026-12-08"
     },
     {
       "ticker": "PANW",
       "name": "PANW",
       "group": "nasdaq100",
-      "close": 455.87,
-      "rsi": 67.2,
-      "rsi_prev": 72.7,
-      "dev": 15.7,
-      "date": "2026-12-09"
+      "close": 471.11,
+      "rsi": 72.7,
+      "rsi_prev": 70.3,
+      "dev": 21.15,
+      "date": "2026-12-08"
+    },
+    {
+      "ticker": "PG",
+      "name": "PG",
+      "group": "dow30",
+      "close": 177.08,
+      "rsi": 71.7,
+      "rsi_prev": 71.2,
+      "dev": 4.0,
+      "date": "2026-12-08"
     },
     {
       "ticker": "CCEP",
       "name": "CCEP",
       "group": "nasdaq100",
-      "close": 121.77,
-      "rsi": 66.8,
-      "rsi_prev": 69.5,
-      "dev": 3.97,
-      "date": "2026-12-09"
+      "close": 122.39,
+      "rsi": 69.5,
+      "rsi_prev": 69.2,
+      "dev": 4.85,
+      "date": "2026-12-08"
     },
     {
-      "ticker": "ADP",
-      "name": "ADP",
+      "ticker": "BIIB",
+      "name": "BIIB",
       "group": "nasdaq100",
-      "close": 321.89,
-      "rsi": 65.7,
-      "rsi_prev": 65.5,
-      "dev": 3.78,
-      "date": "2026-12-09"
+      "close": 300.06,
+      "rsi": 69.0,
+      "rsi_prev": 67.3,
+      "dev": 12.8,
+      "date": "2026-12-08"
+    },
+    {
+      "ticker": "VZ",
+      "name": "VZ",
+      "group": "sp500",
+      "close": 49.03,
+      "rsi": 67.9,
+      "rsi_prev": 66.3,
+      "dev": 4.49,
+      "date": "2026-12-08"
     }
   ],
   "count": 150
