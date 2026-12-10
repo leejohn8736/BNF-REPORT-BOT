@@ -2,140 +2,69 @@
   "market": "US1",
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
-  "asof": "2026-12-09",
-  "updated": "2026-12-10 22:14 KST",
-  "entered": [
-    {
-      "ticker": "V",
-      "name": "V",
-      "group": "dow30",
-      "close": 439.72,
-      "rsi": 65.8,
-      "rsi_prev": 64.5,
-      "dev": 4.02,
-      "date": "2026-12-09"
-    },
-    {
-      "ticker": "AXON",
-      "name": "AXON",
-      "group": "nasdaq100",
-      "close": 409.9,
-      "rsi": 65.3,
-      "rsi_prev": 62.4,
-      "dev": 13.28,
-      "date": "2026-12-09"
-    }
-  ],
+  "asof": "2026-12-10",
+  "updated": "2026-12-11 05:14 KST",
+  "entered": [],
   "holding": [
-    {
-      "ticker": "CHTR",
-      "name": "CHTR",
-      "group": "nasdaq100",
-      "close": 182.07,
-      "rsi": 78.2,
-      "rsi_prev": 77.1,
-      "dev": 25.94,
-      "date": "2026-12-09"
-    },
     {
       "ticker": "DIS",
       "name": "DIS",
       "group": "dow30",
-      "close": 133.17,
-      "rsi": 75.0,
-      "rsi_prev": 74.9,
-      "dev": 7.07,
-      "date": "2026-12-09"
+      "close": 132.87,
+      "rsi": 73.8,
+      "rsi_prev": 75.0,
+      "dev": 6.27,
+      "date": "2026-12-10"
     },
     {
-      "ticker": "CSCO",
-      "name": "CSCO",
-      "group": "dow30",
-      "close": 120.57,
-      "rsi": 72.5,
-      "rsi_prev": 69.8,
-      "dev": 15.67,
-      "date": "2026-12-09"
-    },
-    {
-      "ticker": "REGN",
-      "name": "REGN",
+      "ticker": "CHTR",
+      "name": "CHTR",
       "group": "nasdaq100",
-      "close": 1052.01,
-      "rsi": 72.3,
-      "rsi_prev": 75.2,
-      "dev": 8.88,
-      "date": "2026-12-09"
-    },
-    {
-      "ticker": "IBM",
-      "name": "IBM",
-      "group": "dow30",
-      "close": 283.59,
-      "rsi": 71.1,
-      "rsi_prev": 73.5,
-      "dev": 12.03,
-      "date": "2026-12-09"
+      "close": 174.74,
+      "rsi": 70.7,
+      "rsi_prev": 78.2,
+      "dev": 18.96,
+      "date": "2026-12-10"
     },
     {
       "ticker": "BIIB",
       "name": "BIIB",
       "group": "nasdaq100",
-      "close": 302.15,
-      "rsi": 69.7,
-      "rsi_prev": 69.0,
-      "dev": 12.41,
-      "date": "2026-12-09"
+      "close": 299.58,
+      "rsi": 67.7,
+      "rsi_prev": 69.7,
+      "dev": 10.48,
+      "date": "2026-12-10"
     },
     {
-      "ticker": "PG",
-      "name": "PG",
-      "group": "dow30",
-      "close": 176.53,
-      "rsi": 69.4,
-      "rsi_prev": 71.7,
-      "dev": 3.38,
-      "date": "2026-12-09"
-    },
-    {
-      "ticker": "CMCSA",
-      "name": "CMCSA",
+      "ticker": "REGN",
+      "name": "REGN",
       "group": "nasdaq100",
-      "close": 27.17,
-      "rsi": 67.8,
-      "rsi_prev": 69.3,
-      "dev": 8.32,
-      "date": "2026-12-09"
-    },
-    {
-      "ticker": "PANW",
-      "name": "PANW",
-      "group": "nasdaq100",
-      "close": 455.87,
+      "close": 1036.51,
       "rsi": 67.2,
-      "rsi_prev": 72.7,
-      "dev": 15.7,
-      "date": "2026-12-09"
+      "rsi_prev": 72.3,
+      "dev": 6.67,
+      "date": "2026-12-10"
     },
     {
-      "ticker": "CCEP",
-      "name": "CCEP",
-      "group": "nasdaq100",
-      "close": 121.77,
-      "rsi": 66.8,
-      "rsi_prev": 69.5,
-      "dev": 3.97,
-      "date": "2026-12-09"
+      "ticker": "IBM",
+      "name": "IBM",
+      "group": "dow30",
+      "close": 277.76,
+      "rsi": 65.9,
+      "rsi_prev": 71.1,
+      "dev": 8.91,
+      "date": "2026-12-10"
     },
     {
-      "ticker": "ADP",
-      "name": "ADP",
-      "group": "nasdaq100",
-      "close": 321.89,
-      "rsi": 65.7,
-      "rsi_prev": 65.5,
-      "dev": 3.78,
-      "date": "2026-12-09"
+      "ticker": "CSCO",
+      "name": "CSCO",
+      "group": "dow30",
+      "close": 116.4,
+      "rsi": 65.1,
+      "rsi_prev": 72.5,
+      "dev": 10.68,
+      "date": "2026-12-10"
     }
   ],
   "count": 150
