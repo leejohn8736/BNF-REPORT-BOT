@@ -3,67 +3,68 @@
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
   "asof": "2026-12-10",
-  "updated": "2026-12-11 05:14 KST",
-  "entered": [],
+  "updated": "2026-12-11 06:14 KST",
+  "entered": [
+    {
+      "ticker": "APP",
+      "name": "APP",
+      "group": "nasdaq100",
+      "close": 438.37,
+      "rsi": 65.1,
+      "rsi_prev": 64.8,
+      "dev": 13.31,
+      "date": "2026-12-10"
+    }
+  ],
   "holding": [
     {
       "ticker": "DIS",
       "name": "DIS",
       "group": "dow30",
-      "close": 132.87,
-      "rsi": 73.8,
+      "close": 132.42,
+      "rsi": 72.1,
       "rsi_prev": 75.0,
-      "dev": 6.27,
+      "dev": 5.94,
       "date": "2026-12-10"
     },
     {
       "ticker": "CHTR",
       "name": "CHTR",
       "group": "nasdaq100",
-      "close": 174.74,
-      "rsi": 70.7,
+      "close": 174.56,
+      "rsi": 70.5,
       "rsi_prev": 78.2,
-      "dev": 18.96,
+      "dev": 18.85,
       "date": "2026-12-10"
     },
     {
       "ticker": "BIIB",
       "name": "BIIB",
       "group": "nasdaq100",
-      "close": 299.58,
-      "rsi": 67.7,
+      "close": 301.41,
+      "rsi": 69.1,
       "rsi_prev": 69.7,
-      "dev": 10.48,
+      "dev": 11.1,
       "date": "2026-12-10"
     },
     {
       "ticker": "REGN",
       "name": "REGN",
       "group": "nasdaq100",
-      "close": 1036.51,
-      "rsi": 67.2,
+      "close": 1035.6,
+      "rsi": 66.9,
       "rsi_prev": 72.3,
-      "dev": 6.67,
+      "dev": 6.59,
       "date": "2026-12-10"
     },
     {
       "ticker": "IBM",
       "name": "IBM",
       "group": "dow30",
-      "close": 277.76,
-      "rsi": 65.9,
+      "close": 278.32,
+      "rsi": 66.4,
       "rsi_prev": 71.1,
-      "dev": 8.91,
-      "date": "2026-12-10"
-    },
-    {
-      "ticker": "CSCO",
-      "name": "CSCO",
-      "group": "dow30",
-      "close": 116.4,
-      "rsi": 65.1,
-      "rsi_prev": 72.5,
-      "dev": 10.68,
+      "dev": 9.11,
       "date": "2026-12-10"
     }
   ],
