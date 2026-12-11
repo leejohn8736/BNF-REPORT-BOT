@@ -3,8 +3,18 @@
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
   "asof": "2026-12-11",
-  "updated": "2026-12-11 16:14 KST",
+  "updated": "2026-12-11 17:14 KST",
   "entered": [
+    {
+      "ticker": "060250.KQ",
+      "name": "NHN KCP",
+      "group": "volatile",
+      "close": 15200.0,
+      "rsi": 70.8,
+      "rsi_prev": 63.2,
+      "dev": 23.18,
+      "date": "2026-12-11"
+    },
     {
       "ticker": "017800.KS",
       "name": "현대엘리베이터",
@@ -55,6 +65,16 @@
       "rsi": 76.1,
       "rsi_prev": 68.2,
       "dev": 46.88,
+      "date": "2026-12-11"
+    },
+    {
+      "ticker": "042000.KQ",
+      "name": "카페24",
+      "group": "volatile",
+      "close": 22800.0,
+      "rsi": 75.9,
+      "rsi_prev": 75.2,
+      "dev": 32.87,
       "date": "2026-12-11"
     },
     {
