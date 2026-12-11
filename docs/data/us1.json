@@ -3,16 +3,16 @@
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
   "asof": "2026-12-11",
-  "updated": "2026-12-12 05:14 KST",
+  "updated": "2026-12-12 06:14 KST",
   "entered": [
     {
       "ticker": "CSCO",
       "name": "CSCO",
       "group": "dow30",
-      "close": 118.12,
-      "rsi": 66.4,
+      "close": 117.58,
+      "rsi": 65.9,
       "rsi_prev": 64.6,
-      "dev": 11.28,
+      "dev": 10.82,
       "date": "2026-12-11"
     }
   ],
@@ -21,50 +21,50 @@
       "ticker": "CHTR",
       "name": "CHTR",
       "group": "nasdaq100",
-      "close": 176.57,
-      "rsi": 71.3,
+      "close": 175.76,
+      "rsi": 71.0,
       "rsi_prev": 70.5,
-      "dev": 18.37,
-      "date": "2026-12-11"
-    },
-    {
-      "ticker": "BIIB",
-      "name": "BIIB",
-      "group": "nasdaq100",
-      "close": 302.47,
-      "rsi": 69.5,
-      "rsi_prev": 69.1,
-      "dev": 10.51,
+      "dev": 17.88,
       "date": "2026-12-11"
     },
     {
       "ticker": "DIS",
       "name": "DIS",
       "group": "dow30",
-      "close": 131.68,
-      "rsi": 69.3,
+      "close": 131.7,
+      "rsi": 69.4,
       "rsi_prev": 72.1,
-      "dev": 4.92,
+      "dev": 4.93,
+      "date": "2026-12-11"
+    },
+    {
+      "ticker": "BIIB",
+      "name": "BIIB",
+      "group": "nasdaq100",
+      "close": 301.84,
+      "rsi": 69.2,
+      "rsi_prev": 69.1,
+      "dev": 10.3,
       "date": "2026-12-11"
     },
     {
       "ticker": "REGN",
       "name": "REGN",
       "group": "nasdaq100",
-      "close": 1042.52,
-      "rsi": 68.0,
+      "close": 1041.1,
+      "rsi": 67.8,
       "rsi_prev": 66.9,
-      "dev": 6.7,
+      "dev": 6.57,
       "date": "2026-12-11"
     },
     {
       "ticker": "APP",
       "name": "APP",
       "group": "nasdaq100",
-      "close": 444.5,
-      "rsi": 66.2,
+      "close": 448.53,
+      "rsi": 66.9,
       "rsi_prev": 65.1,
-      "dev": 13.6,
+      "dev": 14.54,
       "date": "2026-12-11"
     }
   ],

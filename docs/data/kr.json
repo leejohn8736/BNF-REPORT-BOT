@@ -1,13 +1,13 @@
 {
   "market": "KR",
-  "asof": "2026-12-10",
+  "asof": "2026-12-11",
   "regime": "bear",
   "index": {
     "ticker": "^KS11",
     "close": 5351.09,
     "ma": 6516.27
   },
-  "updated": "2026-12-12 05:13 KST",
+  "updated": "2026-12-12 06:13 KST",
   "thresholds": {
     "large": -25.0,
     "volatile": -30.0
@@ -189,5 +189,5 @@
       "date": "2026-12-10"
     }
   ],
-  "count": 349
+  "count": 350
 }
