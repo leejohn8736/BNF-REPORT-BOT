@@ -3,78 +3,78 @@
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
   "asof": "2026-12-11",
-  "updated": "2026-12-11 14:14 KST",
+  "updated": "2026-12-11 15:14 KST",
   "entered": [
     {
       "ticker": "017800.KS",
       "name": "현대엘리베이터",
       "group": "large",
-      "close": 73800.0,
-      "rsi": 69.5,
+      "close": 73500.0,
+      "rsi": 69.0,
       "rsi_prev": 63.7,
-      "dev": 10.21,
+      "dev": 9.8,
       "date": "2026-12-11"
     },
     {
       "ticker": "280360.KS",
       "name": "롯데웰푸드",
       "group": "large",
-      "close": 152000.0,
-      "rsi": 68.5,
+      "close": 150200.0,
+      "rsi": 67.3,
       "rsi_prev": 63.4,
-      "dev": 13.02,
+      "dev": 11.8,
       "date": "2026-12-11"
     }
   ],
   "holding": [
     {
-      "ticker": "263860.KQ",
-      "name": "지니언스",
-      "group": "volatile",
-      "close": 69500.0,
-      "rsi": 77.0,
-      "rsi_prev": 81.8,
-      "dev": 44.25,
-      "date": "2026-12-11"
-    },
-    {
       "ticker": "053800.KQ",
       "name": "안랩",
       "group": "volatile",
-      "close": 218500.0,
-      "rsi": 76.8,
+      "close": 222500.0,
+      "rsi": 77.5,
       "rsi_prev": 75.8,
-      "dev": 37.67,
+      "dev": 39.92,
+      "date": "2026-12-11"
+    },
+    {
+      "ticker": "263860.KQ",
+      "name": "지니언스",
+      "group": "volatile",
+      "close": 68900.0,
+      "rsi": 76.0,
+      "rsi_prev": 81.8,
+      "dev": 43.14,
       "date": "2026-12-11"
     },
     {
       "ticker": "160190.KQ",
       "name": "하이젠알앤엠",
       "group": "volatile",
-      "close": 30100.0,
-      "rsi": 75.9,
+      "close": 29800.0,
+      "rsi": 75.5,
       "rsi_prev": 68.2,
-      "dev": 46.02,
+      "dev": 44.73,
       "date": "2026-12-11"
     },
     {
       "ticker": "437730.KQ",
       "name": "삼현",
       "group": "volatile",
-      "close": 81200.0,
-      "rsi": 72.1,
+      "close": 81000.0,
+      "rsi": 71.8,
       "rsi_prev": 75.2,
-      "dev": 33.44,
+      "dev": 33.14,
       "date": "2026-12-11"
     },
     {
       "ticker": "310210.KQ",
       "name": "보로노이",
       "group": "volatile",
-      "close": 177500.0,
-      "rsi": 70.2,
+      "close": 179700.0,
+      "rsi": 70.8,
       "rsi_prev": 69.1,
-      "dev": 24.87,
+      "dev": 26.26,
       "date": "2026-12-11"
     },
     {
@@ -91,40 +91,30 @@
       "ticker": "018260.KS",
       "name": "삼성에스디에스",
       "group": "large",
-      "close": 280000.0,
-      "rsi": 69.1,
+      "close": 279500.0,
+      "rsi": 68.9,
       "rsi_prev": 77.5,
-      "dev": 19.14,
+      "dev": 18.95,
       "date": "2026-12-11"
     },
     {
       "ticker": "356680.KQ",
       "name": "엑스게이트",
       "group": "volatile",
-      "close": 29000.0,
-      "rsi": 67.4,
+      "close": 29250.0,
+      "rsi": 68.1,
       "rsi_prev": 70.5,
-      "dev": 34.99,
+      "dev": 36.03,
       "date": "2026-12-11"
     },
     {
       "ticker": "058610.KQ",
       "name": "에스피지",
       "group": "volatile",
-      "close": 109600.0,
-      "rsi": 66.8,
+      "close": 109400.0,
+      "rsi": 66.7,
       "rsi_prev": 66.6,
-      "dev": 18.78,
-      "date": "2026-12-11"
-    },
-    {
-      "ticker": "024850.KQ",
-      "name": "HLB이노베이션",
-      "group": "volatile",
-      "close": 20050.0,
-      "rsi": 66.6,
-      "rsi_prev": 70.1,
-      "dev": 15.0,
+      "dev": 18.58,
       "date": "2026-12-11"
     },
     {
@@ -138,53 +128,53 @@
       "date": "2026-12-11"
     },
     {
+      "ticker": "024850.KQ",
+      "name": "HLB이노베이션",
+      "group": "volatile",
+      "close": 19980.0,
+      "rsi": 66.1,
+      "rsi_prev": 70.1,
+      "dev": 14.64,
+      "date": "2026-12-11"
+    },
+    {
+      "ticker": "079940.KQ",
+      "name": "가비아",
+      "group": "volatile",
+      "close": 49450.0,
+      "rsi": 65.9,
+      "rsi_prev": 65.9,
+      "dev": 2.12,
+      "date": "2026-12-11"
+    },
+    {
       "ticker": "307950.KS",
       "name": "현대오토에버",
       "group": "large",
-      "close": 427500.0,
-      "rsi": 65.8,
+      "close": 426500.0,
+      "rsi": 65.5,
       "rsi_prev": 66.4,
-      "dev": 16.59,
-      "date": "2026-12-11"
-    },
-    {
-      "ticker": "192820.KS",
-      "name": "코스맥스",
-      "group": "large",
-      "close": 342000.0,
-      "rsi": 65.8,
-      "rsi_prev": 66.1,
-      "dev": 9.78,
-      "date": "2026-12-11"
-    },
-    {
-      "ticker": "139480.KS",
-      "name": "이마트",
-      "group": "large",
-      "close": 74200.0,
-      "rsi": 65.3,
-      "rsi_prev": 67.7,
-      "dev": 8.1,
-      "date": "2026-12-11"
-    },
-    {
-      "ticker": "001800.KS",
-      "name": "오리온홀딩스",
-      "group": "large",
-      "close": 25900.0,
-      "rsi": 65.3,
-      "rsi_prev": 70.6,
-      "dev": 8.65,
+      "dev": 16.34,
       "date": "2026-12-11"
     },
     {
       "ticker": "267250.KS",
       "name": "HD현대",
       "group": "large",
-      "close": 156200.0,
-      "rsi": 65.2,
+      "close": 156300.0,
+      "rsi": 65.3,
       "rsi_prev": 67.0,
-      "dev": 13.76,
+      "dev": 13.83,
+      "date": "2026-12-11"
+    },
+    {
+      "ticker": "192820.KS",
+      "name": "코스맥스",
+      "group": "large",
+      "close": 341000.0,
+      "rsi": 65.2,
+      "rsi_prev": 66.1,
+      "dev": 9.48,
       "date": "2026-12-11"
     }
   ],
