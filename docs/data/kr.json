@@ -4,10 +4,10 @@
   "regime": "bear",
   "index": {
     "ticker": "^KS11",
-    "close": 5351.09,
-    "ma": 6516.27
+    "close": 5064.32,
+    "ma": 6513.2
   },
-  "updated": "2026-12-12 11:14 KST",
+  "updated": "2026-12-12 12:14 KST",
   "thresholds": {
     "large": -25.0,
     "volatile": -30.0
