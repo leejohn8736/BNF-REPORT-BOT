@@ -2,70 +2,70 @@
   "market": "US1",
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
-  "asof": "2026-12-11",
-  "updated": "2026-12-12 09:14 KST",
+  "asof": "2026-12-10",
+  "updated": "2026-12-12 10:16 KST",
   "entered": [
     {
-      "ticker": "CSCO",
-      "name": "CSCO",
-      "group": "dow30",
-      "close": 117.58,
-      "rsi": 65.9,
-      "rsi_prev": 64.6,
-      "dev": 10.82,
-      "date": "2026-12-11"
+      "ticker": "APP",
+      "name": "APP",
+      "group": "nasdaq100",
+      "close": 438.37,
+      "rsi": 65.1,
+      "rsi_prev": 64.8,
+      "dev": 13.31,
+      "date": "2026-12-10"
     }
   ],
   "holding": [
     {
-      "ticker": "CHTR",
-      "name": "CHTR",
-      "group": "nasdaq100",
-      "close": 175.76,
-      "rsi": 71.0,
-      "rsi_prev": 70.5,
-      "dev": 17.88,
-      "date": "2026-12-11"
-    },
-    {
       "ticker": "DIS",
       "name": "DIS",
       "group": "dow30",
-      "close": 131.7,
-      "rsi": 69.4,
-      "rsi_prev": 72.1,
-      "dev": 4.93,
-      "date": "2026-12-11"
+      "close": 132.41,
+      "rsi": 72.1,
+      "rsi_prev": 75.0,
+      "dev": 5.93,
+      "date": "2026-12-10"
+    },
+    {
+      "ticker": "CHTR",
+      "name": "CHTR",
+      "group": "nasdaq100",
+      "close": 174.56,
+      "rsi": 70.5,
+      "rsi_prev": 78.2,
+      "dev": 18.85,
+      "date": "2026-12-10"
     },
     {
       "ticker": "BIIB",
       "name": "BIIB",
       "group": "nasdaq100",
-      "close": 301.84,
-      "rsi": 69.2,
-      "rsi_prev": 69.1,
-      "dev": 10.3,
-      "date": "2026-12-11"
+      "close": 301.41,
+      "rsi": 69.1,
+      "rsi_prev": 69.7,
+      "dev": 11.1,
+      "date": "2026-12-10"
     },
     {
       "ticker": "REGN",
       "name": "REGN",
       "group": "nasdaq100",
-      "close": 1041.1,
-      "rsi": 67.8,
-      "rsi_prev": 66.9,
-      "dev": 6.57,
-      "date": "2026-12-11"
+      "close": 1035.6,
+      "rsi": 66.9,
+      "rsi_prev": 72.3,
+      "dev": 6.59,
+      "date": "2026-12-10"
     },
     {
-      "ticker": "APP",
-      "name": "APP",
-      "group": "nasdaq100",
-      "close": 448.53,
-      "rsi": 66.9,
-      "rsi_prev": 65.1,
-      "dev": 14.54,
-      "date": "2026-12-11"
+      "ticker": "IBM",
+      "name": "IBM",
+      "group": "dow30",
+      "close": 278.38,
+      "rsi": 66.4,
+      "rsi_prev": 71.1,
+      "dev": 9.13,
+      "date": "2026-12-10"
     }
   ],
   "count": 150
