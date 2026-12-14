@@ -7,7 +7,7 @@
     "close": 5131.24,
     "ma": 6509.82
   },
-  "updated": "2026-12-14 16:13 KST",
+  "updated": "2026-12-14 17:13 KST",
   "thresholds": {
     "large": -25.0,
     "volatile": -30.0
@@ -27,7 +27,7 @@
       "rsi_min": 28.4,
       "hist": -295.3601,
       "hist_prev": -304.0506,
-      "vol_ratio": 1.08,
+      "vol_ratio": 1.09,
       "stage": 2,
       "date": "2026-12-14"
     }
@@ -65,7 +65,7 @@
       "rsi_min": 38.7,
       "hist": -431.1099,
       "hist_prev": -399.8878,
-      "vol_ratio": 0.46,
+      "vol_ratio": 0.47,
       "stage": 0,
       "date": "2026-12-14"
     },
@@ -99,7 +99,7 @@
       "rsi_min": 28.4,
       "hist": -295.3601,
       "hist_prev": -304.0506,
-      "vol_ratio": 1.08,
+      "vol_ratio": 1.09,
       "stage": 2,
       "date": "2026-12-14"
     },
@@ -116,7 +116,7 @@
       "rsi_min": 36.5,
       "hist": -802.421,
       "hist_prev": -888.9898,
-      "vol_ratio": 0.69,
+      "vol_ratio": 0.72,
       "stage": 0,
       "date": "2026-12-14"
     },
@@ -133,7 +133,7 @@
       "rsi_min": 35.2,
       "hist": -757.9275,
       "hist_prev": -291.7002,
-      "vol_ratio": 0.77,
+      "vol_ratio": 0.8,
       "stage": 0,
       "date": "2026-12-14"
     },
@@ -167,7 +167,7 @@
       "rsi_min": 29.9,
       "hist": -1472.724,
       "hist_prev": -1916.1497,
-      "vol_ratio": 1.7,
+      "vol_ratio": 1.71,
       "stage": 0,
       "date": "2026-12-14"
     },
@@ -235,7 +235,7 @@
       "rsi_min": 39.7,
       "hist": -159.8745,
       "hist_prev": -62.1889,
-      "vol_ratio": 0.97,
+      "vol_ratio": 0.98,
       "stage": 0,
       "date": "2026-12-14"
     },
@@ -269,7 +269,7 @@
       "rsi_min": 41.5,
       "hist": -28.2536,
       "hist_prev": -9.6822,
-      "vol_ratio": 0.47,
+      "vol_ratio": 0.46,
       "stage": 0,
       "date": "2026-12-14"
     },
@@ -286,7 +286,7 @@
       "rsi_min": 37.7,
       "hist": 418.3799,
       "hist_prev": 437.939,
-      "vol_ratio": 0.7,
+      "vol_ratio": 0.71,
       "stage": 0,
       "date": "2026-12-14"
     }
