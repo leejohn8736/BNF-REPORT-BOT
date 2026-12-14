@@ -7,7 +7,7 @@
     "close": 5131.24,
     "ma": 6509.82
   },
-  "updated": "2026-12-14 18:13 KST",
+  "updated": "2026-12-14 19:13 KST",
   "thresholds": {
     "large": -25.0,
     "volatile": -30.0
@@ -65,7 +65,7 @@
       "rsi_min": 38.7,
       "hist": -431.1099,
       "hist_prev": -399.8878,
-      "vol_ratio": 0.48,
+      "vol_ratio": 0.5,
       "stage": 0,
       "date": "2026-12-14"
     },
@@ -82,7 +82,7 @@
       "rsi_min": 39.8,
       "hist": -11385.072,
       "hist_prev": -10786.5348,
-      "vol_ratio": 0.65,
+      "vol_ratio": 0.63,
       "stage": 0,
       "date": "2026-12-14"
     },
@@ -116,7 +116,7 @@
       "rsi_min": 36.5,
       "hist": -802.421,
       "hist_prev": -888.9898,
-      "vol_ratio": 0.72,
+      "vol_ratio": 0.73,
       "stage": 0,
       "date": "2026-12-14"
     },
@@ -167,7 +167,7 @@
       "rsi_min": 29.9,
       "hist": -1472.724,
       "hist_prev": -1916.1497,
-      "vol_ratio": 1.72,
+      "vol_ratio": 1.73,
       "stage": 0,
       "date": "2026-12-14"
     },
@@ -184,7 +184,7 @@
       "rsi_min": 40.9,
       "hist": -243.6599,
       "hist_prev": 253.3466,
-      "vol_ratio": 1.0,
+      "vol_ratio": 1.01,
       "stage": 0,
       "date": "2026-12-14"
     },
@@ -218,7 +218,7 @@
       "rsi_min": 41.1,
       "hist": -754.6265,
       "hist_prev": -413.1194,
-      "vol_ratio": 0.48,
+      "vol_ratio": 0.49,
       "stage": 0,
       "date": "2026-12-14"
     },
@@ -235,7 +235,7 @@
       "rsi_min": 39.7,
       "hist": -159.8745,
       "hist_prev": -62.1889,
-      "vol_ratio": 0.99,
+      "vol_ratio": 1.01,
       "stage": 0,
       "date": "2026-12-14"
     },
@@ -269,7 +269,7 @@
       "rsi_min": 41.5,
       "hist": -28.2536,
       "hist_prev": -9.6822,
-      "vol_ratio": 0.47,
+      "vol_ratio": 0.48,
       "stage": 0,
       "date": "2026-12-14"
     },
@@ -286,7 +286,7 @@
       "rsi_min": 37.7,
       "hist": 418.3799,
       "hist_prev": 437.939,
-      "vol_ratio": 0.72,
+      "vol_ratio": 0.73,
       "stage": 0,
       "date": "2026-12-14"
     }
