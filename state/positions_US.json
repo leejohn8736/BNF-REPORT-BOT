@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "ticker": "MSTR",
+    "name": "MSTR",
+    "entry": 59.9,
+    "entry_date": "2026-12-14",
+    "last_checked": "2026-12-14",
+    "stop": 58.702,
+    "target_ema": 84.8368,
+    "target_2r": 62.296,
+    "days": 0
+  }
+]
