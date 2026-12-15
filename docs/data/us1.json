@@ -2,70 +2,50 @@
   "market": "US1",
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
-  "asof": "2026-12-14",
-  "updated": "2026-12-15 22:14 KST",
+  "asof": "2026-12-15",
+  "updated": "2026-12-16 05:14 KST",
   "entered": [
     {
-      "ticker": "MCD",
-      "name": "MCD",
-      "group": "dow30",
-      "close": 287.52,
-      "rsi": 67.6,
-      "rsi_prev": 63.9,
-      "dev": 3.97,
-      "date": "2026-12-14"
+      "ticker": "SHOP",
+      "name": "SHOP",
+      "group": "nasdaq100",
+      "close": 168.93,
+      "rsi": 65.2,
+      "rsi_prev": 62.7,
+      "dev": 12.98,
+      "date": "2026-12-15"
     }
   ],
   "holding": [
     {
-      "ticker": "DIS",
-      "name": "DIS",
-      "group": "dow30",
-      "close": 132.21,
-      "rsi": 70.2,
-      "rsi_prev": 69.4,
-      "dev": 4.91,
-      "date": "2026-12-14"
-    },
-    {
       "ticker": "CHTR",
       "name": "CHTR",
       "group": "nasdaq100",
-      "close": 174.55,
-      "rsi": 69.7,
-      "rsi_prev": 71.0,
-      "dev": 15.55,
-      "date": "2026-12-14"
-    },
-    {
-      "ticker": "BIIB",
-      "name": "BIIB",
-      "group": "nasdaq100",
-      "close": 300.32,
-      "rsi": 67.9,
-      "rsi_prev": 69.2,
-      "dev": 8.93,
-      "date": "2026-12-14"
+      "close": 173.46,
+      "rsi": 68.5,
+      "rsi_prev": 69.7,
+      "dev": 13.53,
+      "date": "2026-12-15"
     },
     {
       "ticker": "CSCO",
       "name": "CSCO",
       "group": "dow30",
-      "close": 119.01,
-      "rsi": 67.2,
-      "rsi_prev": 65.9,
-      "dev": 11.13,
-      "date": "2026-12-14"
+      "close": 119.69,
+      "rsi": 67.8,
+      "rsi_prev": 67.2,
+      "dev": 10.76,
+      "date": "2026-12-15"
     },
     {
-      "ticker": "REGN",
-      "name": "REGN",
-      "group": "nasdaq100",
-      "close": 1034.47,
-      "rsi": 65.6,
-      "rsi_prev": 67.8,
-      "dev": 5.41,
-      "date": "2026-12-14"
+      "ticker": "DIS",
+      "name": "DIS",
+      "group": "dow30",
+      "close": 131.22,
+      "rsi": 66.3,
+      "rsi_prev": 70.2,
+      "dev": 3.79,
+      "date": "2026-12-15"
     }
   ],
   "count": 150
