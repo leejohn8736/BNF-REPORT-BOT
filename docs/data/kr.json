@@ -7,7 +7,7 @@
     "close": 5010.04,
     "ma": 6505.63
   },
-  "updated": "2026-12-15 20:13 KST",
+  "updated": "2026-12-15 21:13 KST",
   "thresholds": {
     "large": -25.0,
     "volatile": -30.0
@@ -27,7 +27,7 @@
       "rsi_min": 28.4,
       "hist": -252.1983,
       "hist_prev": -295.3601,
-      "vol_ratio": 1.02,
+      "vol_ratio": 1.03,
       "stage": 2,
       "date": "2026-12-15"
     }
@@ -99,7 +99,7 @@
       "rsi_min": 38.8,
       "hist": 690.1485,
       "hist_prev": 803.204,
-      "vol_ratio": 0.58,
+      "vol_ratio": 0.56,
       "stage": 0,
       "date": "2026-12-15"
     },
@@ -116,7 +116,7 @@
       "rsi_min": 36.5,
       "hist": -603.4699,
       "hist_prev": -802.421,
-      "vol_ratio": 0.78,
+      "vol_ratio": 0.76,
       "stage": 0,
       "date": "2026-12-15"
     },
@@ -133,7 +133,7 @@
       "rsi_min": 29.7,
       "hist": -1421.1308,
       "hist_prev": -590.8465,
-      "vol_ratio": 3.33,
+      "vol_ratio": 3.36,
       "stage": 0,
       "date": "2026-12-15"
     },
@@ -184,7 +184,7 @@
       "rsi_min": 28.4,
       "hist": -252.1983,
       "hist_prev": -295.3601,
-      "vol_ratio": 1.02,
+      "vol_ratio": 1.03,
       "stage": 2,
       "date": "2026-12-15"
     },
@@ -201,7 +201,7 @@
       "rsi_min": 35.5,
       "hist": 35.6838,
       "hist_prev": 648.5052,
-      "vol_ratio": 3.83,
+      "vol_ratio": 3.84,
       "stage": 0,
       "date": "2026-12-15"
     },
@@ -235,7 +235,7 @@
       "rsi_min": 37.7,
       "hist": 386.9034,
       "hist_prev": 418.3799,
-      "vol_ratio": 0.7,
+      "vol_ratio": 0.69,
       "stage": 0,
       "date": "2026-12-15"
     },
@@ -252,7 +252,7 @@
       "rsi_min": 41.1,
       "hist": -933.7996,
       "hist_prev": -754.6265,
-      "vol_ratio": 0.53,
+      "vol_ratio": 0.52,
       "stage": 0,
       "date": "2026-12-15"
     },
@@ -269,7 +269,7 @@
       "rsi_min": 32.3,
       "hist": -897.9179,
       "hist_prev": -42.1191,
-      "vol_ratio": 2.17,
+      "vol_ratio": 2.23,
       "stage": 0,
       "date": "2026-12-15"
     }
