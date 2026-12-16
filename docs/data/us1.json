@@ -2,70 +2,40 @@
   "market": "US1",
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
-  "asof": "2026-12-14",
-  "updated": "2026-12-16 22:14 KST",
+  "asof": "2026-12-16",
+  "updated": "2026-12-17 05:14 KST",
   "entered": [
-    {
-      "ticker": "MCD",
-      "name": "MCD",
-      "group": "dow30",
-      "close": 287.52,
-      "rsi": 67.6,
-      "rsi_prev": 63.9,
-      "dev": 3.97,
-      "date": "2026-12-14"
-    }
-  ],
-  "holding": [
-    {
-      "ticker": "DIS",
-      "name": "DIS",
-      "group": "dow30",
-      "close": 132.21,
-      "rsi": 70.2,
-      "rsi_prev": 69.4,
-      "dev": 4.91,
-      "date": "2026-12-14"
-    },
-    {
-      "ticker": "CHTR",
-      "name": "CHTR",
-      "group": "nasdaq100",
-      "close": 174.55,
-      "rsi": 69.7,
-      "rsi_prev": 71.0,
-      "dev": 15.55,
-      "date": "2026-12-14"
-    },
     {
       "ticker": "BIIB",
       "name": "BIIB",
       "group": "nasdaq100",
-      "close": 300.32,
-      "rsi": 67.9,
-      "rsi_prev": 69.2,
-      "dev": 8.93,
-      "date": "2026-12-14"
+      "close": 299.96,
+      "rsi": 65.4,
+      "rsi_prev": 62.8,
+      "dev": 7.55,
+      "date": "2026-12-16"
+    }
+  ],
+  "holding": [
+    {
+      "ticker": "CHTR",
+      "name": "CHTR",
+      "group": "nasdaq100",
+      "close": 173.45,
+      "rsi": 68.5,
+      "rsi_prev": 68.6,
+      "dev": 12.36,
+      "date": "2026-12-16"
     },
     {
       "ticker": "CSCO",
       "name": "CSCO",
       "group": "dow30",
-      "close": 119.01,
-      "rsi": 67.2,
-      "rsi_prev": 65.9,
-      "dev": 11.13,
-      "date": "2026-12-14"
-    },
-    {
-      "ticker": "REGN",
-      "name": "REGN",
-      "group": "nasdaq100",
-      "close": 1034.47,
-      "rsi": 65.6,
-      "rsi_prev": 67.8,
-      "dev": 5.41,
-      "date": "2026-12-14"
+      "close": 120.57,
+      "rsi": 68.2,
+      "rsi_prev": 66.1,
+      "dev": 10.68,
+      "date": "2026-12-16"
     }
   ],
   "count": 150
