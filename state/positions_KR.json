@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "ticker": "083790.KQ",
+    "name": "CG인바이츠",
+    "entry": 358.0,
+    "entry_date": "2026-12-16",
+    "last_checked": "2026-12-16",
+    "stop": 313.0,
+    "target_ema": 501.9108,
+    "target_2r": 448.0,
+    "days": 0
+  }
+]
