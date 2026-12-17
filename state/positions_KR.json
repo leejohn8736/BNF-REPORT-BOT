@@ -4,10 +4,12 @@
     "name": "CG인바이츠",
     "entry": 358.0,
     "entry_date": "2026-12-16",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "stop": 313.0,
     "target_ema": 501.9108,
     "target_2r": 448.0,
-    "days": 0
+    "days": 1,
+    "last_close": 355.0,
+    "ret_now": -0.84
   }
 ]

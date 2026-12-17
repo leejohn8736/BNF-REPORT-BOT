@@ -2,140 +2,200 @@
   "market": "KR1",
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
-  "asof": "2026-12-16",
-  "updated": "2026-12-17 09:14 KST",
+  "asof": "2026-12-17",
+  "updated": "2026-12-17 10:14 KST",
   "entered": [
     {
-      "ticker": "032620.KQ",
-      "name": "GC메디아이",
-      "group": "volatile",
-      "close": 3570.0,
-      "rsi": 77.4,
-      "rsi_prev": 62.7,
-      "dev": 18.21,
-      "date": "2026-12-16"
+      "ticker": "007700.KS",
+      "name": "F&F홀딩스",
+      "group": "large",
+      "close": 17090.0,
+      "rsi": 68.7,
+      "rsi_prev": 63.0,
+      "dev": 14.78,
+      "date": "2026-12-17"
     },
     {
-      "ticker": "008970.KS",
-      "name": "KBI동양철관",
+      "ticker": "317240.KQ",
+      "name": "TS트릴리온",
+      "group": "volatile",
+      "close": 5340.0,
+      "rsi": 67.9,
+      "rsi_prev": 59.0,
+      "dev": 24.88,
+      "date": "2026-12-17"
+    },
+    {
+      "ticker": "049720.KQ",
+      "name": "고려신용정보",
+      "group": "volatile",
+      "close": 8990.0,
+      "rsi": 66.3,
+      "rsi_prev": 64.3,
+      "dev": 3.07,
+      "date": "2026-12-17"
+    },
+    {
+      "ticker": "004255.KS",
+      "name": "NPC우",
       "group": "large",
-      "close": 1430.0,
-      "rsi": 74.0,
-      "rsi_prev": 54.6,
-      "dev": 28.71,
-      "date": "2026-12-16"
+      "close": 1930.0,
+      "rsi": 65.7,
+      "rsi_prev": 62.5,
+      "dev": 3.21,
+      "date": "2026-12-17"
+    },
+    {
+      "ticker": "039240.KQ",
+      "name": "경남스틸",
+      "group": "volatile",
+      "close": 1952.0,
+      "rsi": 65.7,
+      "rsi_prev": 62.3,
+      "dev": 4.44,
+      "date": "2026-12-17"
+    },
+    {
+      "ticker": "476080.KQ",
+      "name": "M83",
+      "group": "volatile",
+      "close": 5530.0,
+      "rsi": 65.5,
+      "rsi_prev": 64.9,
+      "dev": 10.69,
+      "date": "2026-12-17"
+    },
+    {
+      "ticker": "064400.KS",
+      "name": "LG씨엔에스",
+      "group": "large",
+      "close": 95500.0,
+      "rsi": 65.2,
+      "rsi_prev": 62.4,
+      "dev": 13.72,
+      "date": "2026-12-17"
     }
   ],
   "holding": [
     {
+      "ticker": "032620.KQ",
+      "name": "GC메디아이",
+      "group": "volatile",
+      "close": 3780.0,
+      "rsi": 81.3,
+      "rsi_prev": 77.4,
+      "dev": 22.79,
+      "date": "2026-12-17"
+    },
+    {
       "ticker": "160550.KQ",
       "name": "NEW",
       "group": "volatile",
-      "close": 1435.0,
-      "rsi": 79.7,
-      "rsi_prev": 76.7,
-      "dev": 24.78,
-      "date": "2026-12-16"
+      "close": 1477.0,
+      "rsi": 81.3,
+      "rsi_prev": 79.7,
+      "dev": 25.68,
+      "date": "2026-12-17"
     },
     {
       "ticker": "046440.KQ",
       "name": "KG파이낸셜",
       "group": "volatile",
-      "close": 4365.0,
-      "rsi": 78.2,
-      "rsi_prev": 71.6,
-      "dev": 9.78,
-      "date": "2026-12-16"
+      "close": 4385.0,
+      "rsi": 78.9,
+      "rsi_prev": 78.2,
+      "dev": 9.42,
+      "date": "2026-12-17"
+    },
+    {
+      "ticker": "008970.KS",
+      "name": "KBI동양철관",
+      "group": "large",
+      "close": 1438.0,
+      "rsi": 74.3,
+      "rsi_prev": 74.0,
+      "dev": 26.57,
+      "date": "2026-12-17"
     },
     {
       "ticker": "027410.KS",
       "name": "BGF",
       "group": "large",
-      "close": 4455.0,
-      "rsi": 72.2,
-      "rsi_prev": 69.7,
-      "dev": 14.09,
-      "date": "2026-12-16"
-    },
-    {
-      "ticker": "036560.KQ",
-      "name": "KZ정밀",
-      "group": "volatile",
-      "close": 12040.0,
-      "rsi": 72.1,
-      "rsi_prev": 74.2,
-      "dev": 6.29,
-      "date": "2026-12-16"
-    },
-    {
-      "ticker": "060250.KQ",
-      "name": "NHN KCP",
-      "group": "volatile",
-      "close": 16050.0,
-      "rsi": 71.3,
-      "rsi_prev": 75.6,
-      "dev": 22.34,
-      "date": "2026-12-16"
-    },
-    {
-      "ticker": "089600.KQ",
-      "name": "KT나스미디어",
-      "group": "volatile",
-      "close": 13800.0,
-      "rsi": 70.2,
-      "rsi_prev": 71.5,
-      "dev": 6.22,
-      "date": "2026-12-16"
+      "close": 4495.0,
+      "rsi": 73.1,
+      "rsi_prev": 72.2,
+      "dev": 13.79,
+      "date": "2026-12-17"
     },
     {
       "ticker": "035600.KQ",
       "name": "KG이니시스",
       "group": "volatile",
-      "close": 10090.0,
-      "rsi": 69.5,
-      "rsi_prev": 65.9,
-      "dev": 8.26,
-      "date": "2026-12-16"
+      "close": 10100.0,
+      "rsi": 69.7,
+      "rsi_prev": 69.5,
+      "dev": 7.67,
+      "date": "2026-12-17"
     },
     {
-      "ticker": "058850.KS",
-      "name": "KTcs",
-      "group": "large",
-      "close": 2510.0,
-      "rsi": 69.2,
-      "rsi_prev": 68.8,
-      "dev": 5.91,
-      "date": "2026-12-16"
-    },
-    {
-      "ticker": "094480.KQ",
-      "name": "갤럭시아머니트리",
+      "ticker": "036560.KQ",
+      "name": "KZ정밀",
       "group": "volatile",
-      "close": 5720.0,
-      "rsi": 68.9,
-      "rsi_prev": 74.4,
-      "dev": 19.51,
-      "date": "2026-12-16"
+      "close": 11970.0,
+      "rsi": 69.2,
+      "rsi_prev": 72.1,
+      "dev": 5.22,
+      "date": "2026-12-17"
     },
     {
       "ticker": "057030.KQ",
       "name": "YBM넷",
       "group": "volatile",
-      "close": 1708.0,
-      "rsi": 68.3,
+      "close": 1713.0,
+      "rsi": 68.7,
       "rsi_prev": 68.3,
-      "dev": 10.2,
-      "date": "2026-12-16"
+      "dev": 9.64,
+      "date": "2026-12-17"
+    },
+    {
+      "ticker": "089600.KQ",
+      "name": "KT나스미디어",
+      "group": "volatile",
+      "close": 13740.0,
+      "rsi": 68.3,
+      "rsi_prev": 70.2,
+      "dev": 5.29,
+      "date": "2026-12-17"
     },
     {
       "ticker": "218410.KQ",
       "name": "RFHIC",
       "group": "volatile",
-      "close": 79000.0,
+      "close": 79800.0,
+      "rsi": 68.2,
+      "rsi_prev": 67.6,
+      "dev": 19.83,
+      "date": "2026-12-17"
+    },
+    {
+      "ticker": "289080.KQ",
+      "name": "SV인베스트먼트",
+      "group": "volatile",
+      "close": 3005.0,
       "rsi": 67.6,
-      "rsi_prev": 67.3,
-      "dev": 20.62,
-      "date": "2026-12-16"
+      "rsi_prev": 66.7,
+      "dev": 23.02,
+      "date": "2026-12-17"
+    },
+    {
+      "ticker": "094480.KQ",
+      "name": "갤럭시아머니트리",
+      "group": "volatile",
+      "close": 5660.0,
+      "rsi": 67.3,
+      "rsi_prev": 68.9,
+      "dev": 16.62,
+      "date": "2026-12-17"
     },
     {
       "ticker": "482520.KQ",
@@ -148,24 +208,24 @@
       "date": "2026-12-16"
     },
     {
-      "ticker": "289080.KQ",
-      "name": "SV인베스트먼트",
-      "group": "volatile",
-      "close": 2960.0,
-      "rsi": 66.7,
-      "rsi_prev": 66.2,
-      "dev": 23.54,
-      "date": "2026-12-16"
+      "ticker": "058850.KS",
+      "name": "KTcs",
+      "group": "large",
+      "close": 2495.0,
+      "rsi": 66.6,
+      "rsi_prev": 69.2,
+      "dev": 4.85,
+      "date": "2026-12-17"
     },
     {
       "ticker": "063570.KQ",
       "name": "NICE인프라",
       "group": "volatile",
-      "close": 3035.0,
-      "rsi": 66.1,
+      "close": 3030.0,
+      "rsi": 65.4,
       "rsi_prev": 66.1,
-      "dev": 5.41,
-      "date": "2026-12-16"
+      "dev": 4.81,
+      "date": "2026-12-17"
     }
   ],
   "count": 350
