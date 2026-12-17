@@ -2,29 +2,29 @@
   "market": "US1",
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
-  "asof": "2026-12-15",
-  "updated": "2026-12-17 11:14 KST",
+  "asof": "2026-12-16",
+  "updated": "2026-12-17 12:14 KST",
   "entered": [],
   "holding": [
-    {
-      "ticker": "CHTR",
-      "name": "CHTR",
-      "group": "nasdaq100",
-      "close": 173.47,
-      "rsi": 68.6,
-      "rsi_prev": 69.7,
-      "dev": 13.54,
-      "date": "2026-12-15"
-    },
     {
       "ticker": "CSCO",
       "name": "CSCO",
       "group": "dow30",
-      "close": 118.44,
-      "rsi": 66.1,
-      "rsi_prev": 67.2,
-      "dev": 9.7,
-      "date": "2026-12-15"
+      "close": 120.15,
+      "rsi": 67.8,
+      "rsi_prev": 66.1,
+      "dev": 10.33,
+      "date": "2026-12-16"
+    },
+    {
+      "ticker": "CHTR",
+      "name": "CHTR",
+      "group": "nasdaq100",
+      "close": 172.35,
+      "rsi": 67.3,
+      "rsi_prev": 68.6,
+      "dev": 11.71,
+      "date": "2026-12-16"
     }
   ],
   "count": 150
