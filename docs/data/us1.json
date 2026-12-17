@@ -2,29 +2,50 @@
   "market": "US1",
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
-  "asof": "2026-12-16",
-  "updated": "2026-12-17 22:14 KST",
-  "entered": [],
+  "asof": "2026-12-17",
+  "updated": "2026-12-18 05:14 KST",
+  "entered": [
+    {
+      "ticker": "AVGO",
+      "name": "AVGO",
+      "group": "sp500",
+      "close": 387.36,
+      "rsi": 66.7,
+      "rsi_prev": 60.1,
+      "dev": 14.79,
+      "date": "2026-12-17"
+    },
+    {
+      "ticker": "PANW",
+      "name": "PANW",
+      "group": "nasdaq100",
+      "close": 463.9,
+      "rsi": 65.8,
+      "rsi_prev": 64.0,
+      "dev": 12.11,
+      "date": "2026-12-17"
+    }
+  ],
   "holding": [
     {
       "ticker": "CSCO",
       "name": "CSCO",
       "group": "dow30",
-      "close": 120.15,
-      "rsi": 67.8,
-      "rsi_prev": 66.1,
-      "dev": 10.33,
-      "date": "2026-12-16"
+      "close": 125.97,
+      "rsi": 72.7,
+      "rsi_prev": 67.8,
+      "dev": 14.29,
+      "date": "2026-12-17"
     },
     {
       "ticker": "CHTR",
       "name": "CHTR",
       "group": "nasdaq100",
-      "close": 172.35,
-      "rsi": 67.3,
-      "rsi_prev": 68.6,
-      "dev": 11.71,
-      "date": "2026-12-16"
+      "close": 172.82,
+      "rsi": 67.6,
+      "rsi_prev": 67.3,
+      "dev": 10.99,
+      "date": "2026-12-17"
     }
   ],
   "count": 150
