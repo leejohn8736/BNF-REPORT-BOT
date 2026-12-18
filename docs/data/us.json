@@ -4,10 +4,10 @@
   "regime": "bear",
   "index": {
     "ticker": "QQQ",
-    "close": 676.45,
-    "ma": 686.34
+    "close": 677.9,
+    "ma": 686.35
   },
-  "updated": "2026-12-19 05:14 KST",
+  "updated": "2026-12-19 06:14 KST",
   "thresholds": {
     "large": -25.0,
     "volatile": -30.0
@@ -19,15 +19,15 @@
       "name": "MSTR",
       "group": "volatile",
       "th": -30.0,
-      "close": 58.325,
-      "ema": 77.1571,
-      "dev": -24.41,
+      "close": 59.15,
+      "ema": 77.2205,
+      "dev": -23.4,
       "dev_min": -33.29,
-      "rsi": 30.6,
+      "rsi": 31.3,
       "rsi_min": 24.5,
-      "hist": 0.8034,
+      "hist": 0.856,
       "hist_prev": 0.4401,
-      "vol_ratio": 0.65,
+      "vol_ratio": 0.94,
       "stage": 2,
       "date": "2026-12-18"
     }
@@ -43,8 +43,8 @@
       "target_ema": 78.7133,
       "target_2r": 72.59,
       "days": 2,
-      "last_close": 58.325,
-      "ret_now": -0.52
+      "last_close": 59.15,
+      "ret_now": 0.89
     }
   ],
   "history": [
@@ -88,15 +88,15 @@
       "name": "MSTR",
       "group": "volatile",
       "th": -30.0,
-      "close": 58.325,
-      "ema": 77.1571,
-      "dev": -24.41,
+      "close": 59.15,
+      "ema": 77.2205,
+      "dev": -23.4,
       "dev_min": -33.29,
-      "rsi": 30.6,
+      "rsi": 31.3,
       "rsi_min": 24.5,
-      "hist": 0.8034,
+      "hist": 0.856,
       "hist_prev": 0.4401,
-      "vol_ratio": 0.65,
+      "vol_ratio": 0.94,
       "stage": 2,
       "date": "2026-12-18"
     },
@@ -105,32 +105,15 @@
       "name": "COIN",
       "group": "volatile",
       "th": -30.0,
-      "close": 92.87,
-      "ema": 106.2665,
-      "dev": -12.61,
+      "close": 93.67,
+      "ema": 106.328,
+      "dev": -11.9,
       "dev_min": -20.28,
-      "rsi": 37.6,
+      "rsi": 38.4,
       "rsi_min": 31.5,
-      "hist": 1.0669,
+      "hist": 1.118,
       "hist_prev": 0.8665,
-      "vol_ratio": 0.5,
-      "stage": 0,
-      "date": "2026-12-18"
-    },
-    {
-      "ticker": "TEAM",
-      "name": "TEAM",
-      "group": "large",
-      "th": -25.0,
-      "close": 125.6,
-      "ema": 139.7453,
-      "dev": -10.12,
-      "dev_min": -16.83,
-      "rsi": 34.5,
-      "rsi_min": 26.9,
-      "hist": 0.7452,
-      "hist_prev": 0.5544,
-      "vol_ratio": 0.74,
+      "vol_ratio": 0.91,
       "stage": 0,
       "date": "2026-12-18"
     }
