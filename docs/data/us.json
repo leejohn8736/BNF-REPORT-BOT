@@ -1,37 +1,40 @@
 {
   "market": "US",
-  "asof": "2026-12-16",
+  "asof": "2026-12-17",
   "regime": "bear",
   "index": {
     "ticker": "QQQ",
-    "close": 638.94,
-    "ma": 685.7
+    "close": 667.39,
+    "ma": 686.0
   },
-  "updated": "2026-12-18 11:14 KST",
+  "updated": "2026-12-18 12:14 KST",
   "thresholds": {
     "large": -25.0,
     "volatile": -30.0
   },
-  "buys": [],
-  "watch": [
+  "buys": [
     {
       "ticker": "MSTR",
       "name": "MSTR",
       "group": "volatile",
       "th": -30.0,
-      "close": 53.63,
-      "ema": 80.3869,
-      "dev": -33.29,
+      "close": 58.8,
+      "ema": 78.7264,
+      "dev": -25.31,
       "dev_min": -34.2,
-      "rsi": 24.5,
+      "rsi": 30.8,
       "rsi_min": 24.5,
-      "hist": -0.0037,
-      "hist_prev": 0.0377,
-      "vol_ratio": 1.24,
-      "stage": 2,
-      "date": "2026-12-16"
+      "hist": 0.4401,
+      "hist_prev": -0.0037,
+      "vol_ratio": 1.03,
+      "stage": 3,
+      "date": "2026-12-17",
+      "stop": 51.65,
+      "target_ema": 78.7264,
+      "target_2r": 73.1
     }
   ],
+  "watch": [],
   "positions": [
     {
       "ticker": "MSTR",
@@ -88,17 +91,20 @@
       "name": "MSTR",
       "group": "volatile",
       "th": -30.0,
-      "close": 53.63,
-      "ema": 80.3869,
-      "dev": -33.29,
+      "close": 58.8,
+      "ema": 78.7264,
+      "dev": -25.31,
       "dev_min": -34.2,
-      "rsi": 24.5,
+      "rsi": 30.8,
       "rsi_min": 24.5,
-      "hist": -0.0037,
-      "hist_prev": 0.0377,
-      "vol_ratio": 1.24,
-      "stage": 2,
-      "date": "2026-12-16"
+      "hist": 0.4401,
+      "hist_prev": -0.0037,
+      "vol_ratio": 1.03,
+      "stage": 3,
+      "date": "2026-12-17",
+      "stop": 51.65,
+      "target_ema": 78.7264,
+      "target_2r": 73.1
     },
     {
       "ticker": "COIN",
@@ -114,23 +120,6 @@
       "hist": 0.6468,
       "hist_prev": 1.059,
       "vol_ratio": 0.98,
-      "stage": 0,
-      "date": "2026-12-16"
-    },
-    {
-      "ticker": "NVDA",
-      "name": "NVDA",
-      "group": "large",
-      "th": -25.0,
-      "close": 123.28,
-      "ema": 146.628,
-      "dev": -15.92,
-      "dev_min": -19.76,
-      "rsi": 33.0,
-      "rsi_min": 29.5,
-      "hist": -0.1703,
-      "hist_prev": -0.4962,
-      "vol_ratio": 0.95,
       "stage": 0,
       "date": "2026-12-16"
     },
@@ -182,23 +171,6 @@
       "hist": 0.393,
       "hist_prev": 0.527,
       "vol_ratio": 1.02,
-      "stage": 0,
-      "date": "2026-12-16"
-    },
-    {
-      "ticker": "MSFT",
-      "name": "MSFT",
-      "group": "large",
-      "th": -25.0,
-      "close": 422.29,
-      "ema": 470.4812,
-      "dev": -10.24,
-      "dev_min": -11.0,
-      "rsi": 27.8,
-      "rsi_min": 27.2,
-      "hist": -4.552,
-      "hist_prev": -4.721,
-      "vol_ratio": 1.12,
       "stage": 0,
       "date": "2026-12-16"
     }
