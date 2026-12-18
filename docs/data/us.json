@@ -1,53 +1,50 @@
 {
   "market": "US",
-  "asof": "2026-12-17",
+  "asof": "2026-12-18",
   "regime": "bear",
   "index": {
     "ticker": "QQQ",
-    "close": 667.39,
-    "ma": 686.0
+    "close": 676.45,
+    "ma": 686.34
   },
-  "updated": "2026-12-18 22:14 KST",
+  "updated": "2026-12-19 05:14 KST",
   "thresholds": {
     "large": -25.0,
     "volatile": -30.0
   },
-  "buys": [
+  "buys": [],
+  "watch": [
     {
       "ticker": "MSTR",
       "name": "MSTR",
       "group": "volatile",
       "th": -30.0,
-      "close": 58.8,
-      "ema": 78.7264,
-      "dev": -25.31,
-      "dev_min": -34.2,
-      "rsi": 30.8,
+      "close": 58.325,
+      "ema": 77.1571,
+      "dev": -24.41,
+      "dev_min": -33.29,
+      "rsi": 30.6,
       "rsi_min": 24.5,
-      "hist": 0.4401,
-      "hist_prev": -0.0037,
-      "vol_ratio": 1.03,
-      "stage": 3,
-      "date": "2026-12-17",
-      "stop": 51.65,
-      "target_ema": 78.7264,
-      "target_2r": 73.1
+      "hist": 0.8034,
+      "hist_prev": 0.4401,
+      "vol_ratio": 0.65,
+      "stage": 2,
+      "date": "2026-12-18"
     }
   ],
-  "watch": [],
   "positions": [
     {
       "ticker": "MSTR",
       "name": "MSTR",
       "entry": 58.63,
       "entry_date": "2026-12-17",
-      "last_checked": "2026-12-16",
+      "last_checked": "2026-12-18",
       "stop": 51.65,
       "target_ema": 78.7133,
       "target_2r": 72.59,
-      "days": 0,
-      "last_close": 53.63,
-      "ret_now": -8.53
+      "days": 2,
+      "last_close": 58.325,
+      "ret_now": -0.52
     }
   ],
   "history": [
@@ -91,20 +88,17 @@
       "name": "MSTR",
       "group": "volatile",
       "th": -30.0,
-      "close": 58.8,
-      "ema": 78.7264,
-      "dev": -25.31,
-      "dev_min": -34.2,
-      "rsi": 30.8,
+      "close": 58.325,
+      "ema": 77.1571,
+      "dev": -24.41,
+      "dev_min": -33.29,
+      "rsi": 30.6,
       "rsi_min": 24.5,
-      "hist": 0.4401,
-      "hist_prev": -0.0037,
-      "vol_ratio": 1.03,
-      "stage": 3,
-      "date": "2026-12-17",
-      "stop": 51.65,
-      "target_ema": 78.7264,
-      "target_2r": 73.1
+      "hist": 0.8034,
+      "hist_prev": 0.4401,
+      "vol_ratio": 0.65,
+      "stage": 2,
+      "date": "2026-12-18"
     },
     {
       "ticker": "COIN",
@@ -112,16 +106,33 @@
       "group": "volatile",
       "th": -30.0,
       "close": 92.87,
-      "ema": 107.3828,
-      "dev": -13.52,
-      "dev_min": -23.88,
+      "ema": 106.2665,
+      "dev": -12.61,
+      "dev_min": -20.28,
       "rsi": 37.6,
-      "rsi_min": 27.7,
-      "hist": 0.8665,
-      "hist_prev": 0.6468,
-      "vol_ratio": 0.86,
+      "rsi_min": 31.5,
+      "hist": 1.0669,
+      "hist_prev": 0.8665,
+      "vol_ratio": 0.5,
       "stage": 0,
-      "date": "2026-12-17"
+      "date": "2026-12-18"
+    },
+    {
+      "ticker": "TEAM",
+      "name": "TEAM",
+      "group": "large",
+      "th": -25.0,
+      "close": 125.6,
+      "ema": 139.7453,
+      "dev": -10.12,
+      "dev_min": -16.83,
+      "rsi": 34.5,
+      "rsi_min": 26.9,
+      "hist": 0.7452,
+      "hist_prev": 0.5544,
+      "vol_ratio": 0.74,
+      "stage": 0,
+      "date": "2026-12-18"
     }
   ],
   "count": 119

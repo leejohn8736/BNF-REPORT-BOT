@@ -2,38 +2,48 @@
   "market": "US1",
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
-  "asof": "2026-12-17",
-  "updated": "2026-12-18 22:14 KST",
+  "asof": "2026-12-18",
+  "updated": "2026-12-19 05:14 KST",
   "entered": [
     {
-      "ticker": "AVGO",
-      "name": "AVGO",
+      "ticker": "AXON",
+      "name": "AXON",
+      "group": "nasdaq100",
+      "close": 440.23,
+      "rsi": 69.3,
+      "rsi_prev": 63.8,
+      "dev": 15.9,
+      "date": "2026-12-18"
+    },
+    {
+      "ticker": "FTNT",
+      "name": "FTNT",
+      "group": "nasdaq100",
+      "close": 189.6,
+      "rsi": 68.2,
+      "rsi_prev": 63.8,
+      "dev": 16.89,
+      "date": "2026-12-18"
+    },
+    {
+      "ticker": "META",
+      "name": "META",
       "group": "sp500",
-      "close": 389.05,
-      "rsi": 67.1,
-      "rsi_prev": 60.1,
-      "dev": 15.24,
-      "date": "2026-12-17"
+      "close": 714.6,
+      "rsi": 65.3,
+      "rsi_prev": 63.5,
+      "dev": 9.23,
+      "date": "2026-12-18"
     },
     {
-      "ticker": "PANW",
-      "name": "PANW",
-      "group": "nasdaq100",
-      "close": 465.99,
-      "rsi": 66.2,
-      "rsi_prev": 64.0,
-      "dev": 12.57,
-      "date": "2026-12-17"
-    },
-    {
-      "ticker": "APP",
-      "name": "APP",
-      "group": "nasdaq100",
-      "close": 450.08,
+      "ticker": "VZ",
+      "name": "VZ",
+      "group": "sp500",
+      "close": 49.47,
       "rsi": 65.0,
-      "rsi_prev": 64.6,
-      "dev": 11.06,
-      "date": "2026-12-17"
+      "rsi_prev": 59.2,
+      "dev": 3.92,
+      "date": "2026-12-18"
     }
   ],
   "holding": [
@@ -41,21 +51,51 @@
       "ticker": "CSCO",
       "name": "CSCO",
       "group": "dow30",
-      "close": 125.22,
-      "rsi": 72.1,
-      "rsi_prev": 67.8,
-      "dev": 13.67,
-      "date": "2026-12-17"
+      "close": 130.55,
+      "rsi": 75.8,
+      "rsi_prev": 72.1,
+      "dev": 16.85,
+      "date": "2026-12-18"
     },
     {
       "ticker": "CHTR",
       "name": "CHTR",
       "group": "nasdaq100",
-      "close": 173.14,
-      "rsi": 67.7,
-      "rsi_prev": 67.3,
-      "dev": 11.17,
-      "date": "2026-12-17"
+      "close": 184.18,
+      "rsi": 73.3,
+      "rsi_prev": 67.7,
+      "dev": 16.62,
+      "date": "2026-12-18"
+    },
+    {
+      "ticker": "APP",
+      "name": "APP",
+      "group": "nasdaq100",
+      "close": 494.53,
+      "rsi": 72.6,
+      "rsi_prev": 65.0,
+      "dev": 20.0,
+      "date": "2026-12-18"
+    },
+    {
+      "ticker": "PANW",
+      "name": "PANW",
+      "group": "nasdaq100",
+      "close": 486.96,
+      "rsi": 69.9,
+      "rsi_prev": 66.2,
+      "dev": 16.06,
+      "date": "2026-12-18"
+    },
+    {
+      "ticker": "AVGO",
+      "name": "AVGO",
+      "group": "sp500",
+      "close": 390.61,
+      "rsi": 67.4,
+      "rsi_prev": 67.1,
+      "dev": 14.32,
+      "date": "2026-12-18"
     }
   ],
   "count": 150

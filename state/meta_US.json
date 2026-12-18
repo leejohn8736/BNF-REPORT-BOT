@@ -1,10 +1,10 @@
 {
   "US": {
-    "last_asof": "2026-12-17",
-    "updated": "2026-12-18 22:14 KST",
+    "last_asof": "2026-12-18",
+    "updated": "2026-12-19 05:14 KST",
     "regime": "bear",
-    "buys": 1,
-    "watch": 0,
+    "buys": 0,
+    "watch": 1,
     "positions": 1,
     "count": 119
   }
