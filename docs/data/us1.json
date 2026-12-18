@@ -3,7 +3,7 @@
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
   "asof": "2026-12-17",
-  "updated": "2026-12-18 15:14 KST",
+  "updated": "2026-12-18 16:14 KST",
   "entered": [
     {
       "ticker": "AVGO",
@@ -13,6 +13,26 @@
       "rsi": 67.1,
       "rsi_prev": 60.1,
       "dev": 15.24,
+      "date": "2026-12-17"
+    },
+    {
+      "ticker": "PANW",
+      "name": "PANW",
+      "group": "nasdaq100",
+      "close": 465.99,
+      "rsi": 66.2,
+      "rsi_prev": 64.0,
+      "dev": 12.57,
+      "date": "2026-12-17"
+    },
+    {
+      "ticker": "APP",
+      "name": "APP",
+      "group": "nasdaq100",
+      "close": 450.08,
+      "rsi": 65.0,
+      "rsi_prev": 64.6,
+      "dev": 11.06,
       "date": "2026-12-17"
     }
   ],
