@@ -3,36 +3,26 @@
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
   "asof": "2026-12-18",
-  "updated": "2026-12-18 10:13 KST",
+  "updated": "2026-12-18 11:14 KST",
   "entered": [
     {
       "ticker": "418620.KQ",
       "name": "E8",
       "group": "volatile",
-      "close": 2475.0,
-      "rsi": 70.6,
+      "close": 2745.0,
+      "rsi": 74.2,
       "rsi_prev": 64.0,
-      "dev": 43.81,
+      "dev": 57.6,
       "date": "2026-12-18"
     },
     {
-      "ticker": "204320.KS",
-      "name": "HL만도",
-      "group": "large",
-      "close": 42650.0,
-      "rsi": 68.2,
-      "rsi_prev": 64.0,
-      "dev": 11.3,
-      "date": "2026-12-18"
-    },
-    {
-      "ticker": "006125.KS",
-      "name": "SK디스커버리우",
-      "group": "large",
-      "close": 41950.0,
-      "rsi": 68.2,
-      "rsi_prev": 62.0,
-      "dev": 4.09,
+      "ticker": "476080.KQ",
+      "name": "M83",
+      "group": "volatile",
+      "close": 5660.0,
+      "rsi": 67.6,
+      "rsi_prev": 64.6,
+      "dev": 12.21,
       "date": "2026-12-18"
     },
     {
@@ -46,23 +36,23 @@
       "date": "2026-12-18"
     },
     {
-      "ticker": "476080.KQ",
-      "name": "M83",
-      "group": "volatile",
-      "close": 5610.0,
-      "rsi": 66.8,
-      "rsi_prev": 64.6,
-      "dev": 11.3,
+      "ticker": "006125.KS",
+      "name": "SK디스커버리우",
+      "group": "large",
+      "close": 41800.0,
+      "rsi": 67.2,
+      "rsi_prev": 62.0,
+      "dev": 3.75,
       "date": "2026-12-18"
     },
     {
-      "ticker": "348150.KQ",
-      "name": "고바이오랩",
-      "group": "volatile",
-      "close": 3120.0,
-      "rsi": 66.2,
-      "rsi_prev": 63.8,
-      "dev": 8.33,
+      "ticker": "204320.KS",
+      "name": "HL만도",
+      "group": "large",
+      "close": 41500.0,
+      "rsi": 65.1,
+      "rsi_prev": 64.0,
+      "dev": 8.55,
       "date": "2026-12-18"
     },
     {
@@ -76,23 +66,13 @@
       "date": "2026-12-18"
     },
     {
-      "ticker": "950190.KQ",
-      "name": "고스트스튜디오",
+      "ticker": "297890.KQ",
+      "name": "HB솔루션",
       "group": "volatile",
-      "close": 9170.0,
+      "close": 1693.0,
       "rsi": 65.1,
-      "rsi_prev": 63.1,
-      "dev": 4.08,
-      "date": "2026-12-18"
-    },
-    {
-      "ticker": "058400.KQ",
-      "name": "KNN",
-      "group": "volatile",
-      "close": 6330.0,
-      "rsi": 65.0,
-      "rsi_prev": 61.7,
-      "dev": 5.59,
+      "rsi_prev": 53.2,
+      "dev": 13.67,
       "date": "2026-12-18"
     }
   ],
@@ -101,30 +81,30 @@
       "ticker": "032620.KQ",
       "name": "GC메디아이",
       "group": "volatile",
-      "close": 4400.0,
-      "rsi": 87.7,
+      "close": 4295.0,
+      "rsi": 86.9,
       "rsi_prev": 84.8,
-      "dev": 37.48,
-      "date": "2026-12-18"
-    },
-    {
-      "ticker": "160550.KQ",
-      "name": "NEW",
-      "group": "volatile",
-      "close": 1487.0,
-      "rsi": 81.3,
-      "rsi_prev": 81.8,
-      "dev": 23.91,
+      "dev": 34.54,
       "date": "2026-12-18"
     },
     {
       "ticker": "046440.KQ",
       "name": "KG파이낸셜",
       "group": "volatile",
-      "close": 4380.0,
-      "rsi": 78.7,
+      "close": 4375.0,
+      "rsi": 78.6,
       "rsi_prev": 78.2,
-      "dev": 8.56,
+      "dev": 8.45,
+      "date": "2026-12-18"
+    },
+    {
+      "ticker": "160550.KQ",
+      "name": "NEW",
+      "group": "volatile",
+      "close": 1450.0,
+      "rsi": 75.8,
+      "rsi_prev": 81.8,
+      "dev": 21.11,
       "date": "2026-12-18"
     },
     {
@@ -141,50 +121,40 @@
       "ticker": "036560.KQ",
       "name": "KZ정밀",
       "group": "volatile",
-      "close": 12090.0,
-      "rsi": 72.7,
+      "close": 12060.0,
+      "rsi": 72.2,
       "rsi_prev": 71.7,
-      "dev": 5.72,
+      "dev": 5.48,
       "date": "2026-12-18"
     },
     {
       "ticker": "035600.KQ",
       "name": "KG이니시스",
       "group": "volatile",
-      "close": 10230.0,
-      "rsi": 71.6,
+      "close": 10190.0,
+      "rsi": 71.0,
       "rsi_prev": 71.0,
-      "dev": 8.23,
-      "date": "2026-12-18"
-    },
-    {
-      "ticker": "218410.KQ",
-      "name": "RFHIC",
-      "group": "volatile",
-      "close": 81600.0,
-      "rsi": 69.6,
-      "rsi_prev": 68.4,
-      "dev": 20.42,
+      "dev": 7.84,
       "date": "2026-12-18"
     },
     {
       "ticker": "039240.KQ",
       "name": "경남스틸",
       "group": "volatile",
-      "close": 1985.0,
-      "rsi": 69.5,
+      "close": 1987.0,
+      "rsi": 69.7,
       "rsi_prev": 66.6,
-      "dev": 5.67,
+      "dev": 5.77,
       "date": "2026-12-18"
     },
     {
-      "ticker": "058850.KS",
-      "name": "KTcs",
+      "ticker": "007700.KS",
+      "name": "F&F홀딩스",
       "group": "large",
-      "close": 2515.0,
-      "rsi": 69.0,
-      "rsi_prev": 70.0,
-      "dev": 5.15,
+      "close": 17240.0,
+      "rsi": 69.4,
+      "rsi_prev": 69.3,
+      "dev": 14.33,
       "date": "2026-12-18"
     },
     {
@@ -198,43 +168,43 @@
       "date": "2026-12-18"
     },
     {
-      "ticker": "007700.KS",
-      "name": "F&F홀딩스",
-      "group": "large",
-      "close": 17170.0,
-      "rsi": 68.7,
-      "rsi_prev": 69.3,
-      "dev": 13.9,
-      "date": "2026-12-18"
-    },
-    {
-      "ticker": "049720.KQ",
-      "name": "고려신용정보",
+      "ticker": "218410.KQ",
+      "name": "RFHIC",
       "group": "volatile",
-      "close": 9030.0,
-      "rsi": 67.9,
-      "rsi_prev": 65.9,
-      "dev": 3.26,
+      "close": 80600.0,
+      "rsi": 68.9,
+      "rsi_prev": 68.4,
+      "dev": 19.08,
       "date": "2026-12-18"
     },
     {
       "ticker": "057030.KQ",
       "name": "YBM넷",
       "group": "volatile",
-      "close": 1710.0,
-      "rsi": 67.6,
+      "close": 1725.0,
+      "rsi": 68.8,
       "rsi_prev": 66.6,
-      "dev": 8.73,
+      "dev": 9.61,
       "date": "2026-12-18"
     },
     {
-      "ticker": "289080.KQ",
-      "name": "SV인베스트먼트",
+      "ticker": "049720.KQ",
+      "name": "고려신용정보",
       "group": "volatile",
-      "close": 2980.0,
-      "rsi": 67.1,
-      "rsi_prev": 66.8,
-      "dev": 20.1,
+      "close": 9040.0,
+      "rsi": 68.3,
+      "rsi_prev": 65.9,
+      "dev": 3.36,
+      "date": "2026-12-18"
+    },
+    {
+      "ticker": "058850.KS",
+      "name": "KTcs",
+      "group": "large",
+      "close": 2510.0,
+      "rsi": 68.1,
+      "rsi_prev": 70.0,
+      "dev": 4.96,
       "date": "2026-12-18"
     },
     {
@@ -246,36 +216,6 @@
       "rsi_prev": 67.1,
       "dev": 0.0,
       "date": "2026-12-17"
-    },
-    {
-      "ticker": "027410.KS",
-      "name": "BGF",
-      "group": "large",
-      "close": 4350.0,
-      "rsi": 66.5,
-      "rsi_prev": 70.9,
-      "dev": 9.39,
-      "date": "2026-12-18"
-    },
-    {
-      "ticker": "064400.KS",
-      "name": "LG씨엔에스",
-      "group": "large",
-      "close": 97800.0,
-      "rsi": 66.4,
-      "rsi_prev": 67.5,
-      "dev": 14.72,
-      "date": "2026-12-18"
-    },
-    {
-      "ticker": "317240.KQ",
-      "name": "TS트릴리온",
-      "group": "volatile",
-      "close": 5110.0,
-      "rsi": 65.5,
-      "rsi_prev": 65.1,
-      "dev": 18.24,
-      "date": "2026-12-18"
     }
   ],
   "count": 350
