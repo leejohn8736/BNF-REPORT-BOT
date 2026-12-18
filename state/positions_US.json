@@ -4,10 +4,12 @@
     "name": "MSTR",
     "entry": 58.63,
     "entry_date": "2026-12-17",
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-16",
     "stop": 51.65,
     "target_ema": 78.7133,
     "target_2r": 72.59,
-    "days": 0
+    "days": 0,
+    "last_close": 53.63,
+    "ret_now": -8.53
   }
 ]
