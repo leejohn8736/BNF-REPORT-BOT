@@ -7,7 +7,7 @@
     "close": 5150.48,
     "ma": 6490.55
   },
-  "updated": "2026-12-18 22:14 KST",
+  "updated": "2026-12-18 23:22 KST",
   "thresholds": {
     "large": -25.0,
     "volatile": -30.0
@@ -130,7 +130,7 @@
       "rsi_min": 37.7,
       "hist": -267.0052,
       "hist_prev": -358.487,
-      "vol_ratio": 0.54,
+      "vol_ratio": 0.59,
       "stage": 0,
       "date": "2026-12-18"
     },
