@@ -3,7 +3,7 @@
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
   "asof": "2026-12-21",
-  "updated": "2026-12-22 06:14 KST",
+  "updated": "2026-12-22 07:14 KST",
   "entered": [
     {
       "ticker": "SHOP",
@@ -23,16 +23,6 @@
       "rsi": 66.7,
       "rsi_prev": 65.0,
       "dev": 9.59,
-      "date": "2026-12-21"
-    },
-    {
-      "ticker": "IBM",
-      "name": "IBM",
-      "group": "dow30",
-      "close": 281.52,
-      "rsi": 65.0,
-      "rsi_prev": 62.4,
-      "dev": 7.13,
       "date": "2026-12-21"
     }
   ],
@@ -101,10 +91,10 @@
       "ticker": "VZ",
       "name": "VZ",
       "group": "sp500",
-      "close": 50.17,
+      "close": 50.18,
       "rsi": 68.3,
       "rsi_prev": 68.0,
-      "dev": 4.86,
+      "dev": 4.88,
       "date": "2026-12-21"
     }
   ],
