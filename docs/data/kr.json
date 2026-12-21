@@ -7,7 +7,7 @@
     "close": 5290.34,
     "ma": 6485.78
   },
-  "updated": "2026-12-21 19:13 KST",
+  "updated": "2026-12-21 20:14 KST",
   "thresholds": {
     "large": -25.0,
     "volatile": -30.0
@@ -79,7 +79,7 @@
       "rsi_min": 37.7,
       "hist": -8391.2772,
       "hist_prev": -9644.6296,
-      "vol_ratio": 0.33,
+      "vol_ratio": 0.36,
       "stage": 0,
       "date": "2026-12-21"
     },
@@ -113,7 +113,7 @@
       "rsi_min": 36.3,
       "hist": -1106.8173,
       "hist_prev": -901.6021,
-      "vol_ratio": 0.72,
+      "vol_ratio": 0.78,
       "stage": 0,
       "date": "2026-12-21"
     },
@@ -130,10 +130,10 @@
       "rsi_min": 36.0,
       "hist": -159.6703,
       "hist_prev": -140.0807,
-      "vol_ratio": 1.1,
+      "vol_ratio": 1.11,
       "stage": 0,
       "date": "2026-12-21"
     }
   ],
-  "count": 350
+  "count": 349
 }
