@@ -4,10 +4,10 @@
   "regime": "bear",
   "index": {
     "ticker": "QQQ",
-    "close": 666.54,
-    "ma": 685.87
+    "close": 669.19,
+    "ma": 685.88
   },
-  "updated": "2026-12-23 05:14 KST",
+  "updated": "2026-12-23 06:14 KST",
   "thresholds": {
     "large": -25.0,
     "volatile": -30.0
@@ -19,15 +19,15 @@
       "name": "MSTR",
       "group": "volatile",
       "th": -30.0,
-      "close": 58.295,
-      "ema": 74.3985,
-      "dev": -21.64,
+      "close": 61.51,
+      "ema": 74.6458,
+      "dev": -17.6,
       "dev_min": -33.29,
-      "rsi": 31.0,
+      "rsi": 35.1,
       "rsi_min": 24.5,
-      "hist": 1.4025,
+      "hist": 1.6077,
       "hist_prev": 1.1337,
-      "vol_ratio": 0.52,
+      "vol_ratio": 0.87,
       "stage": 2,
       "date": "2026-12-22"
     }
@@ -43,8 +43,8 @@
       "target_ema": 78.7133,
       "target_2r": 72.59,
       "days": 5,
-      "last_close": 58.295,
-      "ret_now": -0.57
+      "last_close": 61.51,
+      "ret_now": 4.91
     }
   ],
   "history": [
@@ -88,33 +88,16 @@
       "name": "MSTR",
       "group": "volatile",
       "th": -30.0,
-      "close": 58.295,
-      "ema": 74.3985,
-      "dev": -21.64,
+      "close": 61.51,
+      "ema": 74.6458,
+      "dev": -17.6,
       "dev_min": -33.29,
-      "rsi": 31.0,
+      "rsi": 35.1,
       "rsi_min": 24.5,
-      "hist": 1.4025,
+      "hist": 1.6077,
       "hist_prev": 1.1337,
-      "vol_ratio": 0.52,
+      "vol_ratio": 0.87,
       "stage": 2,
-      "date": "2026-12-22"
-    },
-    {
-      "ticker": "COIN",
-      "name": "COIN",
-      "group": "volatile",
-      "th": -30.0,
-      "close": 93.7901,
-      "ema": 104.6891,
-      "dev": -10.41,
-      "dev_min": -20.28,
-      "rsi": 39.4,
-      "rsi_min": 31.5,
-      "hist": 1.6069,
-      "hist_prev": 1.5242,
-      "vol_ratio": 0.37,
-      "stage": 0,
       "date": "2026-12-22"
     }
   ],
