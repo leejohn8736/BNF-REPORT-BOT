@@ -1,13 +1,13 @@
 {
   "market": "US",
-  "asof": "2026-12-21",
+  "asof": "2026-12-22",
   "regime": "bear",
   "index": {
     "ticker": "QQQ",
-    "close": 677.99,
-    "ma": 685.56
+    "close": 666.54,
+    "ma": 685.87
   },
-  "updated": "2026-12-22 22:14 KST",
+  "updated": "2026-12-23 05:14 KST",
   "thresholds": {
     "large": -25.0,
     "volatile": -30.0
@@ -19,17 +19,17 @@
       "name": "MSTR",
       "group": "volatile",
       "th": -30.0,
-      "close": 57.98,
-      "ema": 75.7405,
-      "dev": -23.45,
+      "close": 58.295,
+      "ema": 74.3985,
+      "dev": -21.64,
       "dev_min": -33.29,
-      "rsi": 30.6,
+      "rsi": 31.0,
       "rsi_min": 24.5,
-      "hist": 1.1337,
-      "hist_prev": 0.856,
-      "vol_ratio": 0.76,
+      "hist": 1.4025,
+      "hist_prev": 1.1337,
+      "vol_ratio": 0.52,
       "stage": 2,
-      "date": "2026-12-21"
+      "date": "2026-12-22"
     }
   ],
   "positions": [
@@ -38,13 +38,13 @@
       "name": "MSTR",
       "entry": 58.63,
       "entry_date": "2026-12-17",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "stop": 51.65,
       "target_ema": 78.7133,
       "target_2r": 72.59,
-      "days": 4,
-      "last_close": 57.98,
-      "ret_now": -1.11
+      "days": 5,
+      "last_close": 58.295,
+      "ret_now": -0.57
     }
   ],
   "history": [
@@ -88,17 +88,34 @@
       "name": "MSTR",
       "group": "volatile",
       "th": -30.0,
-      "close": 57.98,
-      "ema": 75.7405,
-      "dev": -23.45,
+      "close": 58.295,
+      "ema": 74.3985,
+      "dev": -21.64,
       "dev_min": -33.29,
-      "rsi": 30.6,
+      "rsi": 31.0,
       "rsi_min": 24.5,
-      "hist": 1.1337,
-      "hist_prev": 0.856,
-      "vol_ratio": 0.76,
+      "hist": 1.4025,
+      "hist_prev": 1.1337,
+      "vol_ratio": 0.52,
       "stage": 2,
-      "date": "2026-12-21"
+      "date": "2026-12-22"
+    },
+    {
+      "ticker": "COIN",
+      "name": "COIN",
+      "group": "volatile",
+      "th": -30.0,
+      "close": 93.7901,
+      "ema": 104.6891,
+      "dev": -10.41,
+      "dev_min": -20.28,
+      "rsi": 39.4,
+      "rsi_min": 31.5,
+      "hist": 1.6069,
+      "hist_prev": 1.5242,
+      "vol_ratio": 0.37,
+      "stage": 0,
+      "date": "2026-12-22"
     }
   ],
   "count": 119
