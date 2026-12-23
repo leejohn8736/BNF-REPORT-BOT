@@ -2,28 +2,48 @@
   "market": "US1",
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
-  "asof": "2026-12-21",
-  "updated": "2026-12-23 22:14 KST",
+  "asof": "2026-12-23",
+  "updated": "2026-12-24 05:14 KST",
   "entered": [
     {
-      "ticker": "SHOP",
-      "name": "SHOP",
-      "group": "nasdaq100",
-      "close": 173.65,
-      "rsi": 66.9,
-      "rsi_prev": 62.0,
-      "dev": 12.21,
-      "date": "2026-12-21"
+      "ticker": "DIS",
+      "name": "DIS",
+      "group": "dow30",
+      "close": 134.65,
+      "rsi": 69.6,
+      "rsi_prev": 63.3,
+      "dev": 6.19,
+      "date": "2026-12-23"
     },
     {
-      "ticker": "META",
-      "name": "META",
+      "ticker": "T",
+      "name": "T",
       "group": "sp500",
-      "close": 722.49,
-      "rsi": 66.7,
-      "rsi_prev": 65.0,
-      "dev": 9.59,
-      "date": "2026-12-21"
+      "close": 24.17,
+      "rsi": 69.4,
+      "rsi_prev": 63.6,
+      "dev": 5.84,
+      "date": "2026-12-23"
+    },
+    {
+      "ticker": "CPRT",
+      "name": "CPRT",
+      "group": "nasdaq100",
+      "close": 33.99,
+      "rsi": 65.3,
+      "rsi_prev": 62.8,
+      "dev": 7.3,
+      "date": "2026-12-23"
+    },
+    {
+      "ticker": "CHTR",
+      "name": "CHTR",
+      "group": "nasdaq100",
+      "close": 177.88,
+      "rsi": 65.2,
+      "rsi_prev": 63.5,
+      "dev": 10.72,
+      "date": "2026-12-23"
     }
   ],
   "holding": [
@@ -31,71 +51,81 @@
       "ticker": "CSCO",
       "name": "CSCO",
       "group": "dow30",
-      "close": 131.5,
-      "rsi": 76.4,
-      "rsi_prev": 76.1,
-      "dev": 16.09,
-      "date": "2026-12-21"
+      "close": 131.84,
+      "rsi": 76.6,
+      "rsi_prev": 76.4,
+      "dev": 14.94,
+      "date": "2026-12-23"
     },
     {
       "ticker": "APP",
       "name": "APP",
       "group": "nasdaq100",
-      "close": 496.16,
-      "rsi": 72.9,
-      "rsi_prev": 72.2,
-      "dev": 18.59,
-      "date": "2026-12-21"
-    },
-    {
-      "ticker": "PANW",
-      "name": "PANW",
-      "group": "nasdaq100",
-      "close": 493.26,
-      "rsi": 70.9,
-      "rsi_prev": 70.0,
-      "dev": 15.98,
-      "date": "2026-12-21"
-    },
-    {
-      "ticker": "AXON",
-      "name": "AXON",
-      "group": "nasdaq100",
-      "close": 445.76,
-      "rsi": 70.3,
-      "rsi_prev": 69.4,
-      "dev": 15.8,
-      "date": "2026-12-21"
+      "close": 496.04,
+      "rsi": 72.8,
+      "rsi_prev": 72.9,
+      "dev": 16.89,
+      "date": "2026-12-23"
     },
     {
       "ticker": "FTNT",
       "name": "FTNT",
       "group": "nasdaq100",
-      "close": 195.13,
-      "rsi": 70.3,
-      "rsi_prev": 68.3,
-      "dev": 18.44,
-      "date": "2026-12-21"
+      "close": 198.53,
+      "rsi": 71.6,
+      "rsi_prev": 70.3,
+      "dev": 18.63,
+      "date": "2026-12-23"
     },
     {
-      "ticker": "AVGO",
-      "name": "AVGO",
-      "group": "sp500",
-      "close": 399.79,
-      "rsi": 69.5,
-      "rsi_prev": 67.5,
-      "dev": 15.68,
-      "date": "2026-12-21"
+      "ticker": "PANW",
+      "name": "PANW",
+      "group": "nasdaq100",
+      "close": 496.74,
+      "rsi": 71.5,
+      "rsi_prev": 70.9,
+      "dev": 15.31,
+      "date": "2026-12-23"
     },
     {
       "ticker": "VZ",
       "name": "VZ",
       "group": "sp500",
-      "close": 50.18,
-      "rsi": 68.3,
-      "rsi_prev": 68.0,
-      "dev": 4.88,
-      "date": "2026-12-21"
+      "close": 50.75,
+      "rsi": 70.8,
+      "rsi_prev": 68.3,
+      "dev": 5.57,
+      "date": "2026-12-23"
+    },
+    {
+      "ticker": "SHOP",
+      "name": "SHOP",
+      "group": "nasdaq100",
+      "close": 178.6,
+      "rsi": 69.5,
+      "rsi_prev": 66.9,
+      "dev": 14.05,
+      "date": "2026-12-23"
+    },
+    {
+      "ticker": "AVGO",
+      "name": "AVGO",
+      "group": "sp500",
+      "close": 397.93,
+      "rsi": 68.6,
+      "rsi_prev": 69.5,
+      "dev": 13.82,
+      "date": "2026-12-23"
+    },
+    {
+      "ticker": "META",
+      "name": "META",
+      "group": "sp500",
+      "close": 729.91,
+      "rsi": 67.9,
+      "rsi_prev": 66.7,
+      "dev": 9.81,
+      "date": "2026-12-23"
     }
   ],
   "count": 150
