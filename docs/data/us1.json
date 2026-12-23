@@ -3,7 +3,7 @@
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
   "asof": "2026-12-23",
-  "updated": "2026-12-24 06:14 KST",
+  "updated": "2026-12-24 07:14 KST",
   "entered": [
     {
       "ticker": "DIS",
@@ -22,7 +22,7 @@
       "close": 24.18,
       "rsi": 69.5,
       "rsi_prev": 63.6,
-      "dev": 5.93,
+      "dev": 5.91,
       "date": "2026-12-23"
     },
     {
@@ -81,10 +81,10 @@
       "ticker": "VZ",
       "name": "VZ",
       "group": "sp500",
-      "close": 50.84,
-      "rsi": 71.2,
+      "close": 50.86,
+      "rsi": 71.3,
       "rsi_prev": 68.3,
-      "dev": 5.75,
+      "dev": 5.79,
       "date": "2026-12-23"
     },
     {
