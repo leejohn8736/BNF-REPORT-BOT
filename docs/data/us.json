@@ -4,10 +4,10 @@
   "regime": "bear",
   "index": {
     "ticker": "QQQ",
-    "close": 675.8,
+    "close": 677.26,
     "ma": 685.92
   },
-  "updated": "2026-12-24 05:14 KST",
+  "updated": "2026-12-24 06:14 KST",
   "thresholds": {
     "large": -25.0,
     "volatile": -30.0
@@ -19,15 +19,15 @@
       "name": "MSTR",
       "group": "volatile",
       "th": -30.0,
-      "close": 61.17,
-      "ema": 74.6197,
-      "dev": -18.02,
+      "close": 61.41,
+      "ema": 74.6381,
+      "dev": -17.72,
       "dev_min": -33.29,
-      "rsi": 34.7,
+      "rsi": 35.0,
       "rsi_min": 24.5,
-      "hist": 1.586,
+      "hist": 1.6013,
       "hist_prev": 1.1337,
-      "vol_ratio": 0.6,
+      "vol_ratio": 0.74,
       "stage": 2,
       "date": "2026-12-23"
     }
@@ -43,8 +43,8 @@
       "target_ema": 78.7133,
       "target_2r": 72.59,
       "days": 6,
-      "last_close": 61.17,
-      "ret_now": 4.33
+      "last_close": 61.41,
+      "ret_now": 4.74
     }
   ],
   "history": [
@@ -88,33 +88,16 @@
       "name": "MSTR",
       "group": "volatile",
       "th": -30.0,
-      "close": 61.17,
-      "ema": 74.6197,
-      "dev": -18.02,
+      "close": 61.41,
+      "ema": 74.6381,
+      "dev": -17.72,
       "dev_min": -33.29,
-      "rsi": 34.7,
+      "rsi": 35.0,
       "rsi_min": 24.5,
-      "hist": 1.586,
+      "hist": 1.6013,
       "hist_prev": 1.1337,
-      "vol_ratio": 0.6,
+      "vol_ratio": 0.74,
       "stage": 2,
-      "date": "2026-12-23"
-    },
-    {
-      "ticker": "CDNS",
-      "name": "CDNS",
-      "group": "large",
-      "th": -25.0,
-      "close": 276.76,
-      "ema": 307.9081,
-      "dev": -10.12,
-      "dev_min": -10.12,
-      "rsi": 37.5,
-      "rsi_min": 37.5,
-      "hist": 0.4517,
-      "hist_prev": 3.3825,
-      "vol_ratio": 0.58,
-      "stage": 0,
       "date": "2026-12-23"
     }
   ],
