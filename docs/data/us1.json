@@ -2,28 +2,28 @@
   "market": "US1",
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
-  "asof": "2026-12-22",
-  "updated": "2026-12-23 09:14 KST",
+  "asof": "2026-12-21",
+  "updated": "2026-12-23 10:14 KST",
   "entered": [
     {
-      "ticker": "T",
-      "name": "T",
-      "group": "sp500",
-      "close": 23.95,
-      "rsi": 67.5,
-      "rsi_prev": 63.6,
-      "dev": 4.98,
-      "date": "2026-12-22"
+      "ticker": "SHOP",
+      "name": "SHOP",
+      "group": "nasdaq100",
+      "close": 173.65,
+      "rsi": 66.9,
+      "rsi_prev": 62.0,
+      "dev": 12.21,
+      "date": "2026-12-21"
     },
     {
-      "ticker": "DIS",
-      "name": "DIS",
-      "group": "dow30",
-      "close": 132.15,
-      "rsi": 65.9,
-      "rsi_prev": 63.3,
-      "dev": 4.38,
-      "date": "2026-12-22"
+      "ticker": "META",
+      "name": "META",
+      "group": "sp500",
+      "close": 722.49,
+      "rsi": 66.7,
+      "rsi_prev": 65.0,
+      "dev": 9.59,
+      "date": "2026-12-21"
     }
   ],
   "holding": [
@@ -31,71 +31,71 @@
       "ticker": "CSCO",
       "name": "CSCO",
       "group": "dow30",
-      "close": 130.62,
-      "rsi": 74.6,
-      "rsi_prev": 76.4,
-      "dev": 13.97,
-      "date": "2026-12-22"
+      "close": 131.5,
+      "rsi": 76.4,
+      "rsi_prev": 76.1,
+      "dev": 16.09,
+      "date": "2026-12-21"
     },
     {
       "ticker": "APP",
       "name": "APP",
       "group": "nasdaq100",
-      "close": 497.6,
-      "rsi": 73.1,
-      "rsi_prev": 72.9,
-      "dev": 17.23,
-      "date": "2026-12-22"
-    },
-    {
-      "ticker": "FTNT",
-      "name": "FTNT",
-      "group": "nasdaq100",
-      "close": 196.73,
-      "rsi": 70.9,
-      "rsi_prev": 70.3,
-      "dev": 17.65,
-      "date": "2026-12-22"
+      "close": 496.16,
+      "rsi": 72.9,
+      "rsi_prev": 72.2,
+      "dev": 18.59,
+      "date": "2026-12-21"
     },
     {
       "ticker": "PANW",
       "name": "PANW",
       "group": "nasdaq100",
-      "close": 492.88,
-      "rsi": 70.8,
-      "rsi_prev": 70.9,
-      "dev": 14.49,
-      "date": "2026-12-22"
+      "close": 493.26,
+      "rsi": 70.9,
+      "rsi_prev": 70.0,
+      "dev": 15.98,
+      "date": "2026-12-21"
+    },
+    {
+      "ticker": "AXON",
+      "name": "AXON",
+      "group": "nasdaq100",
+      "close": 445.76,
+      "rsi": 70.3,
+      "rsi_prev": 69.4,
+      "dev": 15.8,
+      "date": "2026-12-21"
+    },
+    {
+      "ticker": "FTNT",
+      "name": "FTNT",
+      "group": "nasdaq100",
+      "close": 195.13,
+      "rsi": 70.3,
+      "rsi_prev": 68.3,
+      "dev": 18.44,
+      "date": "2026-12-21"
+    },
+    {
+      "ticker": "AVGO",
+      "name": "AVGO",
+      "group": "sp500",
+      "close": 399.79,
+      "rsi": 69.5,
+      "rsi_prev": 67.5,
+      "dev": 15.68,
+      "date": "2026-12-21"
     },
     {
       "ticker": "VZ",
       "name": "VZ",
       "group": "sp500",
-      "close": 50.41,
-      "rsi": 69.4,
-      "rsi_prev": 68.3,
-      "dev": 4.93,
-      "date": "2026-12-22"
-    },
-    {
-      "ticker": "META",
-      "name": "META",
-      "group": "sp500",
-      "close": 732.04,
-      "rsi": 68.2,
-      "rsi_prev": 66.7,
-      "dev": 10.1,
-      "date": "2026-12-22"
-    },
-    {
-      "ticker": "SHOP",
-      "name": "SHOP",
-      "group": "nasdaq100",
-      "close": 176.01,
-      "rsi": 68.2,
-      "rsi_prev": 66.9,
-      "dev": 12.54,
-      "date": "2026-12-22"
+      "close": 50.18,
+      "rsi": 68.3,
+      "rsi_prev": 68.0,
+      "dev": 4.88,
+      "date": "2026-12-21"
     }
   ],
   "count": 150
