@@ -3,13 +3,13 @@
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
   "asof": "2026-12-28",
-  "updated": "2026-12-29 06:14 KST",
+  "updated": "2026-12-29 07:14 KST",
   "entered": [
     {
       "ticker": "BRK-B",
       "name": "BRK-B",
       "group": "sp500",
-      "close": 589.22,
+      "close": 589.19,
       "rsi": 65.0,
       "rsi_prev": 64.2,
       "dev": 2.7,
@@ -51,10 +51,10 @@
       "ticker": "T",
       "name": "T",
       "group": "sp500",
-      "close": 24.5,
-      "rsi": 72.4,
+      "close": 24.48,
+      "rsi": 72.2,
       "rsi_prev": 71.9,
-      "dev": 5.84,
+      "dev": 5.76,
       "date": "2026-12-28"
     },
     {
@@ -91,10 +91,10 @@
       "ticker": "DIS",
       "name": "DIS",
       "group": "dow30",
-      "close": 135.28,
-      "rsi": 68.7,
+      "close": 135.3,
+      "rsi": 68.8,
       "rsi_prev": 72.1,
-      "dev": 5.27,
+      "dev": 5.29,
       "date": "2026-12-28"
     },
     {
@@ -111,10 +111,10 @@
       "ticker": "V",
       "name": "V",
       "group": "dow30",
-      "close": 446.97,
-      "rsi": 66.2,
+      "close": 447.08,
+      "rsi": 66.3,
       "rsi_prev": 66.6,
-      "dev": 4.02,
+      "dev": 4.05,
       "date": "2026-12-28"
     },
     {
