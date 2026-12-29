@@ -1,5 +1,22 @@
 [
   {
+    "ticker": "083790.KQ",
+    "name": "CG인바이츠",
+    "entry": 358.0,
+    "entry_date": "2026-12-16",
+    "last_checked": "2026-12-28",
+    "stop": 313.0,
+    "target_ema": 501.9108,
+    "target_2r": 448.0,
+    "days": 7,
+    "last_close": 363.0,
+    "ret_now": -0.84,
+    "exit": 441.0238,
+    "exit_date": "2026-12-28",
+    "result": "[익절(25EMA 도달)]",
+    "ret": 23.19
+  },
+  {
     "ticker": "115450.KQ",
     "name": "HLB테라퓨틱스",
     "entry": 1054.0,
