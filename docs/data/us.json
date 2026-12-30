@@ -1,13 +1,13 @@
 {
   "market": "US",
-  "asof": "2026-12-29",
+  "asof": "2026-12-30",
   "regime": "bear",
   "index": {
     "ticker": "QQQ",
-    "close": 674.72,
-    "ma": 687.47
+    "close": 667.0,
+    "ma": 687.82
   },
-  "updated": "2026-12-30 22:14 KST",
+  "updated": "2026-12-31 05:14 KST",
   "thresholds": {
     "large": -25.0,
     "volatile": -30.0
@@ -19,17 +19,17 @@
       "name": "MSTR",
       "group": "volatile",
       "th": -30.0,
-      "close": 62.61,
-      "ema": 71.5616,
-      "dev": -12.51,
+      "close": 62.375,
+      "ema": 70.855,
+      "dev": -11.97,
       "dev_min": -33.29,
-      "rsi": 38.0,
+      "rsi": 37.8,
       "rsi_min": 24.5,
-      "hist": 2.6572,
-      "hist_prev": 2.6371,
-      "vol_ratio": 0.66,
+      "hist": 2.6237,
+      "hist_prev": 2.6572,
+      "vol_ratio": 0.52,
       "stage": 2,
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     }
   ],
   "positions": [
@@ -38,13 +38,13 @@
       "name": "MSTR",
       "entry": 58.63,
       "entry_date": "2026-12-17",
-      "last_checked": "2026-12-29",
+      "last_checked": "2026-12-30",
       "stop": 51.65,
       "target_ema": 78.7133,
       "target_2r": 72.59,
-      "days": 13,
-      "last_close": 62.61,
-      "ret_now": 6.79
+      "days": 14,
+      "last_close": 62.375,
+      "ret_now": 6.39
     }
   ],
   "history": [
@@ -88,17 +88,17 @@
       "name": "MSTR",
       "group": "volatile",
       "th": -30.0,
-      "close": 62.61,
-      "ema": 71.5616,
-      "dev": -12.51,
+      "close": 62.375,
+      "ema": 70.855,
+      "dev": -11.97,
       "dev_min": -33.29,
-      "rsi": 38.0,
+      "rsi": 37.8,
       "rsi_min": 24.5,
-      "hist": 2.6572,
-      "hist_prev": 2.6371,
-      "vol_ratio": 0.66,
+      "hist": 2.6237,
+      "hist_prev": 2.6572,
+      "vol_ratio": 0.52,
       "stage": 2,
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     }
   ],
   "count": 119

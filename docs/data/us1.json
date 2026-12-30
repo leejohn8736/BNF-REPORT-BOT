@@ -2,160 +2,89 @@
   "market": "US1",
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
-  "asof": "2026-12-29",
-  "updated": "2026-12-30 22:14 KST",
-  "entered": [
-    {
-      "ticker": "MCD",
-      "name": "MCD",
-      "group": "dow30",
-      "close": 290.14,
-      "rsi": 66.4,
-      "rsi_prev": 63.7,
-      "dev": 3.25,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "SHOP",
-      "name": "SHOP",
-      "group": "nasdaq100",
-      "close": 177.28,
-      "rsi": 65.7,
-      "rsi_prev": 64.2,
-      "dev": 9.29,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "ZS",
-      "name": "ZS",
-      "group": "nasdaq100",
-      "close": 293.71,
-      "rsi": 65.4,
-      "rsi_prev": 64.0,
-      "dev": 10.04,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "CPRT",
-      "name": "CPRT",
-      "group": "nasdaq100",
-      "close": 34.09,
-      "rsi": 65.2,
-      "rsi_prev": 64.5,
-      "dev": 5.55,
-      "date": "2026-12-29"
-    }
-  ],
+  "asof": "2026-12-30",
+  "updated": "2026-12-31 05:14 KST",
+  "entered": [],
   "holding": [
     {
       "ticker": "CSCO",
       "name": "CSCO",
       "group": "dow30",
-      "close": 134.95,
-      "rsi": 76.2,
-      "rsi_prev": 74.1,
-      "dev": 12.79,
-      "date": "2026-12-29"
+      "close": 136.63,
+      "rsi": 77.5,
+      "rsi_prev": 76.2,
+      "dev": 12.96,
+      "date": "2026-12-30"
     },
     {
       "ticker": "FTNT",
       "name": "FTNT",
       "group": "nasdaq100",
-      "close": 208.01,
-      "rsi": 75.3,
-      "rsi_prev": 73.3,
-      "dev": 17.44,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "VZ",
-      "name": "VZ",
-      "group": "sp500",
-      "close": 51.45,
-      "rsi": 73.9,
-      "rsi_prev": 73.4,
-      "dev": 5.17,
-      "date": "2026-12-29"
+      "close": 213.0,
+      "rsi": 77.1,
+      "rsi_prev": 75.3,
+      "dev": 18.42,
+      "date": "2026-12-30"
     },
     {
       "ticker": "PANW",
       "name": "PANW",
       "group": "nasdaq100",
-      "close": 507.71,
-      "rsi": 73.3,
-      "rsi_prev": 71.8,
-      "dev": 12.83,
-      "date": "2026-12-29"
+      "close": 519.57,
+      "rsi": 75.5,
+      "rsi_prev": 73.3,
+      "dev": 14.11,
+      "date": "2026-12-30"
     },
     {
-      "ticker": "T",
-      "name": "T",
+      "ticker": "VZ",
+      "name": "VZ",
       "group": "sp500",
-      "close": 24.41,
-      "rsi": 70.6,
-      "rsi_prev": 72.2,
-      "dev": 5.01,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "DIS",
-      "name": "DIS",
-      "group": "dow30",
-      "close": 135.5,
-      "rsi": 69.1,
-      "rsi_prev": 68.8,
-      "dev": 5.0,
-      "date": "2026-12-29"
+      "close": 51.15,
+      "rsi": 70.1,
+      "rsi_prev": 73.9,
+      "dev": 4.18,
+      "date": "2026-12-30"
     },
     {
       "ticker": "APP",
       "name": "APP",
       "group": "nasdaq100",
-      "close": 493.94,
-      "rsi": 68.7,
-      "rsi_prev": 71.1,
-      "dev": 11.05,
-      "date": "2026-12-29"
+      "close": 494.15,
+      "rsi": 68.8,
+      "rsi_prev": 68.7,
+      "dev": 10.16,
+      "date": "2026-12-30"
     },
     {
-      "ticker": "BIIB",
-      "name": "BIIB",
+      "ticker": "ZS",
+      "name": "ZS",
       "group": "nasdaq100",
-      "close": 305.87,
-      "rsi": 67.3,
-      "rsi_prev": 66.0,
-      "dev": 5.69,
-      "date": "2026-12-29"
+      "close": 303.28,
+      "rsi": 68.6,
+      "rsi_prev": 65.4,
+      "dev": 12.45,
+      "date": "2026-12-30"
     },
     {
-      "ticker": "CHTR",
-      "name": "CHTR",
-      "group": "nasdaq100",
-      "close": 182.95,
-      "rsi": 66.3,
-      "rsi_prev": 69.3,
-      "dev": 9.75,
-      "date": "2026-12-29"
+      "ticker": "DIS",
+      "name": "DIS",
+      "group": "dow30",
+      "close": 134.71,
+      "rsi": 66.2,
+      "rsi_prev": 69.1,
+      "dev": 4.04,
+      "date": "2026-12-30"
     },
     {
       "ticker": "BRK-B",
       "name": "BRK-B",
       "group": "sp500",
-      "close": 590.88,
-      "rsi": 66.1,
-      "rsi_prev": 65.0,
-      "dev": 2.75,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "V",
-      "name": "V",
-      "group": "dow30",
-      "close": 446.89,
-      "rsi": 66.0,
-      "rsi_prev": 66.3,
-      "dev": 3.68,
-      "date": "2026-12-29"
+      "close": 591.07,
+      "rsi": 66.2,
+      "rsi_prev": 66.1,
+      "dev": 2.57,
+      "date": "2026-12-30"
     }
   ],
   "count": 150
