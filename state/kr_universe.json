@@ -95,16 +95,16 @@
     "name": "NAVER",
     "group": "large"
   },
+  "011200.KS": {
+    "name": "HMM",
+    "group": "large"
+  },
   "138040.KS": {
     "name": "메리츠금융지주",
     "group": "large"
   },
   "010120.KS": {
     "name": "LS ELECTRIC",
-    "group": "large"
-  },
-  "011200.KS": {
-    "name": "HMM",
     "group": "large"
   },
   "005490.KS": {
@@ -119,20 +119,20 @@
     "name": "우리금융지주",
     "group": "large"
   },
-  "267260.KS": {
-    "name": "HD현대일렉트릭",
-    "group": "large"
-  },
   "298040.KS": {
     "name": "효성중공업",
     "group": "large"
   },
-  "010130.KS": {
-    "name": "고려아연",
+  "267260.KS": {
+    "name": "HD현대일렉트릭",
     "group": "large"
   },
   "051910.KS": {
     "name": "LG화학",
+    "group": "large"
+  },
+  "010130.KS": {
+    "name": "고려아연",
     "group": "large"
   },
   "009540.KS": {
@@ -227,12 +227,12 @@
     "name": "한진칼",
     "group": "large"
   },
-  "047810.KS": {
-    "name": "한국항공우주",
-    "group": "large"
-  },
   "003490.KS": {
     "name": "대한항공",
+    "group": "large"
+  },
+  "047810.KS": {
+    "name": "한국항공우주",
     "group": "large"
   },
   "323410.KS": {
@@ -247,12 +247,12 @@
     "name": "LG씨엔에스",
     "group": "large"
   },
-  "079550.KS": {
-    "name": "LIG디펜스앤에어로스페이스",
-    "group": "large"
-  },
   "000720.KS": {
     "name": "현대건설",
+    "group": "large"
+  },
+  "079550.KS": {
+    "name": "LIG디펜스앤에어로스페이스",
     "group": "large"
   },
   "443060.KS": {
@@ -299,12 +299,12 @@
     "name": "아모레퍼시픽",
     "group": "large"
   },
-  "006260.KS": {
-    "name": "LS",
-    "group": "large"
-  },
   "326030.KS": {
     "name": "SK바이오팜",
+    "group": "large"
+  },
+  "006260.KS": {
+    "name": "LS",
     "group": "large"
   },
   "016360.KS": {
@@ -379,12 +379,12 @@
     "name": "맥쿼리인프라",
     "group": "large"
   },
-  "175330.KS": {
-    "name": "JB금융지주",
-    "group": "large"
-  },
   "010060.KS": {
     "name": "OCI홀딩스",
+    "group": "large"
+  },
+  "175330.KS": {
+    "name": "JB금융지주",
     "group": "large"
   },
   "004020.KS": {
@@ -451,12 +451,12 @@
     "name": "현대차우",
     "group": "large"
   },
-  "051900.KS": {
-    "name": "LG생활건강",
-    "group": "large"
-  },
   "088350.KS": {
     "name": "한화생명",
+    "group": "large"
+  },
+  "051900.KS": {
+    "name": "LG생활건강",
     "group": "large"
   },
   "034220.KS": {
@@ -483,20 +483,20 @@
     "name": "DB하이텍",
     "group": "large"
   },
-  "052690.KS": {
-    "name": "한전기술",
+  "302440.KS": {
+    "name": "SK바이오사이언스",
     "group": "large"
   },
-  "111770.KS": {
-    "name": "영원무역",
+  "052690.KS": {
+    "name": "한전기술",
     "group": "large"
   },
   "028670.KS": {
     "name": "팬오션",
     "group": "large"
   },
-  "302440.KS": {
-    "name": "SK바이오사이언스",
+  "111770.KS": {
+    "name": "영원무역",
     "group": "large"
   },
   "103590.KS": {
@@ -575,12 +575,12 @@
     "name": "효성",
     "group": "large"
   },
-  "139130.KS": {
-    "name": "iM금융지주",
-    "group": "large"
-  },
   "017800.KS": {
     "name": "현대엘리베이터",
+    "group": "large"
+  },
+  "139130.KS": {
+    "name": "iM금융지주",
     "group": "large"
   },
   "082740.KS": {
@@ -651,20 +651,16 @@
     "name": "한국앤컴퍼니",
     "group": "large"
   },
-  "014680.KS": {
-    "name": "한솔케미칼",
-    "group": "large"
-  },
   "112610.KS": {
     "name": "씨에스윈드",
     "group": "large"
   },
-  "018670.KS": {
-    "name": "SK가스",
+  "014680.KS": {
+    "name": "한솔케미칼",
     "group": "large"
   },
-  "281820.KS": {
-    "name": "케이씨텍",
+  "018670.KS": {
+    "name": "SK가스",
     "group": "large"
   },
   "375500.KS": {
@@ -673,6 +669,10 @@
   },
   "336260.KS": {
     "name": "두산퓨얼셀",
+    "group": "large"
+  },
+  "281820.KS": {
+    "name": "케이씨텍",
     "group": "large"
   },
   "279570.KS": {
@@ -707,28 +707,28 @@
     "name": "LS에코에너지",
     "group": "large"
   },
-  "462870.KS": {
-    "name": "시프트업",
-    "group": "large"
-  },
   "069960.KS": {
     "name": "현대백화점",
     "group": "large"
   },
-  "007810.KS": {
-    "name": "코리아써키트",
+  "462870.KS": {
+    "name": "시프트업",
+    "group": "large"
+  },
+  "081660.KS": {
+    "name": "미스토홀딩스",
     "group": "large"
   },
   "000120.KS": {
     "name": "CJ대한통운",
     "group": "large"
   },
-  "051600.KS": {
-    "name": "한전KPS",
+  "007810.KS": {
+    "name": "코리아써키트",
     "group": "large"
   },
-  "081660.KS": {
-    "name": "미스토홀딩스",
+  "051600.KS": {
+    "name": "한전KPS",
     "group": "large"
   },
   "395400.KS": {
@@ -751,20 +751,20 @@
     "name": "대한조선",
     "group": "large"
   },
-  "103140.KS": {
-    "name": "풍산",
-    "group": "large"
-  },
-  "011210.KS": {
-    "name": "현대위아",
-    "group": "large"
-  },
   "001430.KS": {
     "name": "세아베스틸지주",
     "group": "large"
   },
   "006280.KS": {
     "name": "녹십자",
+    "group": "large"
+  },
+  "103140.KS": {
+    "name": "풍산",
+    "group": "large"
+  },
+  "011210.KS": {
+    "name": "현대위아",
     "group": "large"
   },
   "008770.KS": {
@@ -791,12 +791,12 @@
     "name": "SK이터닉스",
     "group": "large"
   },
-  "415640.KS": {
-    "name": "KB발해인프라",
+  "322000.KS": {
+    "name": "HD현대에너지솔루션",
     "group": "large"
   },
-  "192080.KS": {
-    "name": "더블유게임즈",
+  "415640.KS": {
+    "name": "KB발해인프라",
     "group": "large"
   },
   "196170.KQ": {
@@ -827,10 +827,6 @@
     "name": "보로노이",
     "group": "volatile"
   },
-  "053800.KQ": {
-    "name": "안랩",
-    "group": "volatile"
-  },
   "108490.KQ": {
     "name": "로보티즈",
     "group": "volatile"
@@ -841,6 +837,10 @@
   },
   "028300.KQ": {
     "name": "HLB",
+    "group": "volatile"
+  },
+  "053800.KQ": {
+    "name": "안랩",
     "group": "volatile"
   },
   "222800.KQ": {
@@ -879,10 +879,6 @@
     "name": "리가켐바이오",
     "group": "volatile"
   },
-  "140410.KQ": {
-    "name": "메지온",
-    "group": "volatile"
-  },
   "437730.KQ": {
     "name": "삼현",
     "group": "volatile"
@@ -895,16 +891,20 @@
     "name": "파마리서치",
     "group": "volatile"
   },
+  "140410.KQ": {
+    "name": "메지온",
+    "group": "volatile"
+  },
   "058610.KQ": {
     "name": "에스피지",
     "group": "volatile"
   },
-  "218410.KQ": {
-    "name": "RFHIC",
-    "group": "volatile"
-  },
   "178320.KQ": {
     "name": "서진시스템",
+    "group": "volatile"
+  },
+  "218410.KQ": {
+    "name": "RFHIC",
     "group": "volatile"
   },
   "319660.KQ": {
@@ -947,24 +947,24 @@
     "name": "테스",
     "group": "volatile"
   },
-  "257720.KQ": {
-    "name": "실리콘투",
+  "214370.KQ": {
+    "name": "케어젠",
     "group": "volatile"
   },
   "035900.KQ": {
     "name": "JYP Ent.",
     "group": "volatile"
   },
-  "078600.KQ": {
-    "name": "대주전자재료",
-    "group": "volatile"
-  },
-  "214370.KQ": {
-    "name": "케어젠",
+  "257720.KQ": {
+    "name": "실리콘투",
     "group": "volatile"
   },
   "263750.KQ": {
     "name": "펄어비스",
+    "group": "volatile"
+  },
+  "078600.KQ": {
+    "name": "대주전자재료",
     "group": "volatile"
   },
   "131290.KQ": {
@@ -1023,6 +1023,10 @@
     "name": "하나마이크론",
     "group": "volatile"
   },
+  "083650.KQ": {
+    "name": "비에이치아이",
+    "group": "volatile"
+  },
   "007390.KQ": {
     "name": "네이처셀",
     "group": "volatile"
@@ -1035,20 +1039,16 @@
     "name": "미래에셋벤처투자",
     "group": "volatile"
   },
-  "083650.KQ": {
-    "name": "비에이치아이",
-    "group": "volatile"
-  },
   "204270.KQ": {
     "name": "제이앤티씨",
     "group": "volatile"
   },
-  "950260.KQ": {
-    "name": "인제니아테라퓨틱스(Reg.S)",
-    "group": "volatile"
-  },
   "003380.KQ": {
     "name": "하림지주",
+    "group": "volatile"
+  },
+  "950260.KQ": {
+    "name": "인제니아테라퓨틱스(Reg.S)",
     "group": "volatile"
   },
   "445680.KQ": {
@@ -1063,6 +1063,10 @@
     "name": "와이씨",
     "group": "volatile"
   },
+  "195940.KQ": {
+    "name": "HK이노엔",
+    "group": "volatile"
+  },
   "096530.KQ": {
     "name": "씨젠",
     "group": "volatile"
@@ -1071,28 +1075,24 @@
     "name": "LS마린솔루션",
     "group": "volatile"
   },
-  "195940.KQ": {
-    "name": "HK이노엔",
-    "group": "volatile"
-  },
   "468530.KQ": {
     "name": "프로티나",
+    "group": "volatile"
+  },
+  "241710.KQ": {
+    "name": "코스메카코리아",
     "group": "volatile"
   },
   "328130.KQ": {
     "name": "루닛",
     "group": "volatile"
   },
-  "290650.KQ": {
-    "name": "엘앤씨바이오",
-    "group": "volatile"
-  },
   "039200.KQ": {
     "name": "오스코텍",
     "group": "volatile"
   },
-  "241710.KQ": {
-    "name": "코스메카코리아",
+  "290650.KQ": {
+    "name": "엘앤씨바이오",
     "group": "volatile"
   },
   "099320.KQ": {
@@ -1115,12 +1115,12 @@
     "name": "테크윙",
     "group": "volatile"
   },
-  "295310.KQ": {
-    "name": "에이치브이엠",
-    "group": "volatile"
-  },
   "086450.KQ": {
     "name": "DK센텔리안",
+    "group": "volatile"
+  },
+  "295310.KQ": {
+    "name": "에이치브이엠",
     "group": "volatile"
   },
   "082920.KQ": {
@@ -1151,10 +1151,6 @@
     "name": "신성델타테크",
     "group": "volatile"
   },
-  "127120.KQ": {
-    "name": "제이에스링크",
-    "group": "volatile"
-  },
   "251970.KQ": {
     "name": "펌텍코리아",
     "group": "volatile"
@@ -1163,12 +1159,12 @@
     "name": "와이지엔터테인먼트",
     "group": "volatile"
   },
-  "950160.KQ": {
-    "name": "코오롱티슈진",
+  "127120.KQ": {
+    "name": "제이에스링크",
     "group": "volatile"
   },
-  "089970.KQ": {
-    "name": "브이엠",
+  "950160.KQ": {
+    "name": "코오롱티슈진",
     "group": "volatile"
   },
   "035760.KQ": {
@@ -1177,6 +1173,10 @@
   },
   "253450.KQ": {
     "name": "스튜디오드래곤",
+    "group": "volatile"
+  },
+  "089970.KQ": {
+    "name": "브이엠",
     "group": "volatile"
   },
   "458870.KQ": {
@@ -1243,10 +1243,6 @@
     "name": "유일로보틱스",
     "group": "volatile"
   },
-  "358570.KQ": {
-    "name": "지아이이노베이션",
-    "group": "volatile"
-  },
   "083450.KQ": {
     "name": "GST",
     "group": "volatile"
@@ -1255,40 +1251,48 @@
     "name": "LS머트리얼즈",
     "group": "volatile"
   },
-  "263860.KQ": {
-    "name": "지니언스",
+  "358570.KQ": {
+    "name": "지아이이노베이션",
     "group": "volatile"
   },
   "038500.KQ": {
     "name": "삼표시멘트",
     "group": "volatile"
   },
-  "356680.KQ": {
-    "name": "엑스게이트",
+  "263860.KQ": {
+    "name": "지니언스",
     "group": "volatile"
   },
   "126340.KQ": {
     "name": "비나텍",
     "group": "volatile"
   },
-  "252990.KQ": {
-    "name": "샘씨엔에스",
-    "group": "volatile"
-  },
   "171090.KQ": {
     "name": "선익시스템",
     "group": "volatile"
   },
-  "052400.KQ": {
-    "name": "코나아이",
+  "252990.KQ": {
+    "name": "샘씨엔에스",
     "group": "volatile"
   },
   "101490.KQ": {
     "name": "에스앤에스텍",
     "group": "volatile"
   },
+  "356680.KQ": {
+    "name": "엑스게이트",
+    "group": "volatile"
+  },
+  "052400.KQ": {
+    "name": "코나아이",
+    "group": "volatile"
+  },
   "327260.KQ": {
     "name": "RF머트리얼즈",
+    "group": "volatile"
+  },
+  "491000.KQ": {
+    "name": "리브스메드",
     "group": "volatile"
   },
   "425420.KQ": {
@@ -1297,10 +1301,6 @@
   },
   "122640.KQ": {
     "name": "예스티",
-    "group": "volatile"
-  },
-  "491000.KQ": {
-    "name": "리브스메드",
     "group": "volatile"
   },
   "048410.KQ": {
@@ -1339,16 +1339,20 @@
     "name": "인바디",
     "group": "volatile"
   },
-  "042000.KQ": {
-    "name": "카페24",
-    "group": "volatile"
-  },
   "086900.KQ": {
     "name": "메디톡스",
     "group": "volatile"
   },
+  "475960.KQ": {
+    "name": "토모큐브",
+    "group": "volatile"
+  },
   "023160.KQ": {
     "name": "태광",
+    "group": "volatile"
+  },
+  "042000.KQ": {
+    "name": "카페24",
     "group": "volatile"
   },
   "027360.KQ": {
@@ -1359,20 +1363,16 @@
     "name": "제룡전기",
     "group": "volatile"
   },
-  "475960.KQ": {
-    "name": "토모큐브",
-    "group": "volatile"
-  },
-  "476060.KQ": {
-    "name": "온코닉테라퓨틱스",
+  "024850.KQ": {
+    "name": "HLB이노베이션",
     "group": "volatile"
   },
   "060250.KQ": {
     "name": "NHN KCP",
     "group": "volatile"
   },
-  "024850.KQ": {
-    "name": "HLB이노베이션",
+  "476060.KQ": {
+    "name": "온코닉테라퓨틱스",
     "group": "volatile"
   },
   "074600.KQ": {
@@ -1381,6 +1381,10 @@
   },
   "161580.KQ": {
     "name": "필옵틱스",
+    "group": "volatile"
+  },
+  "014620.KQ": {
+    "name": "성광벤드",
     "group": "volatile"
   },
   "222080.KQ": {
@@ -1393,10 +1397,6 @@
   },
   "053610.KQ": {
     "name": "프로텍",
-    "group": "volatile"
-  },
-  "014620.KQ": {
-    "name": "성광벤드",
     "group": "volatile"
   }
 }
