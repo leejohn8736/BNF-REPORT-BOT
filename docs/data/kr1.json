@@ -3,197 +3,247 @@
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
   "asof": "2026-12-30",
-  "updated": "2026-12-31 06:14 KST",
+  "updated": "2026-12-31 07:14 KST",
   "entered": [
     {
-      "ticker": "295310.KQ",
-      "name": "에이치브이엠",
-      "group": "volatile",
-      "close": 88400.0,
-      "rsi": 72.3,
-      "rsi_prev": 61.7,
-      "dev": 28.26,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "140410.KQ",
-      "name": "메지온",
-      "group": "volatile",
-      "close": 81900.0,
-      "rsi": 72.0,
-      "rsi_prev": 61.2,
-      "dev": 22.01,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "272210.KS",
-      "name": "한화시스템",
+      "ticker": "450080.KS",
+      "name": "에코프로머티",
       "group": "large",
-      "close": 79300.0,
-      "rsi": 70.9,
-      "rsi_prev": 60.1,
-      "dev": 19.39,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "322000.KS",
-      "name": "HD현대에너지솔루션",
-      "group": "large",
-      "close": 109200.0,
-      "rsi": 70.3,
-      "rsi_prev": 51.7,
-      "dev": 26.38,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "010060.KS",
-      "name": "OCI홀딩스",
-      "group": "large",
-      "close": 234000.0,
-      "rsi": 69.8,
-      "rsi_prev": 57.3,
-      "dev": 23.37,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "347700.KQ",
-      "name": "스피어",
-      "group": "volatile",
-      "close": 31250.0,
-      "rsi": 69.8,
-      "rsi_prev": 55.6,
-      "dev": 25.21,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "000250.KQ",
-      "name": "삼천당제약",
-      "group": "volatile",
-      "close": 233000.0,
-      "rsi": 68.6,
-      "rsi_prev": 53.6,
-      "dev": 21.54,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "009830.KS",
-      "name": "한화솔루션",
-      "group": "large",
-      "close": 27200.0,
-      "rsi": 67.9,
-      "rsi_prev": 49.0,
-      "dev": 17.7,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "466100.KQ",
-      "name": "클로봇",
-      "group": "volatile",
-      "close": 28700.0,
-      "rsi": 67.9,
-      "rsi_prev": 58.2,
-      "dev": 19.12,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "358570.KQ",
-      "name": "지아이이노베이션",
-      "group": "volatile",
-      "close": 11400.0,
-      "rsi": 67.5,
-      "rsi_prev": 57.5,
-      "dev": 17.5,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "327260.KQ",
-      "name": "RF머트리얼즈",
-      "group": "volatile",
-      "close": 40150.0,
-      "rsi": 67.1,
-      "rsi_prev": 62.8,
-      "dev": 21.72,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "294870.KS",
-      "name": "IPARK현대산업개발",
-      "group": "large",
-      "close": 27400.0,
-      "rsi": 66.9,
-      "rsi_prev": 64.9,
-      "dev": 7.39,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "018880.KS",
-      "name": "한온시스템",
-      "group": "large",
-      "close": 3945.0,
-      "rsi": 66.8,
-      "rsi_prev": 65.0,
-      "dev": 9.53,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "086900.KQ",
-      "name": "메디톡스",
-      "group": "volatile",
-      "close": 84100.0,
-      "rsi": 65.9,
+      "close": 39850.0,
+      "rsi": 74.1,
       "rsi_prev": 62.5,
-      "dev": 9.18,
-      "date": "2026-12-29"
+      "dev": 28.71,
+      "date": "2026-12-30"
     },
     {
-      "ticker": "051910.KS",
-      "name": "LG화학",
+      "ticker": "035900.KQ",
+      "name": "JYP Ent.",
+      "group": "volatile",
+      "close": 53300.0,
+      "rsi": 70.2,
+      "rsi_prev": 58.2,
+      "dev": 12.63,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "207940.KS",
+      "name": "삼성바이오로직스",
       "group": "large",
-      "close": 279500.0,
+      "close": 1591000.0,
+      "rsi": 68.4,
+      "rsi_prev": 58.0,
+      "dev": 11.93,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "139480.KS",
+      "name": "이마트",
+      "group": "large",
+      "close": 77200.0,
+      "rsi": 68.4,
+      "rsi_prev": 62.4,
+      "dev": 9.27,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "247540.KQ",
+      "name": "에코프로비엠",
+      "group": "volatile",
+      "close": 114800.0,
+      "rsi": 67.9,
+      "rsi_prev": 60.2,
+      "dev": 18.25,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "214370.KQ",
+      "name": "케어젠",
+      "group": "volatile",
+      "close": 34950.0,
+      "rsi": 67.4,
+      "rsi_prev": 62.5,
+      "dev": 18.71,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "476830.KQ",
+      "name": "알지노믹스",
+      "group": "volatile",
+      "close": 37600.0,
+      "rsi": 67.4,
+      "rsi_prev": 58.3,
+      "dev": 24.03,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "178320.KQ",
+      "name": "서진시스템",
+      "group": "volatile",
+      "close": 37950.0,
+      "rsi": 67.3,
+      "rsi_prev": 62.6,
+      "dev": 23.59,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "237690.KQ",
+      "name": "에스티팜",
+      "group": "volatile",
+      "close": 93200.0,
+      "rsi": 67.2,
+      "rsi_prev": 59.8,
+      "dev": 11.92,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "085660.KQ",
+      "name": "차바이오텍",
+      "group": "volatile",
+      "close": 9400.0,
+      "rsi": 67.0,
+      "rsi_prev": 60.9,
+      "dev": 15.28,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "475150.KS",
+      "name": "SK이터닉스",
+      "group": "large",
+      "close": 38100.0,
+      "rsi": 66.9,
+      "rsi_prev": 65.0,
+      "dev": 13.55,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "007390.KQ",
+      "name": "네이처셀",
+      "group": "volatile",
+      "close": 22750.0,
+      "rsi": 66.7,
+      "rsi_prev": 57.3,
+      "dev": 10.79,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "004020.KS",
+      "name": "현대제철",
+      "group": "large",
+      "close": 32550.0,
+      "rsi": 66.5,
+      "rsi_prev": 62.9,
+      "dev": 8.19,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "458870.KQ",
+      "name": "씨어스",
+      "group": "volatile",
+      "close": 24400.0,
+      "rsi": 66.4,
+      "rsi_prev": 63.3,
+      "dev": 25.84,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "078600.KQ",
+      "name": "대주전자재료",
+      "group": "volatile",
+      "close": 121200.0,
+      "rsi": 66.2,
+      "rsi_prev": 62.3,
+      "dev": 17.0,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "122870.KQ",
+      "name": "와이지엔터테인먼트",
+      "group": "volatile",
+      "close": 52000.0,
+      "rsi": 66.2,
+      "rsi_prev": 56.8,
+      "dev": 9.35,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "079940.KQ",
+      "name": "가비아",
+      "group": "volatile",
+      "close": 49900.0,
+      "rsi": 66.1,
+      "rsi_prev": 63.6,
+      "dev": 2.01,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "052400.KQ",
+      "name": "코나아이",
+      "group": "volatile",
+      "close": 34100.0,
+      "rsi": 66.0,
+      "rsi_prev": 60.4,
+      "dev": 19.31,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "083650.KQ",
+      "name": "비에이치아이",
+      "group": "volatile",
+      "close": 47000.0,
       "rsi": 65.8,
-      "rsi_prev": 61.1,
-      "dev": 10.67,
-      "date": "2026-12-29"
+      "rsi_prev": 64.5,
+      "dev": 13.58,
+      "date": "2026-12-30"
     },
     {
-      "ticker": "181710.KS",
-      "name": "NHN",
-      "group": "large",
-      "close": 79000.0,
+      "ticker": "068760.KQ",
+      "name": "셀트리온제약",
+      "group": "volatile",
+      "close": 44850.0,
       "rsi": 65.7,
-      "rsi_prev": 63.2,
-      "dev": 17.37,
-      "date": "2026-12-29"
+      "rsi_prev": 60.9,
+      "dev": 8.69,
+      "date": "2026-12-30"
     },
     {
-      "ticker": "195940.KQ",
-      "name": "HK이노엔",
-      "group": "volatile",
-      "close": 43900.0,
-      "rsi": 65.5,
-      "rsi_prev": 61.5,
-      "dev": 6.34,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "038500.KQ",
-      "name": "삼표시멘트",
-      "group": "volatile",
-      "close": 7040.0,
-      "rsi": 65.2,
-      "rsi_prev": 63.1,
-      "dev": 14.8,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "009970.KS",
-      "name": "영원무역홀딩스",
+      "ticker": "007340.KS",
+      "name": "DN오토모티브",
       "group": "large",
-      "close": 188400.0,
-      "rsi": 65.1,
-      "rsi_prev": 64.7,
-      "dev": 9.29,
-      "date": "2026-12-29"
+      "close": 49550.0,
+      "rsi": 65.3,
+      "rsi_prev": 64.1,
+      "dev": 10.02,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "050890.KQ",
+      "name": "쏠리드",
+      "group": "volatile",
+      "close": 11190.0,
+      "rsi": 65.3,
+      "rsi_prev": 64.6,
+      "dev": 10.18,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "032190.KQ",
+      "name": "다우데이타",
+      "group": "volatile",
+      "close": 24200.0,
+      "rsi": 65.2,
+      "rsi_prev": 60.1,
+      "dev": 16.76,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "443060.KS",
+      "name": "HD현대마린솔루션",
+      "group": "large",
+      "close": 216000.0,
+      "rsi": 65.0,
+      "rsi_prev": 60.0,
+      "dev": 8.66,
+      "date": "2026-12-30"
     }
   ],
   "holding": [
@@ -201,241 +251,401 @@
       "ticker": "468530.KQ",
       "name": "프로티나",
       "group": "volatile",
-      "close": 108000.0,
-      "rsi": 77.0,
+      "close": 110400.0,
+      "rsi": 78.0,
       "rsi_prev": 77.0,
-      "dev": 35.57,
-      "date": "2026-12-29"
+      "dev": 34.59,
+      "date": "2026-12-30"
     },
     {
       "ticker": "027360.KQ",
       "name": "아주IB투자",
       "group": "volatile",
-      "close": 5170.0,
-      "rsi": 76.7,
-      "rsi_prev": 75.3,
-      "dev": 35.98,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "310210.KQ",
-      "name": "보로노이",
-      "group": "volatile",
-      "close": 234500.0,
-      "rsi": 76.6,
-      "rsi_prev": 70.3,
-      "dev": 29.39,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "053800.KQ",
-      "name": "안랩",
-      "group": "volatile",
-      "close": 379500.0,
-      "rsi": 76.2,
-      "rsi_prev": 86.7,
-      "dev": 44.02,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "204320.KS",
-      "name": "HL만도",
-      "group": "large",
-      "close": 47400.0,
-      "rsi": 76.1,
-      "rsi_prev": 73.0,
-      "dev": 15.32,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "204270.KQ",
-      "name": "제이앤티씨",
-      "group": "volatile",
-      "close": 24500.0,
-      "rsi": 73.9,
-      "rsi_prev": 73.2,
-      "dev": 19.33,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "099320.KQ",
-      "name": "쎄트렉아이",
-      "group": "volatile",
-      "close": 105400.0,
-      "rsi": 72.4,
-      "rsi_prev": 66.6,
-      "dev": 19.97,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "475960.KQ",
-      "name": "토모큐브",
-      "group": "volatile",
-      "close": 43850.0,
-      "rsi": 72.2,
-      "rsi_prev": 75.7,
-      "dev": 32.34,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "011170.KS",
-      "name": "롯데케미칼",
-      "group": "large",
-      "close": 60400.0,
-      "rsi": 71.3,
-      "rsi_prev": 70.4,
-      "dev": 15.41,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "023590.KS",
-      "name": "다우기술",
-      "group": "large",
-      "close": 41300.0,
-      "rsi": 71.3,
-      "rsi_prev": 69.6,
-      "dev": 13.22,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "218410.KQ",
-      "name": "RFHIC",
-      "group": "volatile",
-      "close": 91600.0,
-      "rsi": 71.3,
-      "rsi_prev": 75.7,
-      "dev": 21.32,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "189300.KQ",
-      "name": "인텔리안테크",
-      "group": "volatile",
-      "close": 78000.0,
-      "rsi": 71.0,
-      "rsi_prev": 65.9,
-      "dev": 23.26,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "011780.KS",
-      "name": "금호석유화학",
-      "group": "large",
-      "close": 115100.0,
-      "rsi": 70.9,
-      "rsi_prev": 66.3,
-      "dev": 12.31,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "012330.KS",
-      "name": "현대모비스",
-      "group": "large",
-      "close": 463000.0,
-      "rsi": 70.7,
-      "rsi_prev": 68.4,
-      "dev": 15.89,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "445680.KQ",
-      "name": "큐리옥스바이오시스템즈",
-      "group": "volatile",
-      "close": 71100.0,
-      "rsi": 70.2,
-      "rsi_prev": 66.7,
-      "dev": 38.19,
-      "date": "2026-12-29"
+      "close": 5270.0,
+      "rsi": 77.5,
+      "rsi_prev": 76.7,
+      "dev": 34.62,
+      "date": "2026-12-30"
     },
     {
       "ticker": "263860.KQ",
       "name": "지니언스",
       "group": "volatile",
-      "close": 77500.0,
-      "rsi": 69.7,
-      "rsi_prev": 69.9,
-      "dev": 27.77,
-      "date": "2026-12-29"
+      "close": 91400.0,
+      "rsi": 76.8,
+      "rsi_prev": 69.7,
+      "dev": 45.03,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "053800.KQ",
+      "name": "안랩",
+      "group": "volatile",
+      "close": 383000.0,
+      "rsi": 76.5,
+      "rsi_prev": 76.2,
+      "dev": 40.45,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "204320.KS",
+      "name": "HL만도",
+      "group": "large",
+      "close": 47350.0,
+      "rsi": 75.8,
+      "rsi_prev": 76.1,
+      "dev": 13.87,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "099320.KQ",
+      "name": "쎄트렉아이",
+      "group": "volatile",
+      "close": 110800.0,
+      "rsi": 75.6,
+      "rsi_prev": 72.4,
+      "dev": 23.64,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "475960.KQ",
+      "name": "토모큐브",
+      "group": "volatile",
+      "close": 46650.0,
+      "rsi": 75.0,
+      "rsi_prev": 72.2,
+      "dev": 36.5,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "000250.KQ",
+      "name": "삼천당제약",
+      "group": "volatile",
+      "close": 261000.0,
+      "rsi": 74.8,
+      "rsi_prev": 68.6,
+      "dev": 32.46,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "445680.KQ",
+      "name": "큐리옥스바이오시스템즈",
+      "group": "volatile",
+      "close": 78000.0,
+      "rsi": 73.9,
+      "rsi_prev": 70.2,
+      "dev": 45.81,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "295310.KQ",
+      "name": "에이치브이엠",
+      "group": "volatile",
+      "close": 90700.0,
+      "rsi": 73.6,
+      "rsi_prev": 72.3,
+      "dev": 28.47,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "011170.KS",
+      "name": "롯데케미칼",
+      "group": "large",
+      "close": 62000.0,
+      "rsi": 73.4,
+      "rsi_prev": 71.3,
+      "dev": 16.81,
+      "date": "2026-12-30"
     },
     {
       "ticker": "121600.KQ",
       "name": "나노신소재",
       "group": "volatile",
-      "close": 91000.0,
-      "rsi": 69.1,
-      "rsi_prev": 67.7,
-      "dev": 17.6,
-      "date": "2026-12-29"
+      "close": 97000.0,
+      "rsi": 73.4,
+      "rsi_prev": 69.1,
+      "dev": 22.96,
+      "date": "2026-12-30"
     },
     {
-      "ticker": "229640.KS",
-      "name": "LS에코에너지",
-      "group": "large",
-      "close": 57200.0,
-      "rsi": 67.8,
-      "rsi_prev": 65.7,
-      "dev": 29.99,
-      "date": "2026-12-29"
-    },
-    {
-      "ticker": "006040.KS",
-      "name": "동원산업",
-      "group": "large",
-      "close": 39800.0,
-      "rsi": 67.7,
-      "rsi_prev": 69.5,
-      "dev": 10.42,
-      "date": "2026-12-29"
+      "ticker": "204270.KQ",
+      "name": "제이앤티씨",
+      "group": "volatile",
+      "close": 24400.0,
+      "rsi": 73.1,
+      "rsi_prev": 73.9,
+      "dev": 17.15,
+      "date": "2026-12-30"
     },
     {
       "ticker": "100790.KQ",
       "name": "미래에셋벤처투자",
       "group": "volatile",
-      "close": 24450.0,
-      "rsi": 67.7,
+      "close": 26950.0,
+      "rsi": 72.9,
+      "rsi_prev": 67.7,
+      "dev": 30.79,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "272210.KS",
+      "name": "한화시스템",
+      "group": "large",
+      "close": 81300.0,
+      "rsi": 72.6,
+      "rsi_prev": 70.9,
+      "dev": 20.33,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "322000.KS",
+      "name": "HD현대에너지솔루션",
+      "group": "large",
+      "close": 113100.0,
+      "rsi": 72.2,
+      "rsi_prev": 70.3,
+      "dev": 27.86,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "218410.KQ",
+      "name": "RFHIC",
+      "group": "volatile",
+      "close": 92400.0,
+      "rsi": 71.9,
+      "rsi_prev": 71.3,
+      "dev": 20.31,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "011780.KS",
+      "name": "금호석유화학",
+      "group": "large",
+      "close": 116100.0,
+      "rsi": 71.8,
+      "rsi_prev": 70.9,
+      "dev": 12.14,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "310210.KQ",
+      "name": "보로노이",
+      "group": "volatile",
+      "close": 226000.0,
+      "rsi": 70.9,
+      "rsi_prev": 76.6,
+      "dev": 22.37,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "006040.KS",
+      "name": "동원산업",
+      "group": "large",
+      "close": 40950.0,
+      "rsi": 70.8,
+      "rsi_prev": 67.7,
+      "dev": 12.43,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "012330.KS",
+      "name": "현대모비스",
+      "group": "large",
+      "close": 462500.0,
+      "rsi": 70.5,
+      "rsi_prev": 70.7,
+      "dev": 14.38,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "195940.KQ",
+      "name": "HK이노엔",
+      "group": "volatile",
+      "close": 45400.0,
+      "rsi": 70.5,
+      "rsi_prev": 65.5,
+      "dev": 9.14,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "358570.KQ",
+      "name": "지아이이노베이션",
+      "group": "volatile",
+      "close": 11890.0,
+      "rsi": 70.4,
       "rsi_prev": 67.5,
-      "dev": 21.78,
-      "date": "2026-12-29"
+      "dev": 20.46,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "347700.KQ",
+      "name": "스피어",
+      "group": "volatile",
+      "close": 31550.0,
+      "rsi": 70.3,
+      "rsi_prev": 69.8,
+      "dev": 23.89,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "181710.KS",
+      "name": "NHN",
+      "group": "large",
+      "close": 84500.0,
+      "rsi": 70.0,
+      "rsi_prev": 65.7,
+      "dev": 23.13,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "010060.KS",
+      "name": "OCI홀딩스",
+      "group": "large",
+      "close": 233500.0,
+      "rsi": 69.5,
+      "rsi_prev": 69.8,
+      "dev": 20.96,
+      "date": "2026-12-30"
     },
     {
       "ticker": "042000.KQ",
       "name": "카페24",
       "group": "volatile",
-      "close": 24900.0,
-      "rsi": 67.3,
-      "rsi_prev": 66.6,
-      "dev": 19.91,
-      "date": "2026-12-29"
+      "close": 25800.0,
+      "rsi": 69.5,
+      "rsi_prev": 67.3,
+      "dev": 21.97,
+      "date": "2026-12-30"
     },
     {
       "ticker": "064400.KS",
       "name": "LG씨엔에스",
       "group": "large",
-      "close": 102800.0,
-      "rsi": 66.2,
-      "rsi_prev": 72.2,
-      "dev": 12.33,
-      "date": "2026-12-29"
+      "close": 106600.0,
+      "rsi": 69.4,
+      "rsi_prev": 66.2,
+      "dev": 15.02,
+      "date": "2026-12-30"
     },
     {
-      "ticker": "307950.KS",
-      "name": "현대오토에버",
+      "ticker": "086900.KQ",
+      "name": "메디톡스",
+      "group": "volatile",
+      "close": 86600.0,
+      "rsi": 69.2,
+      "rsi_prev": 65.9,
+      "dev": 11.36,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "051910.KS",
+      "name": "LG화학",
       "group": "large",
-      "close": 482000.0,
-      "rsi": 66.0,
-      "rsi_prev": 65.7,
-      "dev": 14.84,
-      "date": "2026-12-29"
+      "close": 288000.0,
+      "rsi": 68.8,
+      "rsi_prev": 65.8,
+      "dev": 12.82,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "229640.KS",
+      "name": "LS에코에너지",
+      "group": "large",
+      "close": 58500.0,
+      "rsi": 68.8,
+      "rsi_prev": 67.8,
+      "dev": 29.66,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "023590.KS",
+      "name": "다우기술",
+      "group": "large",
+      "close": 40850.0,
+      "rsi": 68.7,
+      "rsi_prev": 71.3,
+      "dev": 10.96,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "140410.KQ",
+      "name": "메지온",
+      "group": "volatile",
+      "close": 80200.0,
+      "rsi": 68.6,
+      "rsi_prev": 72.0,
+      "dev": 17.72,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "294870.KS",
+      "name": "IPARK현대산업개발",
+      "group": "large",
+      "close": 27700.0,
+      "rsi": 68.5,
+      "rsi_prev": 66.9,
+      "dev": 7.85,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "189300.KQ",
+      "name": "인텔리안테크",
+      "group": "volatile",
+      "close": 76700.0,
+      "rsi": 68.5,
+      "rsi_prev": 71.0,
+      "dev": 19.26,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "009830.KS",
+      "name": "한화솔루션",
+      "group": "large",
+      "close": 27300.0,
+      "rsi": 68.2,
+      "rsi_prev": 67.9,
+      "dev": 16.51,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "466100.KQ",
+      "name": "클로봇",
+      "group": "volatile",
+      "close": 28800.0,
+      "rsi": 68.2,
+      "rsi_prev": 67.9,
+      "dev": 17.77,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "327260.KQ",
+      "name": "RF머트리얼즈",
+      "group": "volatile",
+      "close": 40700.0,
+      "rsi": 68.0,
+      "rsi_prev": 67.1,
+      "dev": 21.2,
+      "date": "2026-12-30"
     },
     {
       "ticker": "006120.KS",
       "name": "SK디스커버리",
       "group": "large",
-      "close": 77400.0,
-      "rsi": 66.0,
-      "rsi_prev": 66.7,
-      "dev": 11.59,
-      "date": "2026-12-29"
+      "close": 77600.0,
+      "rsi": 66.3,
+      "rsi_prev": 66.0,
+      "dev": 10.87,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "307950.KS",
+      "name": "현대오토에버",
+      "group": "large",
+      "close": 479000.0,
+      "rsi": 65.0,
+      "rsi_prev": 66.0,
+      "dev": 12.9,
+      "date": "2026-12-30"
     }
   ],
   "count": 350

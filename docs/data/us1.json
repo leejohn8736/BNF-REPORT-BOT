@@ -3,16 +3,16 @@
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
   "asof": "2026-12-30",
-  "updated": "2026-12-31 06:14 KST",
+  "updated": "2026-12-31 07:14 KST",
   "entered": [
     {
       "ticker": "IBM",
       "name": "IBM",
       "group": "dow30",
-      "close": 285.61,
+      "close": 285.59,
       "rsi": 65.6,
       "rsi_prev": 64.9,
-      "dev": 5.57,
+      "dev": 5.56,
       "date": "2026-12-30"
     }
   ],
@@ -51,10 +51,10 @@
       "ticker": "VZ",
       "name": "VZ",
       "group": "sp500",
-      "close": 51.21,
-      "rsi": 70.9,
+      "close": 51.23,
+      "rsi": 71.1,
       "rsi_prev": 73.9,
-      "dev": 4.3,
+      "dev": 4.34,
       "date": "2026-12-30"
     },
     {
@@ -81,20 +81,30 @@
       "ticker": "DIS",
       "name": "DIS",
       "group": "dow30",
-      "close": 134.8,
-      "rsi": 66.5,
+      "close": 134.86,
+      "rsi": 66.7,
       "rsi_prev": 69.1,
-      "dev": 4.1,
+      "dev": 4.15,
       "date": "2026-12-30"
     },
     {
       "ticker": "BRK-B",
       "name": "BRK-B",
       "group": "sp500",
-      "close": 590.96,
-      "rsi": 66.1,
+      "close": 591.36,
+      "rsi": 66.4,
       "rsi_prev": 66.1,
-      "dev": 2.55,
+      "dev": 2.61,
+      "date": "2026-12-30"
+    },
+    {
+      "ticker": "T",
+      "name": "T",
+      "group": "sp500",
+      "close": 24.21,
+      "rsi": 66.1,
+      "rsi_prev": 70.6,
+      "dev": 3.82,
       "date": "2026-12-30"
     },
     {
@@ -105,16 +115,6 @@
       "rsi": 65.5,
       "rsi_prev": 67.3,
       "dev": 4.75,
-      "date": "2026-12-30"
-    },
-    {
-      "ticker": "T",
-      "name": "T",
-      "group": "sp500",
-      "close": 24.18,
-      "rsi": 65.4,
-      "rsi_prev": 70.6,
-      "dev": 3.7,
       "date": "2026-12-30"
     }
   ],
