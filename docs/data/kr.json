@@ -7,7 +7,7 @@
     "close": 5177.8,
     "ma": 6477.58
   },
-  "updated": "2026-12-31 22:13 KST",
+  "updated": "2027-01-01 00:43 KST",
   "thresholds": {
     "large": -25.0,
     "volatile": -30.0
@@ -104,5 +104,5 @@
       "date": "2026-12-30"
     }
   ],
-  "count": 349
+  "count": 350
 }
