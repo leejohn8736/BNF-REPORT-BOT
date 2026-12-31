@@ -3,7 +3,7 @@
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
   "asof": "2026-12-31",
-  "updated": "2027-01-01 06:14 KST",
+  "updated": "2027-01-01 07:14 KST",
   "entered": [],
   "holding": [
     {
@@ -40,10 +40,10 @@
       "ticker": "VZ",
       "name": "VZ",
       "group": "sp500",
-      "close": 51.14,
-      "rsi": 69.9,
+      "close": 51.16,
+      "rsi": 70.2,
       "rsi_prev": 71.1,
-      "dev": 3.83,
+      "dev": 3.86,
       "date": "2026-12-31"
     },
     {
@@ -60,10 +60,10 @@
       "ticker": "T",
       "name": "T",
       "group": "sp500",
-      "close": 24.3,
-      "rsi": 67.0,
+      "close": 24.27,
+      "rsi": 66.8,
       "rsi_prev": 66.1,
-      "dev": 3.85,
+      "dev": 3.75,
       "date": "2026-12-31"
     },
     {
