@@ -2,120 +2,79 @@
   "market": "US1",
   "mode": "rsi_overbought",
   "rsi_overbought": 65.0,
-  "asof": "2026-12-30",
-  "updated": "2026-12-31 22:14 KST",
-  "entered": [
-    {
-      "ticker": "IBM",
-      "name": "IBM",
-      "group": "dow30",
-      "close": 285.59,
-      "rsi": 65.6,
-      "rsi_prev": 64.9,
-      "dev": 5.56,
-      "date": "2026-12-30"
-    }
-  ],
+  "asof": "2026-12-31",
+  "updated": "2027-01-01 05:14 KST",
+  "entered": [],
   "holding": [
-    {
-      "ticker": "CSCO",
-      "name": "CSCO",
-      "group": "dow30",
-      "close": 137.38,
-      "rsi": 78.0,
-      "rsi_prev": 76.2,
-      "dev": 13.53,
-      "date": "2026-12-30"
-    },
     {
       "ticker": "FTNT",
       "name": "FTNT",
       "group": "nasdaq100",
-      "close": 214.82,
-      "rsi": 77.7,
-      "rsi_prev": 75.3,
-      "dev": 19.34,
-      "date": "2026-12-30"
+      "close": 213.67,
+      "rsi": 76.3,
+      "rsi_prev": 77.7,
+      "dev": 17.01,
+      "date": "2026-12-31"
     },
     {
       "ticker": "PANW",
       "name": "PANW",
       "group": "nasdaq100",
-      "close": 522.92,
-      "rsi": 76.1,
-      "rsi_prev": 73.3,
-      "dev": 14.78,
-      "date": "2026-12-30"
+      "close": 514.39,
+      "rsi": 71.6,
+      "rsi_prev": 76.1,
+      "dev": 11.79,
+      "date": "2026-12-31"
     },
     {
-      "ticker": "VZ",
-      "name": "VZ",
-      "group": "sp500",
-      "close": 51.23,
-      "rsi": 71.1,
-      "rsi_prev": 73.9,
-      "dev": 4.34,
-      "date": "2026-12-30"
+      "ticker": "CSCO",
+      "name": "CSCO",
+      "group": "dow30",
+      "close": 134.57,
+      "rsi": 71.4,
+      "rsi_prev": 78.0,
+      "dev": 10.25,
+      "date": "2026-12-31"
     },
     {
       "ticker": "APP",
       "name": "APP",
       "group": "nasdaq100",
-      "close": 495.14,
-      "rsi": 69.0,
-      "rsi_prev": 68.7,
-      "dev": 10.36,
-      "date": "2026-12-30"
+      "close": 493.97,
+      "rsi": 68.4,
+      "rsi_prev": 69.0,
+      "dev": 9.25,
+      "date": "2026-12-31"
+    },
+    {
+      "ticker": "VZ",
+      "name": "VZ",
+      "group": "sp500",
+      "close": 50.97,
+      "rsi": 67.8,
+      "rsi_prev": 71.1,
+      "dev": 3.5,
+      "date": "2026-12-31"
     },
     {
       "ticker": "ZS",
       "name": "ZS",
       "group": "nasdaq100",
-      "close": 304.39,
-      "rsi": 69.0,
-      "rsi_prev": 65.4,
-      "dev": 12.82,
-      "date": "2026-12-30"
-    },
-    {
-      "ticker": "DIS",
-      "name": "DIS",
-      "group": "dow30",
-      "close": 134.86,
-      "rsi": 66.7,
-      "rsi_prev": 69.1,
-      "dev": 4.15,
-      "date": "2026-12-30"
-    },
-    {
-      "ticker": "BRK-B",
-      "name": "BRK-B",
-      "group": "sp500",
-      "close": 591.36,
-      "rsi": 66.4,
-      "rsi_prev": 66.1,
-      "dev": 2.61,
-      "date": "2026-12-30"
+      "close": 300.95,
+      "rsi": 66.6,
+      "rsi_prev": 69.0,
+      "dev": 10.57,
+      "date": "2026-12-31"
     },
     {
       "ticker": "T",
       "name": "T",
       "group": "sp500",
-      "close": 24.21,
-      "rsi": 66.1,
-      "rsi_prev": 70.6,
-      "dev": 3.82,
-      "date": "2026-12-30"
-    },
-    {
-      "ticker": "BIIB",
-      "name": "BIIB",
-      "group": "nasdaq100",
-      "close": 304.38,
-      "rsi": 65.5,
-      "rsi_prev": 67.3,
-      "dev": 4.75,
-      "date": "2026-12-30"
+      "close": 24.17,
+      "rsi": 65.1,
+      "rsi_prev": 66.1,
+      "dev": 3.34,
+      "date": "2026-12-31"
     }
   ],
   "count": 150
